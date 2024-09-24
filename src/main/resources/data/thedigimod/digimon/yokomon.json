@@ -1,0 +1,12 @@
+{
+  "evolutions": {
+    "piyomon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    4
+  ]
+}

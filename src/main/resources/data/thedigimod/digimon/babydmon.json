@@ -1,0 +1,12 @@
+{
+  "evolutions": {
+    "dracomon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    0
+  ]
+}

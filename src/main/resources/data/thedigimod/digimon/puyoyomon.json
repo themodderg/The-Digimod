@@ -1,0 +1,12 @@
+{
+  "evolutions": {
+    "jellymon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    3
+  ]
+}

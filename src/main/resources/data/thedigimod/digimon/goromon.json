@@ -1,0 +1,12 @@
+{
+  "evolutions": {
+    "sunarizamon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    6
+  ]
+}

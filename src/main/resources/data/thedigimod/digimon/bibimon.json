@@ -1,0 +1,12 @@
+{
+  "evolutions": {
+    "pulsemon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    5
+  ]
+}

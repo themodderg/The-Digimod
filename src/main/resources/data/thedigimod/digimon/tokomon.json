@@ -1,0 +1,12 @@
+{
+  "evolutions": {
+    "patamon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    8
+  ]
+}
