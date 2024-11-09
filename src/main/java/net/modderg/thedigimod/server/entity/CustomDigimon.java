@@ -219,6 +219,10 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return this.getEntityData().get(PREEVO);
     }
 
+    public String[] getPreEvos() {
+        return Arrays.stream(getPreEvo().split("-")).filter(s -> !s.equals("a")).toArray(String[]::new);
+    }
+
     protected static final EntityDataAccessor<String> NICKNAME = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.STRING);
 
     public void setNickName(String i) {
@@ -557,22 +561,24 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public void deEvolveDigimon() {
-        if (!(this.getEvoStage() - 1 >= 0 && !this.getPreEvo().split("-")[this.getEvoStage() - 1].equals("a")))
+
+        String[] preEvos = getPreEvos();
+        if (preEvos.length == 0)
             return;
 
-        CustomDigimon prevo = (CustomDigimon) InitDigimons.digimonMap.get(this.getPreEvo().split("-")[this.getEvoStage() - 1]).get().create(this.level());
+        CustomDigimon preEvo = (CustomDigimon) InitDigimons.digimonMap.get(preEvos[preEvos.length-1]).get().create(this.level());
 
-        assert prevo != null;
-        prevo.copyOtherDigi(this);
+        assert preEvo != null;
+        preEvo.copyOtherDigi(this);
 
-        prevo.setCurrentLevel(prevo.getMinLevel() + (prevo.getMaxLevel() - prevo.getMinLevel())/3);
-        prevo.setAttackStat(prevo.getMaxStat() / 4);
-        prevo.setDefenceStat(prevo.getMaxStat() / 4);
-        prevo.setSpAttackStat(prevo.getMaxStat() / 4);
-        prevo.setSpDefenceStat(prevo.getMaxStat() / 4);
-        prevo.setHealthStat(prevo.getMaxStat() / 4);
+        preEvo.setCurrentLevel(preEvo.getMinLevel() + (preEvo.getMaxLevel() - preEvo.getMinLevel())/3);
+        preEvo.setAttackStat(preEvo.getMaxStat() / 4);
+        preEvo.setDefenceStat(preEvo.getMaxStat() / 4);
+        preEvo.setSpAttackStat(preEvo.getMaxStat() / 4);
+        preEvo.setSpDefenceStat(preEvo.getMaxStat() / 4);
+        preEvo.setHealthStat(preEvo.getMaxStat() / 4);
 
-        this.level().addFreshEntity(prevo);
+        this.level().addFreshEntity(preEvo);
         this.remove(RemovalReason.UNLOADED_TO_CHUNK);
     }
 

@@ -138,12 +138,12 @@ public class DigiviceScreenStats {
                     iconX+14,iconY-6,8,9);
 
         int prevoX = edgeX+6;
-        String[] preEvos = cd.getPreEvo().split("-");
+        String[] preEvos = cd.getPreEvos();
 
         int prevoIter = 0;
 
-        while (!preEvos[prevoIter].equals("a")){
-            digitalBlit(graphics,"icons/"+ preEvos[prevoIter] +".png",
+        for (String s : preEvos){
+            digitalBlit(graphics,"icons/"+ s +".png",
                     prevoX,screenHeight-88 + 21*prevoIter,20,20);
 
             prevoIter++;
