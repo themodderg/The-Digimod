@@ -15,8 +15,8 @@ import net.modderg.thedigimod.server.entity.CustomDigimon;
 import net.modderg.thedigimod.server.sound.DigiSounds;
 import org.jetbrains.annotations.NotNull;
 
-import static net.modderg.thedigimod.client.gui.GuiStats.renderAnalysisGui;
-import static net.modderg.thedigimod.client.gui.GuiCommands.renderCommands;
+import static net.modderg.thedigimod.client.gui.DigiviceScreenStats.renderAnalysisGui;
+import static net.modderg.thedigimod.client.gui.DigiviceScreenCommands.renderCommands;
 
 @OnlyIn(Dist.CLIENT)
 
@@ -56,7 +56,7 @@ public class DigiviceScreen extends Screen {
         if (this.getMinecraft() == null) return false;
 
         if (KeyBindings.NAVIGATING_KEY.matches(keyCode, scanCode)) {
-            GuiStats.switchGui();
+            DigiviceScreenStats.switchGui();
             Minecraft.getInstance().player.playNotifySound(DigiSounds.R_KEY_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
             return true;
         }

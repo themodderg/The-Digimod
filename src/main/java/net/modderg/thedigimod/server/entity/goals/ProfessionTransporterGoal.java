@@ -105,6 +105,9 @@ public class ProfessionTransporterGoal extends ProfessionAbstractGoal {
         if(currentBlock instanceof ChestBlockEntity chest) {
             IItemHandler handler =  chest.getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null);
 
+            if(handler == null)
+                return false;
+
             if(IntStream.range(0,chest.getContainerSize())
                                 .anyMatch(i -> handler.insertItem(i, digimon.getPickedItem(), true).getCount() < digimon.getPickedItem().getCount())) {
                 foundChest = chest;
@@ -116,18 +119,20 @@ public class ProfessionTransporterGoal extends ProfessionAbstractGoal {
     };
 
     public void putStuffInChest(){
-        IItemHandler handler = foundChest.getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null);
-
-        int slot = IntStream.range(0, foundChest.getContainerSize())
-                .filter(i -> handler.insertItem(i, digimon.getPickedItem(), true).getCount() < digimon.getPickedItem().getCount())
-                .findFirst()
-                .orElse(-1);
-        if (slot == -1) foundChest = null;
-        else {
-            ItemStack newItem = handler.insertItem(slot, digimon.getPickedItem(), false);
-            digimon.setPickedItem(newItem);
-            hasItemsToPick();
-            foundChest = null;
-        }
+        foundChest.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(
+                handler -> {
+                    int slot = IntStream.range(0, foundChest.getContainerSize())
+                            .filter(i -> handler.insertItem(i, digimon.getPickedItem(), true).getCount() < digimon.getPickedItem().getCount())
+                            .findFirst()
+                            .orElse(-1);
+                    if (slot == -1) foundChest = null;
+                    else {
+                        ItemStack newItem = handler.insertItem(slot, digimon.getPickedItem(), false);
+                        digimon.setPickedItem(newItem);
+                        hasItemsToPick();
+                        foundChest = null;
+                    }
+                }
+        );
     }
 }

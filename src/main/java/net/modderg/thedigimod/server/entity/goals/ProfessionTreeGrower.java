@@ -115,6 +115,9 @@ public class ProfessionTreeGrower extends ProfessionAbstractGoal{
         if(currentBlock instanceof ChestBlockEntity chest) {
             IItemHandler handler =  chest.getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null);
 
+            if(handler == null)
+                return false;
+
             if(IntStream.range(0,chest.getContainerSize())
                     .anyMatch(i -> handler.getStackInSlot(i).is(ItemTags.SAPLINGS))) {
                 foundChest = chest;
@@ -151,17 +154,19 @@ public class ProfessionTreeGrower extends ProfessionAbstractGoal{
     }
 
     public void takeSaplingFromChest(){
-        IItemHandler handler = foundChest.getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null);
-
-        int slot = IntStream.range(0, foundChest.getContainerSize())
-                .filter(i -> handler.getStackInSlot(i).is(ItemTags.SAPLINGS))
-                .findFirst()
-                .orElse(-1);
-        if (slot == -1) stop();
-        else {
-            ItemStack newItem = handler.extractItem(slot,1,false);
-            digimon.setPickedItem(newItem);
-            foundChest = null;
-        }
+        foundChest.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(
+                handler -> {
+                    int slot = IntStream.range(0, foundChest.getContainerSize())
+                            .filter(i -> handler.getStackInSlot(i).is(ItemTags.SAPLINGS))
+                            .findFirst()
+                            .orElse(-1);
+                    if (slot == -1) stop();
+                    else {
+                        ItemStack newItem = handler.extractItem(slot,1,false);
+                        digimon.setPickedItem(newItem);
+                        foundChest = null;
+                    }
+                }
+        );
     }
 }

@@ -25,7 +25,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.IntStream;
 
-public class GuiStats {
+public class DigiviceScreenStats {
 
     private static int guiId = 1;
     public static void switchGui(){guiId = guiId + (guiId == 2 ? -guiId : 1);}
@@ -171,6 +171,10 @@ public class GuiStats {
             }
         });
 
+        if(x>= prevoX && prevoX + 20 >=x && y>= screenHeight-88 && screenHeight-5 >=y)
+            digitalBlit(graphics,"gui/dark_shard_cond.png",
+                    x-25,y-22,25,24);
+
         if(renderCond[0] != null){
             EvolutionCondition cond = renderCond[0];
 
@@ -179,12 +183,10 @@ public class GuiStats {
             renderEvoConditions(graphics,cond,x-69,y, I18n.get("entity.thedigimod." + cond.getEvolution()), cond.checkConditions());
         }
 
-        if(minecraft.player != null && cd.isOwnedBy(minecraft.player))
-            renderCommandMemoryButton((DigiviceScreen) minecraft.screen, screenWidth, screenHeight, cd, prevoX - 27);
-
-        if(x>= prevoX && prevoX + 20 >=x && y>= screenHeight-88 && screenHeight-5 >=y)
-            digitalBlit(graphics,"gui/dark_shard_cond.png",
-                    x-25,y-22,25,24);
+        if(minecraft.player != null && cd.isOwnedBy(minecraft.player)){
+            renderCommandMemoryButton((DigiviceScreen) minecraft.screen, screenHeight, cd, prevoX - 27);
+            renderCommandLineButton((DigiviceScreen) minecraft.screen, screenHeight, cd, prevoX - 27);
+        }
     }
 
     private static void renderProfessionIcons(GuiGraphics graphics, int screenWidth, int screenHeight, CustomDigimon cd){
@@ -211,7 +213,7 @@ public class GuiStats {
 
     private static final ResourceLocation MEMORYBUTTON =new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/button_memory.png");
 
-    public static void renderCommandMemoryButton(DigiviceScreen screen, int screenWidth, int screenHeight, CustomDigimon cd, int offset) {
+    public static void renderCommandMemoryButton(DigiviceScreen screen, int screenHeight, CustomDigimon cd, int offset) {
 
         ImageButton attButton = new ImageButton(offset, screenHeight - 22, 20, 20, 0, 0, 0, MEMORYBUTTON, 20, 20,
                 (button) -> {
@@ -219,6 +221,16 @@ public class GuiStats {
             Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
             Minecraft.getInstance().setScreen(null);
         });
+
+        screen.addRenderableWidget(attButton);
+    }
+
+    private static final ResourceLocation LINEBUTTON =new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/button_line.png");
+
+    public static void renderCommandLineButton(DigiviceScreen screen, int screenHeight, CustomDigimon cd, int offset) {
+
+        ImageButton attButton = new ImageButton(offset, screenHeight - 44, 20, 20, 0, 0, 0, LINEBUTTON, 20, 20,
+                (button) -> Minecraft.getInstance().setScreen(new EvoTreeScreen(Component.empty(), cd)));
 
         screen.addRenderableWidget(attButton);
     }

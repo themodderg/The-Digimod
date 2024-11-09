@@ -25,7 +25,7 @@ public class ProjectileEffectFire extends ProjectileEffect{
 
     @Override
     public void applyBlockEffects(BlockHitResult target) {
-        if(ModCommonConfigs.FIRE_ATTACKS.get())
-            flint.useOn(new UseOnContext(projectile.level(), null, InteractionHand.MAIN_HAND, flint, target));
+        if(ModCommonConfigs.FIRE_ATTACKS.get() && !projectile.level().players().isEmpty())
+            flint.useOn(new UseOnContext(projectile.level(), projectile.level().players().get(0), InteractionHand.MAIN_HAND, flint, target));
     }
 }

@@ -5,7 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.CommonColors;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
-import net.modderg.thedigimod.client.gui.GuiStats;
+import net.modderg.thedigimod.client.gui.DigiviceScreenStats;
 
 import java.util.LinkedList;
 
@@ -91,7 +91,7 @@ public class EvolutionCondition {
         public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
             guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_xp.png"),
                     x,y,0,0,69,11, 69,11);
-            guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/item/"+ GuiStats.getXpItem(xpId) +".png"),
+            guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/item/"+ DigiviceScreenStats.getXpItem(xpId) +".png"),
                     x+2,y,0,0,12,12, 12,12);
             guiGraphics.drawString(Minecraft.getInstance().font, ">"+Integer.toString(min), x+16, y+3,CommonColors.WHITE);
         }

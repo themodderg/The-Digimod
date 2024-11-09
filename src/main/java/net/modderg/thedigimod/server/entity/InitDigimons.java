@@ -705,7 +705,7 @@ public class InitDigimons {
                                     .setDefaultSpMove("thunderbolt")
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.DOKIMON)
-                                    .setAnimations("idle9", null, "walk5", null, null, "shoot5")
+                                    .setAnimations("idle9", "sit3", "walk5", null, null, "shoot5")
                             , MobCategory.CREATURE)
                     .sized(1f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "thunderballmon").toString()));

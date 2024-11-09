@@ -39,33 +39,25 @@ public class DigimonJsonDataManager {
                                 evolutions.getAsJsonObject(name).getAsJsonObject("conditions"), name, digimon))
                         .toList().toArray(new EvolutionCondition[0]);
 
-                digimon.evolutionConditions = new EvolutionCondition[conds.length];
-
-                IntStream.range(0, conds.length).forEach(i -> {
-                    conds[i].setDigimon(digimon);
-                    digimon.evolutionConditions[i] = conds[i];
-                });
+                digimon.evolutionConditions = IntStream.range(0, conds.length)
+                        .mapToObj(i -> {
+                            conds[i].setDigimon(digimon);
+                            return conds[i];
+                        })
+                        .toArray(EvolutionCondition[]::new);
             }
 
             if (json.has("profession")) {
                 profession = json.getAsJsonPrimitive("profession").getAsString();
-
                 digimon.profession = profession;
 
-                if (Objects.equals(profession, "lumberjack"))
-                    digimon.goalSelector.addGoal(8, new ProfessionLumberjackGoal(digimon));
-
-                if (Objects.equals(profession, "transporter"))
-                    digimon.goalSelector.addGoal(8, new ProfessionTransporterGoal(digimon));
-
-                if (Objects.equals(profession, "farmer"))
-                    digimon.goalSelector.addGoal(8, new ProfessionFarmerGoal(digimon));
-
-                if (Objects.equals(profession, "tree_lover"))
-                    digimon.goalSelector.addGoal(8, new ProfessionTreeGrower(digimon));
-
-                if (Objects.equals(profession, "miner"))
-                    digimon.goalSelector.addGoal(8, new ProfessionMinerGoal(digimon));
+                switch (profession) {
+                    case "lumberjack" -> digimon.goalSelector.addGoal(8, new ProfessionLumberjackGoal(digimon));
+                    case "transporter" -> digimon.goalSelector.addGoal(8, new ProfessionTransporterGoal(digimon));
+                    case "farmer" -> digimon.goalSelector.addGoal(8, new ProfessionFarmerGoal(digimon));
+                    case "tree_lover" -> digimon.goalSelector.addGoal(8, new ProfessionTreeGrower(digimon));
+                    case "miner" -> digimon.goalSelector.addGoal(8, new ProfessionMinerGoal(digimon));
+                }
             }
         }
     }

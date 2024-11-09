@@ -11,7 +11,7 @@ import net.modderg.thedigimod.client.packet.*;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import net.modderg.thedigimod.server.sound.DigiSounds;
 
-public class GuiCommands {
+public class DigiviceScreenCommands {
 
     public static void renderCommands(DigiviceScreen screen, Entity target) {
 

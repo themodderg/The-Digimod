@@ -48,7 +48,7 @@ import net.modderg.thedigimod.server.entity.managers.EvolutionCondition;
 import net.modderg.thedigimod.server.entity.managers.MoodManager;
 import net.modderg.thedigimod.server.entity.managers.ParticleManager;
 import net.modderg.thedigimod.server.goods.AbstractTrainingGood;
-import net.modderg.thedigimod.client.gui.GuiStats;
+import net.modderg.thedigimod.client.gui.DigiviceScreenStats;
 import net.modderg.thedigimod.server.item.AdminItems;
 import net.modderg.thedigimod.server.item.BabyDigimonItems;
 import net.modderg.thedigimod.server.item.InitItems;
@@ -137,9 +137,8 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return xpDrop;
     }
 
-    public CustomDigimon setXpDrop(int... xp) {
+    public void setXpDrop(int... xp) {
         xpDrop = xp;
-        return this;
     }
 
     protected static final int MAXLEVEL = 65;
@@ -558,23 +557,23 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public void deEvolveDigimon() {
-        if (this.getEvoStage() - 1 >= 0 && !this.getPreEvo().split("-")[this.getEvoStage() - 1].equals("a")) {
+        if (!(this.getEvoStage() - 1 >= 0 && !this.getPreEvo().split("-")[this.getEvoStage() - 1].equals("a")))
+            return;
 
-            CustomDigimon prevo = (CustomDigimon) InitDigimons.digimonMap.get(this.getPreEvo().split("-")[this.getEvoStage() - 1]).get().create(this.level());
+        CustomDigimon prevo = (CustomDigimon) InitDigimons.digimonMap.get(this.getPreEvo().split("-")[this.getEvoStage() - 1]).get().create(this.level());
 
-            assert prevo != null;
-            prevo.copyOtherDigi(this);
+        assert prevo != null;
+        prevo.copyOtherDigi(this);
 
-            prevo.setCurrentLevel(prevo.getMinLevel() + (prevo.getMaxLevel() - prevo.getMinLevel())/3);
-            prevo.setAttackStat(prevo.getMaxStat() / 4);
-            prevo.setDefenceStat(prevo.getMaxStat() / 4);
-            prevo.setSpAttackStat(prevo.getMaxStat() / 4);
-            prevo.setSpDefenceStat(prevo.getMaxStat() / 4);
-            prevo.setHealthStat(prevo.getMaxStat() / 4);
+        prevo.setCurrentLevel(prevo.getMinLevel() + (prevo.getMaxLevel() - prevo.getMinLevel())/3);
+        prevo.setAttackStat(prevo.getMaxStat() / 4);
+        prevo.setDefenceStat(prevo.getMaxStat() / 4);
+        prevo.setSpAttackStat(prevo.getMaxStat() / 4);
+        prevo.setSpDefenceStat(prevo.getMaxStat() / 4);
+        prevo.setHealthStat(prevo.getMaxStat() / 4);
 
-            this.level().addFreshEntity(prevo);
-            this.remove(RemovalReason.UNLOADED_TO_CHUNK);
-        }
+        this.level().addFreshEntity(prevo);
+        this.remove(RemovalReason.UNLOADED_TO_CHUNK);
     }
 
     public void copyOtherDigiAndData(CustomDigimon d) {
@@ -622,7 +621,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
             saveGainedXp(id);
             if(level().isClientSide())
                 particleManager.eatData(
-                        new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(AdminItems.adminmMap.get(GuiStats.getXpItem(id)).get())), this);
+                        new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(AdminItems.adminmMap.get(DigiviceScreenStats.getXpItem(id)).get())), this);
             else
                 PacketInit.sendToAll(new SToCSGainXpPacket(this.getId(), id));
         }
@@ -941,7 +940,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
     @Nullable
     @Override
-    public AbstractContainerMenu createMenu(int p_39954_, Inventory p_39955_, Player p_39956_) {
+    public AbstractContainerMenu createMenu(int p_39954_, @NotNull Inventory p_39955_, @NotNull Player p_39956_) {
         return new DigimonMenu(p_39954_, p_39955_, this);
     }
 
@@ -1172,14 +1171,13 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
                 });
 
                 dropItem((Item) getReincarnateTo()[random.nextInt(getReincarnateTo().length)].get(), 101);
-            } else {
-                if (source.getEntity() instanceof CustomDigimon killer) {
+
+            } else if (this.getLastHurtByMob() instanceof CustomDigimon killer) {
 
                     int bossMultiplier = (this.isBoss() && killer.getEvoStage() == this.getEvoStage()) ? 3 : 1;
 
                     dropDigiLoot(killer, bossMultiplier, bossMultiplier);
                 }
-            }
         }
         super.die(source);
     }

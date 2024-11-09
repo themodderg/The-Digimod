@@ -7,6 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
 import net.modderg.thedigimod.server.sound.DigiSounds;
+import org.jetbrains.annotations.NotNull;
 
 public class DarkTowerShardItem extends DigimonItem {
     public DarkTowerShardItem(Properties p_41383_) {
@@ -14,7 +15,7 @@ public class DarkTowerShardItem extends DigimonItem {
     }
 
     @Override
-    public InteractionResult interactLivingEntity(ItemStack item, Player player, LivingEntity entity, InteractionHand hand) {
+    public @NotNull InteractionResult interactLivingEntity(@NotNull ItemStack item, @NotNull Player player, @NotNull LivingEntity entity, @NotNull InteractionHand hand) {
         if(entity instanceof CustomDigimon cd && cd.getOwner() != null && cd.isOwnedBy(player)){
             cd.deEvolveDigimon();
             entity.playSound(DigiSounds.DIGITRON_SOUND.get(), 0.25F, 1.0F);

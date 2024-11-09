@@ -137,6 +137,9 @@ public class ProfessionFarmerGoal extends ProfessionAbstractGoal{
         if(currentBlock instanceof ChestBlockEntity chest) {
             IItemHandler handler =  chest.getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null);
 
+            if(handler == null)
+                return false;
+
             if(IntStream.range(0,chest.getContainerSize())
                                 .anyMatch(i -> isCropItem(handler.getStackInSlot(i)))) {
                 foundChest = chest;
@@ -148,19 +151,21 @@ public class ProfessionFarmerGoal extends ProfessionAbstractGoal{
     };
 
     public void takeCropFromChest(){
-        IItemHandler handler = foundChest.getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null);
+        foundChest.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(
+                handler -> {
+                    int slot = IntStream.range(0, foundChest.getContainerSize())
+                            .filter(i -> isCropItem(handler.getStackInSlot(i)))
+                            .findFirst()
+                            .orElse(-1);
 
-        int slot = IntStream.range(0, foundChest.getContainerSize())
-                .filter(i -> isCropItem(handler.getStackInSlot(i)))
-                .findFirst()
-                .orElse(-1);
-
-        if (slot == -1) stop();
-        else {
-            ItemStack newItem = handler.extractItem(slot,1,false);
-            digimon.setPickedItem(newItem);
-            foundChest = null;
-        }
+                    if (slot == -1) stop();
+                    else {
+                        ItemStack newItem = handler.extractItem(slot,1,false);
+                        digimon.setPickedItem(newItem);
+                        foundChest = null;
+                    }
+                }
+        );
     }
 
     public boolean isCropItem(ItemStack item){

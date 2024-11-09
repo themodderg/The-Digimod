@@ -117,6 +117,18 @@ public class PacketInit {
                 .decoder(CToSEntityJoinedClientPacket::new)
                 .consumerMainThread(CToSEntityJoinedClientPacket::handle)
                 .add();
+
+        INSTANCE.messageBuilder(StoCGetTreeStringsPacket.class, id++)
+                .encoder(StoCGetTreeStringsPacket::encode)
+                .decoder(StoCGetTreeStringsPacket::new)
+                .consumerMainThread(StoCGetTreeStringsPacket::handle)
+                .add();
+
+        INSTANCE.messageBuilder(CToSGetTreeStringsPacket.class, id++)
+                .encoder(CToSGetTreeStringsPacket::encode)
+                .decoder(CToSGetTreeStringsPacket::new)
+                .consumerMainThread(CToSGetTreeStringsPacket::handle)
+                .add();
     }
 
     public static void sendToServer(Object msg){
@@ -126,8 +138,7 @@ public class PacketInit {
     public static void sendToClient(Object msg, ServerPlayer player)
     {
         if (INSTANCE.isRemotePresent(player.connection.connection))
-        {
-            INSTANCE.send(PacketDistributor.PLAYER.with(()-> player), msg);        }
+            INSTANCE.send(PacketDistributor.PLAYER.with(()-> player), msg);
     }
 
     public static void sendToAll(Object msg)
