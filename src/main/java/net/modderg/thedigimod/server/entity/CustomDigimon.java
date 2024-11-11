@@ -146,7 +146,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     protected static final int MAXULTIMATE = 500;
     public static final int MAXMEGASTAT = 999;
 
-    protected int evoStage;
+    protected int evoStage = 1;
 
     public int getEvoStage() {
         return evoStage;
@@ -157,39 +157,39 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return this;
     }
 
-    public Boolean isBaby2() {
-        return getEvoStage() == 0;
-    }
+    public boolean isBaby() {return isBaby1() || isBaby2();}
+
+    public Boolean isBaby1() {return getEvoStage() == 0;}
+
+    public Boolean isBaby2() {return getEvoStage() == 1;}
 
     public Boolean isRookie() {
-        return getEvoStage() == 1;
-    }
-
-    public Boolean isChampion() {
         return getEvoStage() == 2;
     }
 
-    public Boolean isUltimate() {
+    public Boolean isChampion() {
         return getEvoStage() == 3;
     }
 
+    public Boolean isUltimate() {
+        return getEvoStage() == 4;
+    }
+
     public int getMaxStat() {
-        return this.isBaby2() ? 25 : (this.isRookie() ? 100 : (this.isChampion() ? MAXADULT : (this.isUltimate() ? MAXULTIMATE : MAXMEGASTAT)));
+        return this.isBaby1() ? 2 : (this.isBaby2() ? 25 : (this.isRookie() ? 100 : (this.isChampion() ? MAXADULT : (this.isUltimate() ? MAXULTIMATE : MAXMEGASTAT))));
     }
 
     public int getMaxLevel() {
-        return this.isBaby2() ? 5 : (this.isRookie() ? 15 : (this.isChampion() ? 35 : (this.isUltimate() ? 70 : 100)));
+        return this.isBaby1() ? 2 : (this.isBaby2() ? ROOKIE_EVOLUTION_LEVEL.get()-1 : (this.isRookie() ? CHAMPION_EVOLUTION_LEVEL.get()-1 : (this.isChampion() ? ULTIMATE_EVOLUTION_LEVEL.get()-1 : (this.isUltimate() ? 70 : 100))));
     }
 
     public int getMinLevel() {
-        return this.isBaby2() ? 1 : (this.isRookie() ? 6 : (this.isChampion() ? 16 : (this.isUltimate() ? 36 : 71)));
+        return this.isBaby1() ? 1 : (this.isBaby2() ? 2 : (this.isRookie() ? ROOKIE_EVOLUTION_LEVEL.get() : (this.isChampion() ? CHAMPION_EVOLUTION_LEVEL.get() : (this.isUltimate() ? ULTIMATE_EVOLUTION_LEVEL.get() : 71))));
     }
 
     public Boolean evolutionLevelAchieved() {
         return
-                (isBaby2() && this.getCurrentLevel() >= ROOKIE_EVOLUTION_LEVEL.get()) ||
-                        (isRookie() && this.getCurrentLevel() >= CHAMPION_EVOLUTION_LEVEL.get()) ||
-                        (isChampion() && this.getCurrentLevel() >= ULTIMATE_EVOLUTION_LEVEL.get());
+                this.getCurrentLevel() > this.getMaxLevel();
     }
 
     public Boolean isEvolving() {
@@ -234,24 +234,12 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public CustomDigimon setAnimations(String ia, String sa, String wa, String fa, String ata, String sha) {
-        if (ia != null) {
-            idleAnim = ia;
-        }
-        if (sa != null) {
-            sitAnim = sa;
-        }
-        if (wa != null) {
-            walkAnim = wa;
-        }
-        if (fa != null) {
-            flyAnim = fa;
-        }
-        if (ata != null) {
-            attackAnim = ata;
-        }
-        if (sha != null) {
-            shootAnim = sha;
-        }
+        if (ia != null) idleAnim = ia;
+        if (sa != null) sitAnim = sa;
+        if (wa != null) walkAnim = wa;
+        if (fa != null) flyAnim = fa;
+        if (ata != null) attackAnim = ata;
+        if (sha != null) shootAnim = sha;
         return this;
     }
 
@@ -332,13 +320,11 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
         StringBuilder sb = new StringBuilder();
 
-        for (int i = 0; i < ss.length; i++) {
-            if (i == s) {
+        for (int i = 0; i < ss.length; i++)
+            if (i == s)
                 sb.append(Integer.parseInt(ss[i]) + 1 + "-");
-            } else {
+            else
                 sb.append(ss[i] + "-");
-            }
-        }
 
         this.getEntityData().set(SPECIFICXPS, sb.toString());
     }
@@ -525,11 +511,10 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
     @Override
     public void setCustomName(@Nullable Component component) {
-        if (component != null && !component.getString().isEmpty()) {
+        if (component != null && !component.getString().isEmpty())
             this.setNickName(component.getString());
-        } else {
+        else
             component = Component.literal("Digimon");
-        }
         super.setCustomName(Component.literal(component.getString() + " (" + this.getCurrentLevel() + "Lv)"));
     }
 
@@ -588,9 +573,8 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public void copyOtherDigi(CustomDigimon d) {
-        if (d.getOwner() != null) {
+        if (d.getOwner() != null)
             this.tame((Player) d.getOwner());
-        }
 
         this.setMovementID(1);
         this.setNickName(d.getNickName());
@@ -736,7 +720,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         if (!this.isTame()) {
 
             this.setHealthStat(Math.min(getMaxStat(),
-                    random.nextInt(this.isBaby2() ? 1 : (this.isRookie() ? 25 : (this.isChampion() ? 100 : (this.isUltimate() ? MAXADULT : MAXULTIMATE))), getMaxStat())));
+                    random.nextInt(this.isBaby() ? 1 : (this.isRookie() ? 25 : (this.isChampion() ? 100 : (this.isUltimate() ? MAXADULT : MAXULTIMATE))), getMaxStat())));
 
             this.setHealth((float) this.getHealthStat());
             this.setCurrentLevel((int) Math.max(getMinLevel(), getMaxLevel() * getHealth() / getMaxStat()));
@@ -1064,6 +1048,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
 
+    int baby1Evolve = 6000;
     @Override
     public void tick() {
         checkChangeStats();
@@ -1074,7 +1059,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         if(this.getMovementID() == -2 && !this.level().getGameRules().getRule(GameRules.RULE_MOBGRIEFING).get())
             this.changeMovementID();
 
-        if(this.isBaby2() && this.getVehicle() instanceof Player player && player.isShiftKeyDown())
+        if(this.isBaby() && this.getVehicle() instanceof Player player && player.isShiftKeyDown())
             getOffPlayerHead();
 
         if (evoCount == 1)
@@ -1086,15 +1071,17 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
             particleManager.spawnEvoParticles(this);
         }
 
-        if (this.moodManager.getMoodPoints() < 100 && this.isTame() && random.nextInt(0, 150) == 1) {
+        if (this.moodManager.getMoodPoints() < 100 && this.isTame() && random.nextInt(0, 150) == 1)
             particleManager.spawnBubbleParticle(DigitalParticles.MEAT_BUBBLE, this);
-        }
 
         if(this.isAggressive() && !(this.getTarget() instanceof AbstractTrainingGood) && ticksToShootAnim-- < 0) resetAttackGoals();
 
-        if (this.isTame() && this.random.nextInt(200) == 2)
-            moodManager.spawnMoodParticle();
-
+        if (this.isTame()){
+            if(this.random.nextInt(200) == 2)
+                moodManager.spawnMoodParticle();
+            if(this.isBaby1() && baby1Evolve-- <= 0)
+                this.gainSpecificXp(0);
+        }
         super.tick();
     }
 
@@ -1190,11 +1177,14 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
     public void dropDigiLoot(CustomDigimon killer, int repeat, int multiplier){
 
+        if (this.isBaby1())
+            return;
+
         for (int i = 0; i < repeat; i++) {
 
-            if (killer.getEvoStage() <= this.getEvoStage()) {
+            if (killer.getEvoStage() <= this.getEvoStage())
                 killer.setBattlesStat(killer.getBattlesStat() + 1);
-            }
+
 
             dropItem((Item) getReincarnateTo()[random.nextInt(getReincarnateTo().length)].get(), (CHANCE_DROP_BABY.get() * multiplier));
 
@@ -1213,7 +1203,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
                 dropItem(InitItems.HEALTH_BYTE.get(), (CHANCE_DROP_BYTES.get() * multiplier));
             }
 
-            for (int j = 0; j <= (this.isBaby2() ? 2 : this.isRookie() ? 7 : this.isChampion() ? 20 : this.isUltimate() ? 40 : 60); j++) {
+            for (int j = 0; j <= (this.isBaby2() ? 0 :this.isBaby2() ? 2 : this.isRookie() ? 7 : this.isChampion() ? 20 : this.isUltimate() ? 40 : 60); j++) {
                 if ((chanceOverHundred(80 * multiplier))) {
                     killer.gainSpecificXp(this.getXpDrop()[random.nextInt(0, this.getXpDrop().length)]);
                 }
@@ -1280,16 +1270,17 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public List<Float> scalesList = List.of(
-        BABY_SCALE.get() * 0.01F * 0.85F,
-        ROOKIE_SCALE.get() * 0.01F,
-        CHAMPION_SCALE.get() * 0.01F * 1.15F,
-        ULTIMATE_SCALE.get() * 0.01F,
-        BOSS_SCALE.get() * 0.01F * 1.5F
+            BABY_SCALE.get() * 0.01F * 0.85F,
+            BABY_SCALE.get() * 0.01F * 0.85F,
+            ROOKIE_SCALE.get() * 0.01F,
+            CHAMPION_SCALE.get() * 0.01F * 1.15F,
+            ULTIMATE_SCALE.get() * 0.01F,
+            BOSS_SCALE.get() * 0.01F * 1.5F
     );
 
     @Override
     public float getScale() {
-        int index = this.isBoss() ? 4 : this.getEvoStage();
+        int index = this.isBoss() ? 5 : this.getEvoStage();
 
         return scalesList.get(index);
     }
@@ -1314,10 +1305,12 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
     //Sounds
 
+
+
     protected void playStepSound(@NotNull BlockPos p_28254_, @NotNull BlockState p_28255_) {
         if(this.isBoss() || this.isUltimate())
             this.playSound(DigiSounds.ULTIMATE_STEPS.get(), 0.30F, 1.0F);
-        else if (this.isBaby2())
+        else if (this.isBaby())
             this.playSound(DigiSounds.BABY_STEPS.get(), 0.25F, 1.0F);
         else if (this.isRookie() || this.getType().equals(InitDigimons.MAMEMON.get()) || this.getType().equals(InitDigimons.MAMETYRAMON.get()))
             this.playSound(DigiSounds.ROOKIE_STEPS.get(), 0.20F, 1.0F);
@@ -1342,9 +1335,9 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
                 return PlayState.CONTINUE;
             }
 
-            if (digimon.isMoving(event)) {
+            if (digimon.isMoving(event))
                 event.getController().setAnimation(RawAnimation.begin().then(digimon.walkAnim, Animation.LoopType.LOOP));
-            } else {
+            else
                 if (digimon.isInSittingPose() || digimon.getVehicle() != null) {
                     event.getController().setAnimation(RawAnimation.begin().then(digimon.sitAnim, Animation.LoopType.HOLD_ON_LAST_FRAME));
                     return PlayState.CONTINUE;
@@ -1352,7 +1345,6 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
                     event.getController().setAnimation(RawAnimation.begin().then(digimon.idleAnim, Animation.LoopType.LOOP));
                     return PlayState.CONTINUE;
                 }
-            }
             return PlayState.CONTINUE;
         });
     }

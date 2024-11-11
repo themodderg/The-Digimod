@@ -1,0 +1,12 @@
+{
+  "evolutions": {
+    "koromon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    0
+  ]
+}

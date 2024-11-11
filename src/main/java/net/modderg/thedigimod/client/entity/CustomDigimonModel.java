@@ -53,8 +53,6 @@ public class CustomDigimonModel<D extends CustomDigimon> extends GeoModel<Custom
     }
 
 
-
-
     @Override
     public RenderType getRenderType(CustomDigimon animatable, ResourceLocation texture) {
         if(animatable.isEvolving())

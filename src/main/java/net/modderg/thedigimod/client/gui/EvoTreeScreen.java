@@ -52,18 +52,23 @@ public class EvoTreeScreen extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int p_96554_) {
-
-        if (keyCode == InputConstants.KEY_DOWN) {
-            guiOffset = Math.max(height/2 - treeSize, guiOffset - 2);
-            return true;
-        }
-
-        if (keyCode == InputConstants.KEY_UP) {
-            guiOffset = Math.min(0, guiOffset + 2);
-            return true;
-        }
+        if (keyCode == InputConstants.KEY_UP || keyCode == InputConstants.KEY_W)
+            guiOffset = Math.max(height/2 - treeSize, guiOffset - 3);
+        if (keyCode == InputConstants.KEY_DOWN|| keyCode == InputConstants.KEY_S)
+            guiOffset = Math.min(0, guiOffset + 3);
 
         return super.keyPressed(keyCode, scanCode, p_96554_);
+    }
+
+    @Override
+    public boolean mouseScrolled(double p_94686_, double p_94687_, double delta) {
+        if (delta < 0)
+            guiOffset = Math.max(height/2 - treeSize, guiOffset - 3);
+        else if (delta > 0)
+            guiOffset = Math.min(0, guiOffset + 3);
+
+
+        return super.mouseScrolled(p_94686_, p_94687_, delta);
     }
 
     static final ResourceLocation LINE_GRAPH = new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/line_graph.png");

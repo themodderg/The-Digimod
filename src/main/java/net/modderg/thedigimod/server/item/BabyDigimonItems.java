@@ -35,7 +35,7 @@ public class BabyDigimonItems {
                 .collect(Collectors.toMap(itemNameList::get, itemList::get));
     }
 
-    public static final RegistryObject<Item> BOTAMON = BABIES.register("botamon", () -> new BabyDigimonItem(new Item.Properties().stacksTo(16).fireResistant(), InitDigimons.KOROMON, "Koromon"));
+    public static final RegistryObject<Item> BOTAMON = BABIES.register("botamon", () -> new BabyDigimonItem(new Item.Properties().stacksTo(16).fireResistant(), InitDigimons.BOTAMON, "Botamon"));
     public static final RegistryObject<Item> CHICOMON = BABIES.register("chicomon", () -> new BabyDigimonItem(new Item.Properties().stacksTo(16).fireResistant(), InitDigimons.CHIBIMON, "Chibimon"));
     public static final RegistryObject<Item> BUBBMON = BABIES.register("bubbmon", () -> new BabyDigimonItem(new Item.Properties().stacksTo(16).fireResistant(), InitDigimons.MOCHIMON, "Mochimon"));
     public static final RegistryObject<Item> PUNIMON = BABIES.register("punimon", () -> new BabyDigimonItem(new Item.Properties().stacksTo(16).fireResistant(), InitDigimons.TSUNOMON, "Tsunomon"));

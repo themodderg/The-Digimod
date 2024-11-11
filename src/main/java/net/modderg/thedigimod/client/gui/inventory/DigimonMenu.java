@@ -48,10 +48,10 @@ public class DigimonMenu extends AbstractContainerMenu {
     private void createDigimonInventory(CustomDigimon digimon){
         digimon.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(inventory -> {
 
-            int maxColumn = !digimon.isBaby2() ? inventory.getSlots()/3 : 3;
+            int maxColumn = !digimon.isBaby() ? inventory.getSlots()/3 : 3;
             int columnOffset = (3 - maxColumn)/2;
 
-            for(int row = 0; row < (!digimon.isBaby2() ? 3 : 2); row++)
+            for(int row = 0; row < (!digimon.isBaby() ? 3 : 2); row++)
                 for(int column = 0; column < maxColumn; column++)
                     addSlot(new SlotItemHandler(inventory, maxColumn * row + column, 62 + column * 18 + columnOffset * 18, 17 + row * 18));
         });
