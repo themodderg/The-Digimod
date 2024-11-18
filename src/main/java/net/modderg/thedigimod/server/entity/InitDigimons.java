@@ -44,8 +44,138 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
                             , MobCategory.CREATURE)
-                    .sized(0.6f, 0.6f)
+                    .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "botamon").toString()));
+
+    public static final RegistryObject<EntityType<CustomDigimon>> CHICOMON = DIGIMONS.register("chicomon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
+                                    .setDefaultSpMove("bullet")
+                                    .setEvoStage(0)
+                                    .setBabyDrops(BabyDigimonItems.BOTAMON)
+                                    .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(0.8f, 0.8f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "chicomon").toString()));
+
+    public static final RegistryObject<EntityType<CustomDigimon>> JYARIMON = DIGIMONS.register("jyarimon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomFlyingDigimon(type, world)
+                                    .setDefaultSpMove("bullet")
+                                    .setEvoStage(0)
+                                    .setBabyDrops(BabyDigimonItems.JYARIMON)
+                                    .setAnimations("idle6", "sit7", "walk4", "fly3", "attack2", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(0.8f, 0.8f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "jyarimon").toString()));
+
+    public static final RegistryObject<EntityType<CustomDigimon>> PETITMON = DIGIMONS.register("petitmon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomFlyingDigimon(type, world)
+                                    .setDefaultSpMove("bullet")
+                                    .setEvoStage(0)
+                                    .setBabyDrops(BabyDigimonItems.PETITMON)
+                                    .setAnimations("idle6", "sit7", "walk4", "fly6", "attack2", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(0.8f, 0.8f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "petitmon").toString()));
+
+    public static final RegistryObject<EntityType<CustomDigimon>> KEEMON = DIGIMONS.register("kiimon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
+                                    .setDefaultSpMove("bullet")
+                                    .setEvoStage(0)
+                                    .setBabyDrops(BabyDigimonItems.KIIMON)
+                                    .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(0.8f, 0.8f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "kiimon").toString()));
+
+    public static final RegistryObject<EntityType<CustomDigimon>> POYOMON = DIGIMONS.register("poyomon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
+                                    .setDefaultSpMove("bullet")
+                                    .setEvoStage(0)
+                                    .setBabyDrops(BabyDigimonItems.POYOMON)
+                                    .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(0.8f, 0.8f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "poyomon").toString()));
+
+    public static final RegistryObject<EntityType<CustomDigimon>> PIPMON = DIGIMONS.register("pipmon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
+                                    .setDefaultSpMove("bullet")
+                                    .setEvoStage(0)
+                                    .setBabyDrops(BabyDigimonItems.DATIRIMON)
+                                    .setAnimations("idle6", "sit7", "walk7", null, "attack2", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(0.8f, 0.8f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "pipmon").toString()));
+
+    public static final RegistryObject<EntityType<CustomDigimon>> PUYOMON = DIGIMONS.register("puyomon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomSwimmerDigimon(type, world)
+                                    .setDefaultSpMove("bullet")
+                                    .setEvoStage(0)
+                                    .setBabyDrops(BabyDigimonItems.PUYOMON)
+                                    .setAnimations("idle6", "sit7", "walk4", "swim", "attack2", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(0.8f, 0.8f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "puyomon").toString()));
+
+    public static final RegistryObject<EntityType<CustomDigimon>> DOKIMON = DIGIMONS.register("dokimon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
+                                    .setDefaultSpMove("bullet")
+                                    .setEvoStage(0)
+                                    .setBabyDrops(BabyDigimonItems.DOKIMON)
+                                    .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(0.8f, 0.8f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "dokimon").toString()));
+
+    public static final RegistryObject<EntityType<CustomDigimon>> SANDMON = DIGIMONS.register("sandmon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
+                                    .setDefaultSpMove("bullet")
+                                    .setEvoStage(0)
+                                    .setBabyDrops(BabyDigimonItems.SUNAMON)
+                                    .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(0.8f, 0.8f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "sandmon").toString()));
+
+    public static final RegistryObject<EntityType<CustomDigimon>> BUBBMON = DIGIMONS.register("bubbmon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
+                                    .setDefaultSpMove("bullet")
+                                    .setEvoStage(0)
+                                    .setBabyDrops(BabyDigimonItems.BUBBMON)
+                                    .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(0.8f, 0.8f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "bubbmon").toString()));
+
+    public static final RegistryObject<EntityType<CustomDigimon>> PUNIMON = DIGIMONS.register("punimon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
+                                    .setDefaultSpMove("bullet")
+                                    .setEvoStage(0)
+                                    .setBabyDrops(BabyDigimonItems.PUNIMON)
+                                    .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(0.8f, 0.8f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "punimon").toString()));
+
+    public static final RegistryObject<EntityType<CustomDigimon>> COCOMON = DIGIMONS.register("cocomon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
+                                    .setDefaultSpMove("bullet")
+                                    .setEvoStage(0)
+                                    .setBabyDrops(BabyDigimonItems.CONOMON)
+                                    .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(0.8f, 0.8f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "cocomon").toString()));
+
+    public static final RegistryObject<EntityType<CustomDigimon>> NYOKIMON = DIGIMONS.register("nyokimon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
+                                    .setDefaultSpMove("bullet")
+                                    .setEvoStage(0)
+                                    .setBabyDrops(BabyDigimonItems.NYOKIMON)
+                                    .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(0.8f, 0.8f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "nyokimon").toString()));
 
     public static final RegistryObject<EntityType<CustomDigimon>> KOROMON = DIGIMONS.register("koromon",
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
@@ -229,7 +359,7 @@ public class InitDigimons {
                                     .setDefaultSpMove("pepper_breath")
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.CHICOMON)
-                                    .setAnimations("idle8", null, "walk9", null, "attack7", null)
+                                    .setAnimations("idle8", null, "walk9", null, "attack12", null)
                                     .setDigitronEvo("vmon")
                             , MobCategory.CREATURE)
                     .sized(0.75f, 1.5f)

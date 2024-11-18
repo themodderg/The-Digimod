@@ -1,0 +1,14 @@
+{
+  "type": "thedigimod:add_tag_spawns",
+  "biomes": [
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:windswept_forest",
+    "minecraft:grove",
+    "minecraft:stony_peaks"
+  ],
+  "weight": 2,
+  "minCount": 1,
+  "maxCount": 2,
+  "entity_tag": "forge:wind_ultimate"
+}

@@ -1,0 +1,12 @@
+{
+  "evolutions": {
+    "chocomon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    8
+  ]
+}

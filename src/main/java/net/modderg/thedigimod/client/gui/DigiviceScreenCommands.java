@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.client.packet.*;
+import net.modderg.thedigimod.server.entity.CustomDigimon;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import net.modderg.thedigimod.server.sound.DigiSounds;
 
@@ -27,6 +28,10 @@ public class DigiviceScreenCommands {
         renderCommandWanderButton(screen, target);
         renderCommandWorkButton(screen, target);
         renderCommandInventoryButton(screen, target);
+        if(target != null){
+            renderCommandMemoryButton(screen, target);
+            renderCommandLineButton(screen, target);
+        }
     }
 
 
@@ -37,9 +42,8 @@ public class DigiviceScreenCommands {
                 (button) -> {
                     Minecraft.getInstance().gui.setOverlayMessage(Component.literal("attack!"), false);
                     Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
-                    if(entity != null) {
+                    if(entity != null)
                         PacketInit.sendToServer(new CToSAttackCommandPacket(entity.getId()));
-                    }
         });
 
         screen.addRenderableWidget(attButton);
@@ -83,7 +87,7 @@ public class DigiviceScreenCommands {
 
         screen.addRenderableWidget(attButton);
     }
-//13, 24, 20, 20
+
     private static final ResourceLocation EATBUTTON =new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/button_eat.png");
     public static void renderCommandEatButton(DigiviceScreen screen, Entity entity) {
 
@@ -144,6 +148,29 @@ public class DigiviceScreenCommands {
                     PacketInit.sendToServer(new CToSOpenDigiInventoryPacket(entity != null ? entity.getId() : -1));
                     Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
                 });
+
+        screen.addRenderableWidget(attButton);
+    }
+
+
+    private static final ResourceLocation MEMORYBUTTON =new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/button_memory.png");
+    public static void renderCommandMemoryButton(DigiviceScreen screen, Entity cd) {
+
+        ImageButton attButton = new CommandImageButton(2, 46, 20, 20, 0, 0, 0, MEMORYBUTTON, 20, 20,
+                (button) -> {
+                    PacketInit.sendToServer(new CToSMemorySpawnCommandPacket(cd.getId()));
+                    Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
+                    Minecraft.getInstance().setScreen(null);
+                });
+
+        screen.addRenderableWidget(attButton);
+    }
+
+    private static final ResourceLocation LINEBUTTON =new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/button_line.png");
+    public static void renderCommandLineButton(DigiviceScreen screen, Entity cd) {
+
+        ImageButton attButton = new CommandImageButton(24, 46, 20, 20, 0, 0, 0, LINEBUTTON, 20, 20,
+                (button) -> Minecraft.getInstance().setScreen(new EvoTreeScreen(Component.empty(), (CustomDigimon) cd)));
 
         screen.addRenderableWidget(attButton);
     }

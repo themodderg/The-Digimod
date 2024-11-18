@@ -1,0 +1,12 @@
+{
+  "evolutions": {
+    "tokomon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    8
+  ]
+}

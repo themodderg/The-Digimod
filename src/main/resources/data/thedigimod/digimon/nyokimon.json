@@ -1,0 +1,12 @@
+{
+  "evolutions": {
+    "yokomon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    4
+  ]
+}

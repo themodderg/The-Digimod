@@ -1,0 +1,12 @@
+{
+  "evolutions": {
+    "mochimon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    2
+  ]
+}

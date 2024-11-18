@@ -7,17 +7,23 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.CommonColors;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.client.packet.CToSGetTreeStringsPacket;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.managers.EvolutionCondition;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
+import java.util.stream.IntStream;
+
+import static net.modderg.thedigimod.TheDigiMod.MAX_DIGIMON_STAGE;
 
 @OnlyIn(Dist.CLIENT)
 public class EvoTreeScreen extends Screen {
@@ -32,7 +38,7 @@ public class EvoTreeScreen extends Screen {
     public String treeString;
     public CustomDigimon targetDigimon;
     int guiOffset = 0;
-    int treeSize = 0;
+    int treeHeight = 0;
 
     public EvoTreeScreen(Component p_96550_, CustomDigimon targetDigimon) {
         super(p_96550_);
@@ -45,7 +51,9 @@ public class EvoTreeScreen extends Screen {
         Minecraft minecraft = this.getMinecraft();
         if (minecraft == null) return;
 
-        renderEvoTree(guiGraphics);
+        if (targetDigimon == null){minecraft.screen = null; return;}
+
+        renderEvoTree(guiGraphics, mouseX, mouseY);
 
         super.render(guiGraphics, mouseX, mouseY, partialTicks);
     }
@@ -53,7 +61,7 @@ public class EvoTreeScreen extends Screen {
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int p_96554_) {
         if (keyCode == InputConstants.KEY_UP || keyCode == InputConstants.KEY_W)
-            guiOffset = Math.max(height/2 - treeSize, guiOffset - 3);
+            guiOffset = Math.max(height/2 - treeHeight, guiOffset - 3);
         if (keyCode == InputConstants.KEY_DOWN|| keyCode == InputConstants.KEY_S)
             guiOffset = Math.min(0, guiOffset + 3);
 
@@ -63,9 +71,9 @@ public class EvoTreeScreen extends Screen {
     @Override
     public boolean mouseScrolled(double p_94686_, double p_94687_, double delta) {
         if (delta < 0)
-            guiOffset = Math.max(height/2 - treeSize, guiOffset - 3);
+            guiOffset = (int) Math.max(height/1.75d - treeHeight, guiOffset - 5);
         else if (delta > 0)
-            guiOffset = Math.min(0, guiOffset + 3);
+            guiOffset = Math.min(0, guiOffset + 5);
 
 
         return super.mouseScrolled(p_94686_, p_94687_, delta);
@@ -77,41 +85,117 @@ public class EvoTreeScreen extends Screen {
         return new ResourceLocation(TheDigiMod.MOD_ID,"textures/icons/" + species + ".png");
     }
 
-    public void renderEvoTree(GuiGraphics graphics) {
+    public void renderEvoTree(GuiGraphics graphics, int mouseX, int mouseY) {
+
+        String[] preEvos = targetDigimon.getPreEvos();
 
         if(treeString == null)
-            PacketInit.sendToServer(new CToSGetTreeStringsPacket(targetDigimon.getLowerCaseSpecies(), this.getMinecraft().player.getStringUUID()));
+            PacketInit.sendToServer(new CToSGetTreeStringsPacket(preEvos.length == 0? targetDigimon.getLowerCaseSpecies() : preEvos[0], this.getMinecraft().player.getStringUUID()));
 
         if(treeString == null)
             return;
 
         JsonObject json = JsonParser.parseString(treeString).getAsJsonObject();
 
-        String[] preEvos = targetDigimon.getPreEvos();
+        int treeWidth = 22 + 44 * (preEvos.length + MAX_DIGIMON_STAGE - targetDigimon.getEvoStage());
 
-        for (int i = preEvos.length - 1; i >= 0; i--) {
-            JsonObject newObj = new JsonObject();
-            newObj.add(preEvos[i], json);
-            json = newObj;
-        }
+        int x = (width - treeWidth)/2, y = height/4 + guiOffset;
 
-        treeSize = buildTreeOverlay(graphics, preEvos.length ==0 ? targetDigimon.getLowerCaseSpecies():preEvos[0], json, (width - 176)/2, height/4 + guiOffset);
+        if(treeHeight == 0)
+            treeHeight = buildTreeOverlay(graphics, preEvos.length ==0 ? targetDigimon.getLowerCaseSpecies():preEvos[0], json, x, y, mouseX, mouseY);
+
+        renderBackGround(graphics, treeHeight, treeWidth, x, y);
+
+        buildTreeOverlay(graphics, preEvos.length ==0 ? targetDigimon.getLowerCaseSpecies():preEvos[0], json, x, y, mouseX, mouseY);
     }
 
-    public int buildTreeOverlay(GuiGraphics graphics, String name, JsonObject json, int x, int y){
+    public int buildTreeOverlay(GuiGraphics graphics, String name, JsonObject json, int x, int y, int mouseX, int mouseY){
 
         JsonObject jsonObj = json.getAsJsonObject(name);
         Set<String> entries = jsonObj.keySet();
         int treeHeight = 0;
-        for (String evo: entries)
-            treeHeight += buildTreeOverlay(graphics, evo, jsonObj, x + 44, y + treeHeight);
+        int oldAdd = 0;
+
+        int count = 1;
+        for (String evo: entries){
+
+            if(oldAdd > 0)
+                for(int i = 1; i < oldAdd/22; i++)
+                    renderGuiBlockAt(graphics, x + 22, y + treeHeight - 22 * i, 110, 44);
+
+            oldAdd = buildTreeOverlay(graphics, evo, jsonObj, x + 44, y + treeHeight, mouseX, mouseY);
+            if(count == entries.size())
+                renderGuiBlockAt(graphics, x + 22, y + treeHeight, 88, 44);
+            else
+                renderGuiBlockAt(graphics, x + 22, y + treeHeight, 110, 0);
+
+            treeHeight += oldAdd;
+            count++;
+        }
+
+        if(entries.size() == 1)
+            renderGuiBlockAt(graphics, x + 22, y, 66, 44);
+        else if (entries.size() > 1)
+            renderGuiBlockAt(graphics, x + 22, y, 88, 22);
 
         renderDigimonBlockAt(graphics, name, x, y);
+
+        if(mouseX > x - 11 && mouseX < x + 11 && (mouseY > y - 11 && mouseY < y + 11))
+            renderEvoName(graphics, mouseX, mouseY, I18n.get("entity.thedigimod." + name));
+
         return entries.isEmpty() ? 22 : treeHeight;
     }
 
     public void renderDigimonBlockAt(GuiGraphics graphics, String name, int x, int y){
-        graphics.blit(LINE_GRAPH, x - 11, y - 11,0, 66, 22, 22, 22, 132, 66);
+        graphics.blit(LINE_GRAPH, x - 11, y - 11,0, 66, 22, 22, 22, 132, 88);
         graphics.blit(getSpeciesLocation(name), x - 10, y - 10, 0, 0, 20, 20, 20, 20);
+    }
+
+    public void renderGuiBlockAt(GuiGraphics graphics, int x, int y, int textX, int textY){
+        graphics.blit(LINE_GRAPH, x - 11, y - 11,0, textX, textY, 22, 22, 132, 88);
+    }
+
+    public void renderBackGround(GuiGraphics graphics, int height, int width, int x, int y){
+
+        int blockHeight = height/22, blockWidth = width/22;
+
+        //corners
+        renderGuiBlockAt(graphics,x - 22, y - 22,0,0);
+        renderGuiBlockAt(graphics,x - 22, y + height,0,44);
+        renderGuiBlockAt(graphics,x + width, y - 22,44,0);
+        renderGuiBlockAt(graphics,x + width, y + height,44,44);
+
+        //borders
+        IntStream.range(0, blockWidth).forEach(i -> {
+                renderGuiBlockAt(graphics, x + i * 22, y - 22, 22, 0);
+                renderGuiBlockAt(graphics, x + i * 22, y + height, 22, 44);
+        });
+
+        IntStream.range(0, blockHeight).forEach(i -> {
+            renderGuiBlockAt(graphics, x - 22, y + i * 22, 0, 22);
+            renderGuiBlockAt(graphics, x + width, y + i * 22, 44, 22);
+        });
+
+        //center
+        IntStream.range(0, blockWidth).forEach(
+                i -> IntStream.range(0, blockHeight).forEach(
+                        j -> renderGuiBlockAt(graphics, x + i * 22, y + j * 22, 22, 22)
+                )
+        );
+    }
+
+    private void renderEvoName(GuiGraphics guiGraphics, int x, int y, String name){
+        int yMultiplier = y - 11;
+
+        guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_top.png"),
+                x,yMultiplier-3,0,0,69,3, 69,3);
+
+        guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_xp.png"),
+                x,yMultiplier,0,0,69,11, 69,11);
+
+        guiGraphics.drawString(Minecraft.getInstance().font, name.substring(0, Math.min(name.length(), 12)), x+3, yMultiplier + 2, CommonColors.WHITE);
+
+        guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_end.png"),
+                x,y,0,0,69,3, 69,3);
     }
 }

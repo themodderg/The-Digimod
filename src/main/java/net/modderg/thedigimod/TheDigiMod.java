@@ -31,6 +31,7 @@ import net.modderg.thedigimod.server.packet.PacketInit;
 import net.modderg.thedigimod.client.particles.DigitalParticles;
 import net.modderg.thedigimod.server.projectiles.InitProjectiles;
 import net.modderg.thedigimod.server.sound.DigiSounds;
+import net.modderg.thedigimod.server.worldgen.InitBiomeModifier;
 
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -41,6 +42,8 @@ import static org.antlr.runtime.debug.DebugEventListener.PROTOCOL_VERSION;
 @Mod(TheDigiMod.MOD_ID)
 public class TheDigiMod {
     public static final String MOD_ID = "thedigimod";
+
+    public static final int MAX_DIGIMON_STAGE = 4;
 
     public TheDigiMod() {
 
@@ -63,6 +66,8 @@ public class TheDigiMod {
         InitGoods.register(bus);
 
         InitDigimons.register(bus);
+
+        InitBiomeModifier.BIOME_MODIFIERS.register(bus);
 
         DigiSounds.SOUNDS.register(bus);
 

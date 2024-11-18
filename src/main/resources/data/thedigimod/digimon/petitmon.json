@@ -1,0 +1,12 @@
+{
+  "evolutions": {
+    "babydmon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    0
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "thedigimod:add_tag_spawns",
+  "biomes": [
+    "minecraft:taiga",
+    "minecraft:jungle",
+    "minecraft:flower_forest",
+    "minecraft:sparse_jungle",
+    "minecraft:bamboo_jungle",
+    "minecraft:cherry_grove"
+  ],
+  "weight": 16,
+  "minCount": 4,
+  "maxCount": 8,
+  "entity_tag": "forge:planinsect_rookie"
+}

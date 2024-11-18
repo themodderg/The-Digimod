@@ -1,0 +1,12 @@
+{
+  "type": "thedigimod:add_tag_spawns",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:warped_forest"
+  ],
+  "weight": 5,
+  "minCount": 1,
+  "maxCount": 5,
+  "entity_tag": "forge:beast_adult"
+}

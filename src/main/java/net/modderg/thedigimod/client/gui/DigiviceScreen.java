@@ -1,5 +1,6 @@
 package net.modderg.thedigimod.client.gui;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Renderable;
@@ -23,6 +24,7 @@ import static net.modderg.thedigimod.client.gui.DigiviceScreenCommands.renderCom
 public class DigiviceScreen extends Screen {
 
     public int size = 1;
+    public boolean isClicking = false;
 
     //DO NOT DELETE BRO
     public void handleDelayedNarration() {}
@@ -50,6 +52,8 @@ public class DigiviceScreen extends Screen {
         super.init();
     }
 
+
+
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
 
@@ -72,9 +76,8 @@ public class DigiviceScreen extends Screen {
         int height = minecraft.getWindow().getGuiScaledHeight();
         int width = minecraft.getWindow().getGuiScaledWidth();
 
-        if (targetDigimon instanceof CustomDigimon cd) {
-            renderAnalysisGui(guiGraphics, width, height, cd);
-        }
+        if (targetDigimon instanceof CustomDigimon cd)
+            renderAnalysisGui(this, guiGraphics, width, height, cd);
 
         super.render(guiGraphics, mouseX, mouseY, partialTicks);
     }

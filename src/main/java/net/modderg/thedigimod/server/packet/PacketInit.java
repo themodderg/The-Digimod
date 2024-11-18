@@ -129,6 +129,12 @@ public class PacketInit {
                 .decoder(CToSGetTreeStringsPacket::new)
                 .consumerMainThread(CToSGetTreeStringsPacket::handle)
                 .add();
+
+        INSTANCE.messageBuilder(CToSSetRollFirstEvoPacket.class, id++)
+                .encoder(CToSSetRollFirstEvoPacket::encode)
+                .decoder(CToSSetRollFirstEvoPacket::new)
+                .consumerMainThread(CToSSetRollFirstEvoPacket::handle)
+                .add();
     }
 
     public static void sendToServer(Object msg){

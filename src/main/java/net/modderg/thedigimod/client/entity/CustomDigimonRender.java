@@ -51,7 +51,7 @@ public class CustomDigimonRender<D extends CustomDigimon> extends GeoEntityRende
 
         MutableComponent mp3 = MutableComponent.create(Component.literal(Integer.toString(Math.round(entity.getHealth())) + "/" + (int)entity.getAttribute(Attributes.MAX_HEALTH).getValue() + "Hp").getContents());
 
-        int lifes = entity.getLifes();
+        int lifes = entity.getLives();
         mp3.setStyle(XpStyle.withColor(TextColor.fromRgb(lifes == 3 ? 8704641 : (lifes == 2 ? 0xFFFF00 : 0xFF0000))));
 
         if (renderNameTagEvent.getResult() != net.minecraftforge.eventbus.api.Event.Result.DENY && (renderNameTagEvent.getResult() == net.minecraftforge.eventbus.api.Event.Result.ALLOW || this.shouldShowName(entity))) {

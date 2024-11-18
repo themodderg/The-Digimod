@@ -1,0 +1,12 @@
+{
+  "evolutions": {
+    "keemon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    7
+  ]
+}

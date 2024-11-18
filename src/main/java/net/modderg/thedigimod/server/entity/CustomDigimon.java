@@ -198,10 +198,6 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
     public EvolutionCondition[] evolutionConditions = new EvolutionCondition[0];
 
-    protected Boolean canEvoToPath(int i) {
-        return evolutionConditions[i] != null && evolutionConditions[i].checkConditions();
-    }
-
     public String digitronEvo;
 
     public CustomDigimon setDigitronEvo(String evo) {
@@ -322,9 +318,9 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
         for (int i = 0; i < ss.length; i++)
             if (i == s)
-                sb.append(Integer.parseInt(ss[i]) + 1 + "-");
+                sb.append(Integer.parseInt(ss[i]) + 1).append("-");
             else
-                sb.append(ss[i] + "-");
+                sb.append(ss[i]).append("-");
 
         this.getEntityData().set(SPECIFICXPS, sb.toString());
     }
@@ -342,24 +338,24 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return Integer.parseInt(ss[i]);
     }
 
-    protected static final EntityDataAccessor<Integer> LIFES = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Integer> LIVES = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT);
 
-    public void setLifes(int i) {
-        this.getEntityData().set(LIFES, Math.min(Math.min(3, ModCommonConfigs.MAX_DIGIMON_LIVES.get()),i));
+    public void setLives(int i) {
+        this.getEntityData().set(LIVES, Math.min(Math.min(3, ModCommonConfigs.MAX_DIGIMON_LIVES.get()),i));
     }
 
-    public int getLifes() {
-        return this.getEntityData().get(LIFES);
+    public int getLives() {
+        return this.getEntityData().get(LIVES);
     }
 
     public void addLife() {
-        this.getEntityData().set(LIFES, Math.min(Math.min(3, ModCommonConfigs.MAX_DIGIMON_LIVES.get()), this.getLifes() + 1));
+        this.getEntityData().set(LIVES, Math.min(Math.min(3, ModCommonConfigs.MAX_DIGIMON_LIVES.get()), this.getLives() + 1));
         this.setHealth(MAXMEGASTAT);
     }
 
     public void restLife() {
         this.setCareMistakesStat(this.getCareMistakesStat() + 1);
-        this.getEntityData().set(LIFES, Math.max(0, this.getLifes() - 1));
+        this.getEntityData().set(LIVES, Math.max(0, this.getLives() - 1));
         this.setHealth(MAXMEGASTAT);
     }
 
@@ -532,17 +528,20 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public CustomDigimon getNextEvolution() {
-        EvolutionCondition condition = IntStream.range(0, (int) Arrays.stream(evolutionConditions).filter(Objects::nonNull).count())
-                .filter(this::canEvoToPath)
-                .mapToObj(i -> evolutionConditions[i])
-                .reduce((first, second) -> second)
+
+        EvolutionCondition condition = Arrays.stream(evolutionConditions)
+                .filter(EvolutionCondition::checkConditions)
+                .findFirst()
                 .orElse(null);
+
+        if(this.getRollFirstEvo() != -1 && evolutionConditions[this.getRollFirstEvo()].checkConditions())
+            condition = evolutionConditions[this.getRollFirstEvo()];
 
         if(condition == null)
             return null;
 
         RegistryObject<EntityType<?>> evoName = InitDigimons.digimonMap.get(condition.getEvolution());
-        return ((CustomDigimon) evoName.get().create(this.level())).setRank(condition.getRank());
+        return ((CustomDigimon) Objects.requireNonNull(evoName.get().create(this.level()))).setRank(condition.getRank());
     }
 
     public void deEvolveDigimon() {
@@ -596,7 +595,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         this.inventory.inventoryReplace(d.inventory.getStackHandler(), this.inventory.getStackHandler());
 
         this.setHealth(d.getHealth());
-        this.setLifes(d.getLifes());
+        this.setLives(d.getLives());
     }
 
     public void gainSpecificXp(int id) {
@@ -807,6 +806,10 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return retrievedItemStack;
     }
 
+    protected static final EntityDataAccessor<Integer> ROLL_EVO_FIRST = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT);
+    public void setRollFirstEvo(int evoIdx) {this.getEntityData().set(ROLL_EVO_FIRST, evoIdx);}
+    public int getRollFirstEvo() {return this.getEntityData().get(ROLL_EVO_FIRST);}
+
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
@@ -823,11 +826,12 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         this.entityData.define(SPDEFENCE_STAT, 1);
         this.entityData.define(BATTLES_STAT, 0);
         this.entityData.define(CARE_MISTAKES_STAT, 0);
-        this.entityData.define(LIFES, 1);
+        this.entityData.define(LIVES, 1);
         this.entityData.define(PREEVO, "a-a-a-a-a");
         this.entityData.define(SPMOVENAME, "unnamed");
         this.entityData.define(BOSS, false);
         this.entityData.define(RANK, "zero");
+        this.entityData.define(ROLL_EVO_FIRST, -1);
     }
 
     @Override
@@ -874,7 +878,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
             this.setCareMistakesStat(compound.getInt("CARE_MISTAKES_STAT"));
 
         if (compound.contains("LIFES"))
-            this.setLifes(compound.getInt("LIFES"));
+            this.setLives(compound.getInt("LIFES"));
 
         if (compound.contains("PREEVO"))
             this.setPreEvo(compound.getString("PREEVO"));
@@ -890,6 +894,9 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
         if (compound.contains("RANK"))
             this.setRank(compound.getString("RANK"));
+
+        if (compound.contains("ROLL_EVO_FIRST"))
+            this.setRollFirstEvo(compound.getInt("ROLL_EVO_FIRST"));
 
         inventory.deserializeNBT(compound);
     }
@@ -910,12 +917,13 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         compound.putInt("SPDEFENCE_STAT", this.getSpDefenceStat());
         compound.putInt("BATTLES_STAT", this.getBattlesStat());
         compound.putInt("CARE_MISTAKES_STAT", this.getCareMistakesStat());
-        compound.putInt("LIFES", this.getLifes());
+        compound.putInt("LIFES", this.getLives());
         compound.putString("PREEVO", this.getPreEvo());
         compound.putString("SPMOVENAME", this.getSpMoveName());
         compound.putBoolean("BOSS", this.isBoss());
         compound.putString("RANK", this.getRank());
         compound.put("Inventory", inventory.serializeNBT());
+        compound.putInt("ROLL_EVO_FIRST", this.getRollFirstEvo());
     }
 
     private final DigimonInventory inventory = new DigimonInventory(this, 5);
@@ -982,9 +990,8 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
                     player.startRiding(this);
                     if (this.getMovementID() != 2) this.setMovementID(1);
 
-                } else if (this.isBaby2()) {
+                } else if (this.isBaby())
                     getInPlayerHead(player);
-                }
                 return InteractionResult.SUCCESS;
             }
         }
@@ -1005,7 +1012,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     int attack = this.getAttackStat(), defence = this.getDefenceStat(), spattack = this.getSpAttackStat(), spdefence = this.getSpDefenceStat(),
-            battles = this.getBattlesStat(), health = this.getHealthStat(), mistakes = this.getCareMistakesStat(), lifes = this.getLifes();
+            battles = this.getBattlesStat(), health = this.getHealthStat(), mistakes = this.getCareMistakesStat(), lifes = this.getLives();
 
     public void checkChangeStats() {
         if (attack != this.getAttackStat()) {
@@ -1036,9 +1043,9 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
             particleManager.spawnBubbleParticle(DigitalParticles.MISTAKE_BUBBLE, this);
             mistakes = this.getCareMistakesStat();
         }
-        if (lifes != this.getLifes()) {
+        if (lifes != this.getLives()) {
             particleManager.spawnStatUpParticles(DigitalParticles.LIFE_PARTICLE, 7, this);
-            lifes = this.getLifes();
+            lifes = this.getLives();
         }
     }
 
@@ -1048,7 +1055,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
 
-    int baby1Evolve = 6000;
+    int baby1Evolve = 4800;
     @Override
     public void tick() {
         checkChangeStats();
@@ -1079,7 +1086,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         if (this.isTame()){
             if(this.random.nextInt(200) == 2)
                 moodManager.spawnMoodParticle();
-            if(this.isBaby1() && baby1Evolve-- <= 0)
+            if(this.isBaby1() && !this.isOrderedToSit() && baby1Evolve-- <= 0)
                 this.gainSpecificXp(0);
         }
         super.tick();
@@ -1240,7 +1247,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
     @Override
     public void setHealth(float value) {
-        if (value <= 0 && this.getLifes() > 1)
+        if (value <= 0 && this.getLives() > 1)
             this.restLife();
         else
             super.setHealth(value);

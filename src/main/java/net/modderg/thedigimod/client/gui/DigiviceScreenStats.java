@@ -12,8 +12,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.modderg.thedigimod.TheDigiMod;
+import net.modderg.thedigimod.client.packet.CToSOpenDigiInventoryPacket;
+import net.modderg.thedigimod.client.packet.CToSSetRollFirstEvoPacket;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
 import net.modderg.thedigimod.server.entity.managers.EvolutionCondition;
 import net.modderg.thedigimod.server.item.InitItems;
@@ -34,11 +37,11 @@ public class DigiviceScreenStats {
     private static final ResourceLocation DATA_GUI = new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/left_gui.png");
     private static final ResourceLocation EVO_GUI = new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/digimon_gui2.png");
 
-    public static void renderAnalysisGui(GuiGraphics guiGraphics, int screenWidth, int screenHeight, CustomDigimon cd) {
+    public static void renderAnalysisGui(DigiviceScreen screen, GuiGraphics guiGraphics, int screenWidth, int screenHeight, CustomDigimon cd) {
         if (guiId == 0)
             renderDigimonStatInfo(guiGraphics, cd);
         else if (guiId == 1)
-            renderDigimonEvolutionInfo(guiGraphics, screenWidth, screenHeight, cd);
+            renderDigimonEvolutionInfo(screen, guiGraphics, screenWidth, screenHeight, cd);
         else
             renderDigimonDataInfo(guiGraphics, cd);
     }
@@ -90,7 +93,7 @@ public class DigiviceScreenStats {
         graphics.blit(EVO_GUI, x, y, 0, startX, startY, width, height, 160, 176);
     }
 
-    private static void renderDigimonEvolutionInfo(GuiGraphics graphics, int screenWidth, int screenHeight, CustomDigimon cd){
+    private static void renderDigimonEvolutionInfo(DigiviceScreen screen, GuiGraphics graphics, int screenWidth, int screenHeight, CustomDigimon cd){
 
         Minecraft minecraft = Minecraft.getInstance();
         Window window = minecraft.getWindow();
@@ -160,6 +163,10 @@ public class DigiviceScreenStats {
                 int yOffset = i % 3 ==0 ? 0 : (i%2==0 ? 24 : -24);
                 int yPos = screenHeight-50 + yOffset;
 
+                if(i == cd.getRollFirstEvo())
+                    blitEvoPiece(graphics, xPos-2, yPos-2, 136, 152, 160, 176);
+
+                renderEvoRouteButton(screen, cd, i, xPos, yPos);
                 digitalBlit(graphics,"icons/"+ cond.getEvolution() +".png",
                         xPos,yPos,20,20);
 
@@ -172,27 +179,20 @@ public class DigiviceScreenStats {
         });
 
         if(x>= prevoX && prevoX + 20 >=x && y>= screenHeight-88 && screenHeight-5 >=y)
-            digitalBlit(graphics,"gui/dark_shard_cond.png",
-                    x-25,y-22,25,24);
+            digitalBlit(graphics,"gui/dark_shard_cond.png", x-25,y-22,25,24);
 
         if(renderCond[0] != null){
             EvolutionCondition cond = renderCond[0];
 
-            digitalBlit(graphics,"icons/rank_"+ cond.getRank() +".png",
-                    renderCondPos[0]+14,renderCondPos[1]-6,8,9);
-            renderEvoConditions(graphics,cond,x-69,y, I18n.get("entity.thedigimod." + cond.getEvolution()), cond.checkConditions());
-        }
+            digitalBlit(graphics,"icons/rank_"+ cond.getRank() +".png", renderCondPos[0]+14,renderCondPos[1]-6,8,9);
 
-        if(minecraft.player != null && cd.isOwnedBy(minecraft.player)){
-            renderCommandMemoryButton((DigiviceScreen) minecraft.screen, screenHeight, cd, prevoX - 27);
-            renderCommandLineButton((DigiviceScreen) minecraft.screen, screenHeight, cd, prevoX - 27);
+            renderEvoConditions(graphics,cond,x-69,y, I18n.get("entity.thedigimod." + cond.getEvolution()), cond.checkConditions());
         }
     }
 
     private static void renderProfessionIcons(GuiGraphics graphics, int screenWidth, int screenHeight, CustomDigimon cd){
 
-        if(cd.profession != null){
-
+        if(cd.profession != null)
             switch (cd.profession) {
                 case "transporter" ->
                         digitalBlit(graphics, "gui/prof_storer.png", screenWidth - 90, screenHeight - 91, 16, 16);
@@ -205,34 +205,9 @@ public class DigiviceScreenStats {
                 case "miner" ->
                         digitalBlit(graphics, "gui/prof_miner.png", screenWidth - 34, screenHeight - 92, 16, 16);
             }
-        }
 
         if(cd.isMountDigimon())
             digitalBlit(graphics, "gui/prof_ride.png", screenWidth - 21, screenHeight - 93, 16, 16);
-    }
-
-    private static final ResourceLocation MEMORYBUTTON =new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/button_memory.png");
-
-    public static void renderCommandMemoryButton(DigiviceScreen screen, int screenHeight, CustomDigimon cd, int offset) {
-
-        ImageButton attButton = new ImageButton(offset, screenHeight - 22, 20, 20, 0, 0, 0, MEMORYBUTTON, 20, 20,
-                (button) -> {
-            PacketInit.sendToServer(new CToSMemorySpawnCommandPacket(cd.getId()));
-            Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
-            Minecraft.getInstance().setScreen(null);
-        });
-
-        screen.addRenderableWidget(attButton);
-    }
-
-    private static final ResourceLocation LINEBUTTON =new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/button_line.png");
-
-    public static void renderCommandLineButton(DigiviceScreen screen, int screenHeight, CustomDigimon cd, int offset) {
-
-        ImageButton attButton = new ImageButton(offset, screenHeight - 44, 20, 20, 0, 0, 0, LINEBUTTON, 20, 20,
-                (button) -> Minecraft.getInstance().setScreen(new EvoTreeScreen(Component.empty(), cd)));
-
-        screen.addRenderableWidget(attButton);
     }
 
     private static final Map<String, ResourceLocation> resourceCache = new HashMap<>();
@@ -285,10 +260,22 @@ public class DigiviceScreenStats {
         guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_xp.png"),
                 x,yMultiplier,0,0,69,11, 69,11);
 
-        guiGraphics.drawString(Minecraft.getInstance().font, name.substring(0, Math.min(name.length(), 12)), x+2, yMultiplier + 2,
+        guiGraphics.drawString(Minecraft.getInstance().font, name.substring(0, Math.min(name.length(), 12)), x+3, yMultiplier + 2,
                 meetsConds ? 0x00FF00:CommonColors.WHITE);
 
         guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_end.png"),
                 x,y,0,0,69,3, 69,3);
+    }
+
+    static final ResourceLocation EMPTYPIC = new ResourceLocation(TheDigiMod.MOD_ID,"textures/icons/empty.png");
+
+    public static void renderEvoRouteButton(DigiviceScreen screen, CustomDigimon cd, int index, int x, int y) {
+        ImageButton attButton = new ImageButton(x, y, 20, 20, 19, 19, 0, EMPTYPIC, 20, 20,
+                (button) -> {
+                    cd.setRollFirstEvo(index);
+                    PacketInit.sendToServer(new CToSSetRollFirstEvoPacket(cd.getId(), index));
+                });
+
+        screen.addRenderableWidget(attButton);
     }
 }

@@ -6,6 +6,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.registries.RegistryObject;
+import net.modderg.thedigimod.server.ModCommonConfigs;
 import net.modderg.thedigimod.server.item.BabyDigimonItems;
 import net.modderg.thedigimod.server.item.DigivicesItems;
 import net.modderg.thedigimod.server.item.InitItems;
@@ -41,7 +42,8 @@ public class FirstJoinStuff {
 
                 ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
 
-                ItemHandlerHelper.giveItemToPlayer(_player, new ItemStack(InitItems.TRAINING_BAG.get()));
+                if(ModCommonConfigs.GIVE_TRAINING_BAG.get())
+                    ItemHandlerHelper.giveItemToPlayer(_player, new ItemStack(InitItems.TRAINING_BAG.get()));
 
                 ItemHandlerHelper.giveItemToPlayer(_player, new ItemStack(InitItems.DIGI_MEAT.get(), 20));
             }

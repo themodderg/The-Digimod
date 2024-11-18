@@ -7,6 +7,7 @@ public class ModCommonConfigs {
     public static final ForgeConfigSpec SPEC;
 
     public static final ForgeConfigSpec.ConfigValue<Boolean> CAN_SPAWN_DIGIMON;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> GIVE_TRAINING_BAG;
 
     public static final ForgeConfigSpec.ConfigValue<Integer> MAX_DIGIMON_LIVES;
 
@@ -35,9 +36,11 @@ public class ModCommonConfigs {
     static {
         BUILDER.push("The Digimod Configs");
 
-        CAN_SPAWN_DIGIMON = BUILDER.comment("Side note: disabling working is not a config, it can be turned off by setting mob griefing to false \nallows digimon to spawn in the overworld")
+        CAN_SPAWN_DIGIMON = BUILDER.comment("side note: disabling digimon professions is not a config, it can be turned off by setting mob griefing to false \n\nallows digimon to spawn in the overworld")
                 .define("digimon spawn enabled:", true);
 
+        GIVE_TRAINING_BAG = BUILDER.comment("\nshould newly joined players spawn with training bag")
+                .define("players spawn with training bag enabled:", true);
 
         MAX_DIGIMON_LIVES = BUILDER.comment("\nmaximum amount of lives a tamed digimon can have (3 max value)")
                 .define("tamed digimon lives max:", 3);

@@ -1,0 +1,12 @@
+{
+  "evolutions": {
+    "tsunomon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    1
+  ]
+}

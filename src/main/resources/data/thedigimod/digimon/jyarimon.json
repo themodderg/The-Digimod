@@ -1,0 +1,12 @@
+{
+  "evolutions": {
+    "gigimon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    0
+  ]
+}
