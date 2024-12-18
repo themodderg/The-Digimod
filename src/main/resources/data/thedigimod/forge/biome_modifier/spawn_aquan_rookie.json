@@ -23,7 +23,7 @@
     "minecraft:deep_frozen_ocean"
   ],
   "weight": 16,
-  "minCount": 4,
+  "minCount": 1,
   "maxCount": 8,
-  "entity_tag": "forge:aquan_rookie"
+  "entity_tag": "thedigimod:spawns/aquan_rookie"
 }

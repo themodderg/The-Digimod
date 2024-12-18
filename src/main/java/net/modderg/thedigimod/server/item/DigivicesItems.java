@@ -9,37 +9,35 @@ import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.server.item.custom.DigiviceItem;
 
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 public class DigivicesItems {
 
     public static void register(IEventBus bus) {
-        VICES.register(bus);
+        DIGIVICES.register(bus);
         init();
     }
 
-    public static final DeferredRegister<Item> VICES = DeferredRegister.create(ForgeRegistries.ITEMS, TheDigiMod.MOD_ID);
+    public static final DeferredRegister<Item> DIGIVICES = DeferredRegister.create(ForgeRegistries.ITEMS, TheDigiMod.MOD_ID);
 
-    public static Map<String, RegistryObject<Item>> vicesMap;
+    public static List<RegistryObject<DigiviceItem>> vicesMap;
 
-    public static void init() {
-
-        List<RegistryObject<Item>> itemList = VICES.getEntries().stream().toList();
-
-        List<String> itemNameList = VICES.getEntries().stream().map(e -> e.getId().getPath()).toList();
-
-        vicesMap = IntStream.range(0, itemNameList.size())
-                .boxed()
-                .collect(Collectors.toMap(itemNameList::get, itemList::get));
+    private static void init() {
+        vicesMap = List.of(
+                VITALBRACELET,
+                DIGIVICE,
+                VPET,
+                DIGIVICE_IC,
+                DIGIVICE_BURST,
+                DARC,
+                XROSSLOADER
+        );
     }
 
-    public static final RegistryObject<Item> VITALBRACELET = VICES.register("vitalbracelet", () -> new DigiviceItem(new Item.Properties().stacksTo(1)));
-    public static final RegistryObject<Item> DIGIVICE = VICES.register("digivice", () -> new DigiviceItem(new Item.Properties().stacksTo(1)));
-    public static final RegistryObject<Item> VPET = VICES.register("vpet", () -> new DigiviceItem(new Item.Properties().stacksTo(1)));
-    public static final RegistryObject<Item> DIGIVICE_IC = VICES.register("digivice_ic", () -> new DigiviceItem(new Item.Properties().stacksTo(1)));
-    public static final RegistryObject<Item> DIGIVICE_BURST = VICES.register("digivice_burst", () -> new DigiviceItem(new Item.Properties().stacksTo(1)));
-    public static final RegistryObject<Item> DARC = VICES.register("darc", () -> new DigiviceItem(new Item.Properties().stacksTo(1)));
-    public static final RegistryObject<Item> XROSSLOADER = VICES.register("xross_loader", () -> new DigiviceItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<DigiviceItem> VITALBRACELET = DIGIVICES.register("vitalbracelet", () -> new DigiviceItem(new Item.Properties().stacksTo(1), 0x7AB9F4));
+    public static final RegistryObject<DigiviceItem> DIGIVICE = DIGIVICES.register("digivice", () -> new DigiviceItem(new Item.Properties().stacksTo(1), 0XCDF8FF));
+    public static final RegistryObject<DigiviceItem> VPET = DIGIVICES.register("vpet", () -> new DigiviceItem(new Item.Properties().stacksTo(1), 0XFD6363));
+    public static final RegistryObject<DigiviceItem> DIGIVICE_IC = DIGIVICES.register("digivice_ic", () -> new DigiviceItem(new Item.Properties().stacksTo(1), 0XFFA65D));
+    public static final RegistryObject<DigiviceItem> DIGIVICE_BURST = DIGIVICES.register("digivice_burst", () -> new DigiviceItem(new Item.Properties().stacksTo(1), 0XFFA65D));
+    public static final RegistryObject<DigiviceItem> DARC = DIGIVICES.register("darc", () -> new DigiviceItem(new Item.Properties().stacksTo(1), 0XFF6E64));
+    public static final RegistryObject<DigiviceItem> XROSSLOADER = DIGIVICES.register("xross_loader", () -> new DigiviceItem(new Item.Properties().stacksTo(1), 0xFF4C4C));
 }

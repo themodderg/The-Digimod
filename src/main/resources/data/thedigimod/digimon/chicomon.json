@@ -1,4 +1,6 @@
 {
+  "diet": "baby",
+
   "evolutions": {
     "chibimon": {
       "conditions": {

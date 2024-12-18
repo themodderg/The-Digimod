@@ -12,6 +12,6 @@
   ],
   "weight": 5,
   "minCount": 1,
-  "maxCount": 5,
-  "entity_tag": "forge:dragon_adult"
+  "maxCount": 6,
+  "entity_tag": "thedigimod:spawns/dragon_adult"
 }

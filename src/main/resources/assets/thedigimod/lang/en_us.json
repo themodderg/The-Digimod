@@ -50,8 +50,11 @@
   "item.thedigimod.digi_meat" : "Digi Meat",
   "item.thedigimod.digi_meat_rotten" : "Rotten Digi Meat",
   "item.thedigimod.digi_meat_big" : "Big Digi Meat",
+  "item.thedigimod.digi_ribs" : "Digi Meat Ribs",
   "item.thedigimod.guilmon_bread" : "Guilmon Bread",
   "item.thedigimod.digi_cake" : "Digi Cake",
+  "item.thedigimod.poop" : "Digi Poop",
+  "item.thedigimod.gold_poop" : "Golden Digi Poop",
 
   "item.thedigimod.black_digitron" : "Black Digitron",
   "item.thedigimod.dark_tower_shard" : "Dark Tower Shard",

@@ -12,6 +12,6 @@
   ],
   "weight": 2,
   "minCount": 1,
-  "maxCount": 2,
-  "entity_tag": "forge:dragon_ultimate"
+  "maxCount": 4,
+  "entity_tag": "thedigimod:spawns/dragon_ultimate"
 }

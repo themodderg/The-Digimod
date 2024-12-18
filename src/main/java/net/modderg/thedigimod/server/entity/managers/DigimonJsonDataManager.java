@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
 import net.modderg.thedigimod.server.entity.goals.*;
+import net.modderg.thedigimod.server.item.diets.DietInit;
 
 import java.util.Objects;
 import java.util.stream.IntStream;
@@ -59,6 +60,11 @@ public class DigimonJsonDataManager {
                     case "miner" -> digimon.goalSelector.addGoal(8, new ProfessionMinerGoal(digimon));
                 }
             }
+
+            if(json.has("diet"))
+                digimon.setDiet(DietInit.getDiet(json.getAsJsonPrimitive("diet").getAsString()));
+            if(digimon.getDiet()==DietInit.CRAP_DIET)
+                digimon.goalSelector.addGoal(8, new EatShitGoal(digimon));
         }
     }
 

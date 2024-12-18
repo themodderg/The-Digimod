@@ -77,11 +77,14 @@ public class EvolutionCondition {
         return this;
     }
 
-    public void renderCondition (GuiGraphics guiGraphics, int x, int y){}
+    public void renderCondition (GuiGraphics guiGraphics, int x, int y){
+        if(!this.checkConditions())
+            guiGraphics.drawString(Minecraft.getInstance().font, "-", x - 4, y+3,CommonColors.RED);
+    }
 
     class SpecificXpOverCondition extends EvolutionCondition {
-        private int xpId;
-        private int min;
+        private final int xpId;
+        private final int min;
         public SpecificXpOverCondition(CustomDigimon cd, int xpId, int min) {super(cd);this.xpId = xpId;this.min = min;}
 
         @Override
@@ -91,14 +94,18 @@ public class EvolutionCondition {
         public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
             guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_xp.png"),
                     x,y,0,0,69,11, 69,11);
+
             guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/item/"+ DigiviceScreenStats.getXpItem(xpId) +".png"),
                     x+2,y,0,0,12,12, 12,12);
+
             guiGraphics.drawString(Minecraft.getInstance().font, ">"+ min, x+16, y+3,CommonColors.WHITE);
+
+            super.renderCondition(guiGraphics, x, y);
         }
     }
 
     class MoodEvolutionCondition extends EvolutionCondition {
-        private String mood;
+        private final String mood;
         public MoodEvolutionCondition(CustomDigimon cd, String mood) {super(cd);this.mood = mood;}
 
         @Override
@@ -109,11 +116,13 @@ public class EvolutionCondition {
             guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_mood.png"),
                     x,y,0,0,69,11, 69,11);
             guiGraphics.drawString(Minecraft.getInstance().font, mood, x+31, y+3, digimon.moodManager.getMoodColor(mood));
+
+            super.renderCondition(guiGraphics, x, y);
         }
     }
 
     class MaxCareMistakesCondition extends EvolutionCondition {
-        private int max;
+        private final int max;
         public MaxCareMistakesCondition(CustomDigimon cd, int max) {super(cd);this.max = max;}
 
         @Override
@@ -124,11 +133,13 @@ public class EvolutionCondition {
             guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_mistakes.png"),
                     x,y,0,0,69,11, 69,11);
             guiGraphics.drawString(Minecraft.getInstance().font, (max == 0 ?"=":"<")+ max, x+45, y+3,CommonColors.WHITE);
+
+            super.renderCondition(guiGraphics, x, y);
         }
     }
 
     class MinWinsCondition extends EvolutionCondition {
-        private int min;
+        private final int min;
         public MinWinsCondition(CustomDigimon cd, int min) {super(cd);this.min = min;}
 
         @Override

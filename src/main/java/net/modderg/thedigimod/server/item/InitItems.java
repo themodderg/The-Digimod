@@ -2,6 +2,7 @@ package net.modderg.thedigimod.server.item;
 
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -14,7 +15,6 @@ import net.modderg.thedigimod.server.item.custom.*;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -28,11 +28,6 @@ public class InitItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, TheDigiMod.MOD_ID);
 
     public static Map<String, RegistryObject<Item>> itemMap;
-
-
-    public static Set<Item> digiFood(){
-        return Set.of(DIGI_MEAT.get(), BIG_DIGI_MEAT.get(), ROTTEN_DIGI_MEAT.get(), GUILMON_BREAD.get(), DIGI_CAKE.get());
-    }
 
     public static void init() {
 
@@ -48,12 +43,16 @@ public class InitItems {
     public static final RegistryObject<Item> DIGIMON_CARD = ITEMS.register("digimon_card", () -> new DigimonItem(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> DIGIMON_BLUE_CARD = ITEMS.register("blue_card", () -> new DigimonItem(new Item.Properties().stacksTo(16)));
 
-    //Food Items
-    public static final RegistryObject<Item> DIGI_MEAT = ITEMS.register("digi_meat", () -> new DigiFoodBlockItem(BlocksInit.MEAT_CROP.get(), new Item.Properties().food(Foods.POTATO), 20, 25));
-    public static final RegistryObject<Item> BIG_DIGI_MEAT = ITEMS.register("digi_meat_rotten", () -> new DigiFoodItem(new Item.Properties().food(Foods.POTATO), 10, 1));
-    public static final RegistryObject<Item> ROTTEN_DIGI_MEAT = ITEMS.register("digi_meat_big", () -> new DigiFoodItem(new Item.Properties().food(Foods.POTATO), 100, 50));
-    public static final RegistryObject<Item> GUILMON_BREAD = ITEMS.register("guilmon_bread", () -> new DigiFoodItem(new Item.Properties().food(Foods.BREAD), 40, 50));
-    public static final RegistryObject<Item> DIGI_CAKE = ITEMS.register("digi_cake", () -> new DigiFoodItem(new Item.Properties().food(Foods.BREAD), 310, 100));
+    //Food(? Items
+    public static final RegistryObject<Item> DIGI_MEAT = ITEMS.register("digi_meat", () -> new ItemNameBlockItem(BlocksInit.MEAT_CROP.get(), new Item.Properties().food(Foods.POTATO)));
+    public static final RegistryObject<Item> DIGI_MEAT_ROTTEN = ITEMS.register("digi_meat_rotten", () -> new Item(new Item.Properties().food(Foods.POTATO)));
+    public static final RegistryObject<Item> DIGI_MEAT_BIG = ITEMS.register("digi_meat_big", () -> new Item(new Item.Properties().food(Foods.BEEF)));
+    public static final RegistryObject<Item> DIGI_RIBS = ITEMS.register("digi_ribs", () -> new Item(new Item.Properties().food(Foods.COOKED_BEEF)));
+    public static final RegistryObject<Item> GUILMON_BREAD = ITEMS.register("guilmon_bread", () -> new Item(new Item.Properties().food(Foods.BREAD)));
+    public static final RegistryObject<Item> DIGI_CAKE = ITEMS.register("digi_cake", () -> new Item(new Item.Properties().food(Foods.BREAD)));
+
+    public static final RegistryObject<Item> POOP = ITEMS.register("poop", () -> new Item(new Item.Properties().food(Foods.SPIDER_EYE)));
+    public static final RegistryObject<Item> GOLD_POOP = ITEMS.register("gold_poop", () -> new Item(new Item.Properties().food(Foods.SPIDER_EYE)));
 
     //Misc Items
     public static final RegistryObject<Item> BLACK_DIGITRON = ITEMS.register("black_digitron", () -> new DigitronItem(new Item.Properties(), DigitalParticles.DIGITRON_PARTICLES));

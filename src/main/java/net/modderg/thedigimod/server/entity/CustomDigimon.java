@@ -5,15 +5,19 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.*;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
@@ -39,6 +43,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.registries.RegistryObject;
+import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.server.ModCommonConfigs;
 import net.modderg.thedigimod.client.gui.inventory.DigimonMenu;
 import net.modderg.thedigimod.client.gui.inventory.DigimonInventory;
@@ -52,8 +57,8 @@ import net.modderg.thedigimod.client.gui.DigiviceScreenStats;
 import net.modderg.thedigimod.server.item.AdminItems;
 import net.modderg.thedigimod.server.item.BabyDigimonItems;
 import net.modderg.thedigimod.server.item.InitItems;
-import net.modderg.thedigimod.server.item.custom.DigiFoodBlockItem;
-import net.modderg.thedigimod.server.item.custom.DigiFoodItem;
+import net.modderg.thedigimod.server.item.diets.DietInit;
+import net.modderg.thedigimod.server.item.diets.DigimonDiet;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import net.modderg.thedigimod.server.packet.SToCSGainXpPacket;
 import net.modderg.thedigimod.client.particles.DigitalParticles;
@@ -62,6 +67,7 @@ import net.modderg.thedigimod.server.projectiles.InitProjectiles;
 import net.modderg.thedigimod.server.sound.DigiSounds;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import oshi.util.tuples.Pair;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.*;
@@ -188,8 +194,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public Boolean evolutionLevelAchieved() {
-        return
-                this.getCurrentLevel() > this.getMaxLevel();
+        return this.getCurrentLevel() > this.getMaxLevel();
     }
 
     public Boolean isEvolving() {
@@ -228,23 +233,6 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     public String getNickName() {
         return this.getEntityData().get(NICKNAME);
     }
-
-    public CustomDigimon setAnimations(String ia, String sa, String wa, String fa, String ata, String sha) {
-        if (ia != null) idleAnim = ia;
-        if (sa != null) sitAnim = sa;
-        if (wa != null) walkAnim = wa;
-        if (fa != null) flyAnim = fa;
-        if (ata != null) attackAnim = ata;
-        if (sha != null) shootAnim = sha;
-        return this;
-    }
-
-    protected String idleAnim = "idle";
-    protected String sitAnim = "sit";
-    protected String walkAnim = "walk";
-    protected String flyAnim = "fly";
-    protected String attackAnim = "attack";
-    protected String shootAnim = "shoot";
 
     protected static final EntityDataAccessor<String> SPMOVENAME = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.STRING);
     String defaultSpMove;
@@ -390,9 +378,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         this.getEntityData().set(CARE_MISTAKES_STAT, i);
     }
 
-    public void setHealthStat(int i) {
-        Objects.requireNonNull(getAttribute(Attributes.MAX_HEALTH)).setBaseValue(Math.min(i, getMaxStat()));
-    }
+    public void setHealthStat(int i) {Objects.requireNonNull(getAttribute(Attributes.MAX_HEALTH)).setBaseValue(Math.min(i, getMaxStat()));}
 
     public int getAttackStat() {
         return this.getEntityData().get(ATTACK_STAT);
@@ -478,10 +464,16 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     DigitalRangedAttackGoal<CustomDigimon> rangedGoal = new DigitalRangedAttackGoal<>(this, 1.3D, 65, 10f);
     DigitalMeleeAttackGoal meleeGoal = new DigitalMeleeAttackGoal(this, 1.0D, true);
 
+    DigimonDiet diet;
+    public DigimonDiet getDiet() {return diet;}
+    public void setDiet(DigimonDiet diet) {this.diet = diet;}
+
     protected CustomDigimon(EntityType<? extends TamableAnimal> p_21803_, Level p_21804_) {
         super(p_21803_, p_21804_);
+
         resetAttackGoals();
         this.setCustomName(Component.empty());
+        this.diet = DietInit.REGULAR_DIET;
     }
 
     public static AttributeSupplier.Builder setCustomAttributes() {
@@ -633,7 +625,11 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return Math.max(1, attack / Math.max(1, defense/10));
     }
 
+    private int poopTicks = -1;
+    private int dirtyCounter = 0;
     public void eatItem(ItemStack itemStack, int moodAdd, int heal) {
+
+        poopTicks = 500;
 
         this.playSound(itemStack.getItem().getEatingSound(), 0.15F, 1.0F);
         this.moodManager.addMoodPoints(moodAdd);
@@ -677,24 +673,6 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
     @Override
     public boolean canFallInLove() {
-        return false;
-    }
-
-    @Override
-    public boolean isFood(@NotNull ItemStack item) {
-        return isFood(item, false);
-    }
-
-    public boolean isFood(@NotNull ItemStack item, boolean simulate) {
-        if(item.getItem() instanceof DigiFoodItem food){
-            if(!simulate)
-                eatItem(item, food.getCalories(), food.getHeal());
-            return true;
-        } else if(item.getItem() instanceof DigiFoodBlockItem food){
-            if(!simulate)
-                eatItem(item, food.getCalories(), food.getHeal());
-            return true;
-        }
         return false;
     }
 
@@ -962,7 +940,6 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
                     (id, playerInventory, playerEntity) -> new DigimonMenu(id, playerInventory, this),
                     Component.literal("Digimon Inventory")
             ), buffer -> buffer.writeInt(this.getId()));
-
     }
 
     @Override
@@ -971,10 +948,8 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         ItemStack otherItemStack = player.getItemInHand(hand.equals(InteractionHand.MAIN_HAND) ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
         Item item = itemStack.getItem();
 
-        if (item.isEdible() && !isFood(itemStack, true)) {
-            eatItem(itemStack, 1, 1);
+        if (this.isFood(itemStack))
             return InteractionResult.CONSUME;
-        }
 
         if (this.isTame() && Objects.equals(this.getOwnerUUID(), player.getUUID())) {
 
@@ -999,14 +974,30 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return super.mobInteract(player, hand);
     }
 
+    @Override
+    public boolean isFood(@NotNull ItemStack item) {
+        boolean isDietItem = diet.isPartOfDiet(item);
+        boolean isEdible = item.isEdible();
+
+        if(isDietItem){
+            Pair<Integer, Integer> props = diet.getCaloriesAndHeal(item);
+            eatItem(item, props.getA(), props.getB());
+        } else if (isEdible)
+            eatItem(item, 1, 1);
+
+        return isDietItem;
+    }
+
     public void getInPlayerHead(Entity player){
         if (player.getPassengers().isEmpty()) this.startRiding(player);
         else getInPlayerHead(player.getPassengers().get(0));
     }
 
     public void getOffPlayerHead(){
+
         if(this.getVehicle() != null)
             this.getVehicle().ejectPassengers();
+
         if(!this.getPassengers().isEmpty() && this.getPassengers().get(0) instanceof CustomDigimon cd)
             cd.getOffPlayerHead();
     }
@@ -1054,11 +1045,20 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return true;
     }
 
-
     int baby1Evolve = 4800;
     @Override
     public void tick() {
         checkChangeStats();
+
+        if(poopTicks-- == 0){
+            this.spawnAtLocation(InitItems.POOP.get());
+            this.playSound(SoundEvents.BEEHIVE_EXIT);
+            dirtyCounter++;
+            if(dirtyCounter > 5)
+                this.setCareMistakesStat(this.getCareMistakesStat() + 1);
+            if (this.level() instanceof ServerLevel)
+                triggerAnim("movement", "feed");
+        }
 
         if(this.isVehicle())
             moving = updateMovingState();
@@ -1086,7 +1086,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         if (this.isTame()){
             if(this.random.nextInt(200) == 2)
                 moodManager.spawnMoodParticle();
-            if(this.isBaby1() && !this.isOrderedToSit() && baby1Evolve-- <= 0)
+            if(this.isBaby1() && ((level().isClientSide() && !this.isInSittingPose()) || (!level().isClientSide() && !this.isOrderedToSit())) && baby1Evolve-- <= 0)
                 this.gainSpecificXp(0);
         }
         super.tick();
@@ -1151,13 +1151,12 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public void dropItem(Item item, int chance) {
-        if (chanceOverHundred(chance))
-            this.level().addFreshEntity(new ItemEntity(level(), this.getX(), this.getY(), this.getZ(), new ItemStack(item)));
+        dropItem(new ItemStack(item), chance);
     }
 
     public void dropItem(ItemStack item, int chance) {
         if (chanceOverHundred(chance))
-            this.level().addFreshEntity(new ItemEntity(level(), this.getX(), this.getY(), this.getZ(), item));
+            this.spawnAtLocation(item);
     }
 
     @Override
@@ -1292,6 +1291,8 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return scalesList.get(index);
     }
 
+    //riding stuff
+
     @Override
     public void setOrderedToSit(boolean p_21840_) {
         this.moveControl.strafe(0f, 0f);
@@ -1312,20 +1313,47 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
     //Sounds
 
-
+    final static TagKey<EntityType<?>> key = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID,"sounds/rookie_steps"));
 
     protected void playStepSound(@NotNull BlockPos p_28254_, @NotNull BlockState p_28255_) {
-        if(this.isBoss() || this.isUltimate())
+
+        if(this.isBoss())
             this.playSound(DigiSounds.ULTIMATE_STEPS.get(), 0.30F, 1.0F);
         else if (this.isBaby())
             this.playSound(DigiSounds.BABY_STEPS.get(), 0.25F, 1.0F);
-        else if (this.isRookie() || this.getType().equals(InitDigimons.MAMEMON.get()) || this.getType().equals(InitDigimons.MAMETYRAMON.get()))
+        else if (this.isRookie() || this.getType().is(key))
             this.playSound(DigiSounds.ROOKIE_STEPS.get(), 0.20F, 1.0F);
+        else if (this.isUltimate())
+            this.playSound(DigiSounds.ULTIMATE_STEPS.get(), 0.20F, 1.0F);
         else
             this.playSound(DigiSounds.CHAMPION_STEPS.get(), 0.20F, 1.0F);
     }
 
     //Animations
+
+    public String animFileName = this.getLowerCaseSpecies() + "_anims";
+    boolean sleeps = true;
+
+    public CustomDigimon setAnimations(String ia, String sa, String wa, String fa, String ata, String sha) {
+        if (ia != null) idleAnim = ia;
+        if (sa != null) sitAnim = sa;
+        if (wa != null) walkAnim = wa;
+        if (fa != null) flyAnim = fa;
+        if (ata != null) attackAnim = ata;
+        if (sha != null) shootAnim = sha;
+
+        sleeps = false;
+        animFileName = "digimons_anims";
+
+        return this;
+    }
+
+    protected String idleAnim = "idle";
+    protected String sitAnim = "sit";
+    protected String walkAnim = "walk";
+    protected String flyAnim = "fly";
+    protected String attackAnim = "attack";
+    protected String shootAnim = "shoot";
 
     protected AnimationController<CustomDigimon> getMovementController(){
         return animController(this);
@@ -1335,7 +1363,8 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     public static <T extends CustomDigimon & GeoEntity> AnimationController<T> animController(T digimon) {
         return new AnimationController<>(digimon, "movement", 7, event -> {
 
-            event.setControllerSpeed(1.25f);
+            long time = digimon.level().getDayTime() % 24000;
+            boolean night = digimon.sleeps && time > 13000 && time < 23000;
 
             if (digimon.isEvolving()) {
                 event.getController().setAnimation(RawAnimation.begin().then("show", Animation.LoopType.LOOP));
@@ -1346,7 +1375,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
                 event.getController().setAnimation(RawAnimation.begin().then(digimon.walkAnim, Animation.LoopType.LOOP));
             else
                 if (digimon.isInSittingPose() || digimon.getVehicle() != null) {
-                    event.getController().setAnimation(RawAnimation.begin().then(digimon.sitAnim, Animation.LoopType.HOLD_ON_LAST_FRAME));
+                    event.getController().setAnimation(RawAnimation.begin().then(night ? "sleep" : digimon.sitAnim, Animation.LoopType.HOLD_ON_LAST_FRAME));
                     return PlayState.CONTINUE;
                 } else {
                     event.getController().setAnimation(RawAnimation.begin().then(digimon.idleAnim, Animation.LoopType.LOOP));

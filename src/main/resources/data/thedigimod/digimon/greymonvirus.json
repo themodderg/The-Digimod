@@ -1,4 +1,6 @@
 {
+  "diet": "carnivore",
+
   "evolutions": {
     "metalgreymonvirus": {
       "conditions": {

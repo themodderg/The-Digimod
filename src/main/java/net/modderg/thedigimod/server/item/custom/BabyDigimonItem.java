@@ -9,6 +9,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.server.ModCommonConfigs;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 
@@ -27,7 +28,7 @@ public class BabyDigimonItem extends DigimonItem {
     }
 
     @Override
-    public InteractionResult useOn(UseOnContext context) {
+    public @NotNull InteractionResult useOn(UseOnContext context) {
         ItemStack itemstack = context.getItemInHand();
         itemstack.shrink(1);
         CustomDigimon digi = (CustomDigimon) DimDigi.get().create(context.getLevel());

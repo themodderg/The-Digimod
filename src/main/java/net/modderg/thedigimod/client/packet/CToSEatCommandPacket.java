@@ -8,8 +8,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraftforge.network.NetworkEvent;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
 import net.modderg.thedigimod.server.item.InitItems;
-import net.modderg.thedigimod.server.item.custom.DigiFoodBlockItem;
-import net.modderg.thedigimod.server.item.custom.DigiFoodItem;
+import oshi.util.tuples.Pair;
 
 import java.util.function.Supplier;
 
@@ -32,37 +31,27 @@ public class CToSEatCommandPacket {
             ServerPlayer player = context.get().getSender();
 
             if(id != -1) {
-                if(player.level().getEntity(id) instanceof CustomDigimon cd) {
+                if(player.level().getEntity(id) instanceof CustomDigimon cd)
                     giveFoodToDigimon(cd, player);
-                }
             } else {
                 AABB searchArea = new AABB(player.blockPosition()).inflate(15d);
 
                 player.level().getEntitiesOfClass(CustomDigimon.class, searchArea).stream().filter(d -> d.isOwnedBy(player))
-                        .forEach(d->{
-                            giveFoodToDigimon(d, player);
-                        });
+                        .forEach(d-> giveFoodToDigimon(d, player));
             }
         });
     }
 
     public void giveFoodToDigimon(CustomDigimon cd, Player player){
-        if(playerHasFood(player)){
-            ItemStack foodItem = player.getInventory().items.stream()
-                    .filter(item -> InitItems.digiFood().stream().anyMatch(item::is))
-                    .findFirst().get();
+        ItemStack foodItem = player.getInventory().items.stream()
+                .filter(item -> cd.getDiet().isPartOfDiet(item))
+                .findFirst().orElse(ItemStack.EMPTY);
 
-            if(foodItem.getItem() instanceof DigiFoodItem food){
-                cd.eatItem(foodItem, food.getCalories(), food.getHeal());
-            } else if(foodItem.getItem() instanceof DigiFoodBlockItem food){
-                cd.eatItem(foodItem, food.getCalories(), food.getHeal());
-            }
+        if (foodItem.isEmpty())
+            return;
 
-            cd.playSound(foodItem.getItem().getEatingSound(), 0.15F, 1.0F);
-        }
-    }
-
-    public boolean playerHasFood(Player player){
-        return player.getInventory().hasAnyOf(InitItems.digiFood());
+        Pair<Integer, Integer> props = cd.getDiet().getCaloriesAndHeal(foodItem);
+        cd.eatItem(foodItem, props.getA(), props.getB());
+        cd.playSound(foodItem.getItem().getEatingSound(), 0.15F, 1.0F);
     }
 }

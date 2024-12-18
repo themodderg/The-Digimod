@@ -1,4 +1,6 @@
 {
+  "diet": "baby",
+
   "evolutions": {
     "sunarizamon": {
       "conditions": {

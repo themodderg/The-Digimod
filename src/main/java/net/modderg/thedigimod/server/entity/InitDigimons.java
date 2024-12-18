@@ -43,7 +43,7 @@ public class InitDigimons {
                                     .setEvoStage(0)
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "botamon").toString()));
 
@@ -53,7 +53,7 @@ public class InitDigimons {
                                     .setEvoStage(0)
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "chicomon").toString()));
 
@@ -63,7 +63,7 @@ public class InitDigimons {
                                     .setEvoStage(0)
                                     .setBabyDrops(BabyDigimonItems.JYARIMON)
                                     .setAnimations("idle6", "sit7", "walk4", "fly3", "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "jyarimon").toString()));
 
@@ -73,7 +73,7 @@ public class InitDigimons {
                                     .setEvoStage(0)
                                     .setBabyDrops(BabyDigimonItems.PETITMON)
                                     .setAnimations("idle6", "sit7", "walk4", "fly6", "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "petitmon").toString()));
 
@@ -83,7 +83,7 @@ public class InitDigimons {
                                     .setEvoStage(0)
                                     .setBabyDrops(BabyDigimonItems.KIIMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "kiimon").toString()));
 
@@ -93,7 +93,7 @@ public class InitDigimons {
                                     .setEvoStage(0)
                                     .setBabyDrops(BabyDigimonItems.POYOMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "poyomon").toString()));
 
@@ -103,7 +103,7 @@ public class InitDigimons {
                                     .setEvoStage(0)
                                     .setBabyDrops(BabyDigimonItems.DATIRIMON)
                                     .setAnimations("idle6", "sit7", "walk7", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "pipmon").toString()));
 
@@ -113,7 +113,7 @@ public class InitDigimons {
                                     .setEvoStage(0)
                                     .setBabyDrops(BabyDigimonItems.PUYOMON)
                                     .setAnimations("idle6", "sit7", "walk4", "swim", "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "puyomon").toString()));
 
@@ -123,7 +123,7 @@ public class InitDigimons {
                                     .setEvoStage(0)
                                     .setBabyDrops(BabyDigimonItems.DOKIMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "dokimon").toString()));
 
@@ -133,7 +133,7 @@ public class InitDigimons {
                                     .setEvoStage(0)
                                     .setBabyDrops(BabyDigimonItems.SUNAMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "sandmon").toString()));
 
@@ -143,7 +143,7 @@ public class InitDigimons {
                                     .setEvoStage(0)
                                     .setBabyDrops(BabyDigimonItems.BUBBMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "bubbmon").toString()));
 
@@ -153,7 +153,7 @@ public class InitDigimons {
                                     .setEvoStage(0)
                                     .setBabyDrops(BabyDigimonItems.PUNIMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "punimon").toString()));
 
@@ -163,7 +163,7 @@ public class InitDigimons {
                                     .setEvoStage(0)
                                     .setBabyDrops(BabyDigimonItems.CONOMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "cocomon").toString()));
 
@@ -173,7 +173,7 @@ public class InitDigimons {
                                     .setEvoStage(0)
                                     .setBabyDrops(BabyDigimonItems.NYOKIMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "nyokimon").toString()));
 
@@ -182,7 +182,7 @@ public class InitDigimons {
                                     .setDefaultSpMove("bullet")
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.9f, 0.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "koromon").toString()));
 
@@ -191,7 +191,7 @@ public class InitDigimons {
                                     .setDefaultSpMove("bullet")
                                     .setBabyDrops(BabyDigimonItems.CHICOMON)
                                     .setAnimations("idle5", "sit7", "walk7", null, "attack8", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.9f, 0.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "chibimon").toString()));
 
@@ -199,7 +199,7 @@ public class InitDigimons {
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
                                     .setDefaultSpMove("bullet").setBabyDrops(BabyDigimonItems.BUBBMON)
                                     .setAnimations("idle6", "sit7", "walk8", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.9f, 0.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "mochimon").toString()));
 
@@ -207,7 +207,7 @@ public class InitDigimons {
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
                                     .setDefaultSpMove("bullet").setBabyDrops(BabyDigimonItems.PUNIMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.9f, 0.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "tsunomon").toString()));
 
@@ -215,7 +215,7 @@ public class InitDigimons {
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
                                     .setDefaultSpMove("bullet").setBabyDrops(BabyDigimonItems.JYARIMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.9f, 0.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "gigimon").toString()));
 
@@ -223,7 +223,7 @@ public class InitDigimons {
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomFlyingDigimon(type, world)
                                     .setDefaultSpMove("bullet").setBabyDrops(BabyDigimonItems.PETITMON)
                                     .setAnimations("idle6", "sit7", "walk4", "fly7", "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.9f, 0.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "babydmon").toString()));
 
@@ -231,7 +231,7 @@ public class InitDigimons {
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomSwimmerDigimon(type, world)
                                     .setDefaultSpMove("bullet").setBabyDrops(BabyDigimonItems.PUYOMON)
                                     .setAnimations("idle6", "sit7", "walk4", "swim", "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.9f, 0.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "puyoyomon").toString()));
 
@@ -239,7 +239,7 @@ public class InitDigimons {
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
                                     .setDefaultSpMove("bullet").setBabyDrops(BabyDigimonItems.DOKIMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.9f, 0.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "bibimon").toString()));
 
@@ -247,7 +247,7 @@ public class InitDigimons {
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
                                     .setDefaultSpMove("bullet").setBabyDrops(BabyDigimonItems.NYOKIMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.9f, 0.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "yokomon").toString()));
 
@@ -255,7 +255,7 @@ public class InitDigimons {
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
                                     .setDefaultSpMove("bullet").setBabyDrops(BabyDigimonItems.KIIMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.9f, 0.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "keemon").toString()));
 
@@ -263,7 +263,7 @@ public class InitDigimons {
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
                                     .setDefaultSpMove("bullet").setBabyDrops(BabyDigimonItems.POYOMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.9f, 0.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "tokomon").toString()));
 
@@ -271,7 +271,7 @@ public class InitDigimons {
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
                                     .setDefaultSpMove("bullet").setBabyDrops(BabyDigimonItems.SUNAMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.9f, 0.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "goromon").toString()));
 
@@ -279,7 +279,7 @@ public class InitDigimons {
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
                                     .setDefaultSpMove("bullet").setBabyDrops(BabyDigimonItems.CONOMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.9f, 0.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "chocomon").toString()));
 
@@ -287,7 +287,7 @@ public class InitDigimons {
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
                                     .setDefaultSpMove("bullet").setBabyDrops(BabyDigimonItems.DATIRIMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.9f, 0.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "chapmon").toString()));
 
@@ -296,7 +296,7 @@ public class InitDigimons {
                                     .setDefaultSpMove("petit_thunder")
                                     .setEvoStage(2).setBabyDrops(BabyDigimonItems.DATIRIMON)
                                     .setAnimations("idle3", null, "walk7", null, "attack8", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.75f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "kamemon").toString()));
 
@@ -305,7 +305,7 @@ public class InitDigimons {
                                     .setDefaultSpMove("disc_attack")
                                     .setEvoStage(3).setBabyDrops(BabyDigimonItems.DATIRIMON)
                                     .setAnimations("idle8", "sit6", "walk7", null, "attack8", "shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "gawappamon").toString()));
 
@@ -318,7 +318,7 @@ public class InitDigimons {
                                             BabyDigimonItems.BOTAMON, BabyDigimonItems.DOKIMON, BabyDigimonItems.POYOMON, BabyDigimonItems.SUNAMON,
                                             BabyDigimonItems.CONOMON, BabyDigimonItems.JYARIMON, BabyDigimonItems.PUNIMON, BabyDigimonItems.PETITMON)
                                     .setAnimations("idle3", "sit7", "walk8", null, "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 1.7f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "numemon").toString()));
 
@@ -329,7 +329,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.PUYOMON, BabyDigimonItems.DATIRIMON)
                                     .setAnimations("idle3", "sit7", "walk8", "fly6", "attack2", "shoot4")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 1.7f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "karatukinumemon").toString()));
 
@@ -340,7 +340,7 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle11", "sit3", "walk5", null, null, "attack13")
                                     .setDigitronEvo("agumonblack")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.75f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "agumon").toString()));
 
@@ -350,7 +350,7 @@ public class InitDigimons {
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle11", "sit3", "walk5", null, null, "attack13")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.75f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "agumonblack").toString()));
 
@@ -361,7 +361,7 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.CHICOMON)
                                     .setAnimations("idle8", null, "walk9", null, "attack12", null)
                                     .setDigitronEvo("vmon")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.75f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "vmon").toString()));
 
@@ -373,7 +373,7 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle9", "sit6", "walk9", null, "attack7", null)
                                     .setDigitronEvo("darktyrannomon")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "tyrannomon").toString()));
 
@@ -385,7 +385,7 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.BOTAMON, BabyDigimonItems.SUNAMON)
                                     .setAnimations("idle7", "sit5", "walk9", null, "attack6", "attack6")
                                     .setDigitronEvo("darklizardmon")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.0f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "flarerizamon").toString()));
 
@@ -397,7 +397,7 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle5", "sit4", "walk7", null, null, "attack6")
                                     .setDigitronEvo("greymonvirus")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "greymon").toString()));
 
@@ -407,7 +407,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.BOTAMON, BabyDigimonItems.CHICOMON)
                                     .setAnimations("idle3", null, "walk7", null, null, "attack6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "veedramon").toString()));
 
@@ -417,7 +417,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.CHICOMON)
                                     .setAnimations("idle8", "sit5", "walk9", null, "attack13", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "xvmon").toString()));
 
@@ -427,7 +427,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.CHICOMON)
                                     .setAnimations("idle7", "sit6", "walk11", null, "attack5", "shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "fladramon").toString()));
 
@@ -438,7 +438,7 @@ public class InitDigimons {
                                     .setMountDigimon(-0.6)
                                     .setBabyDrops(BabyDigimonItems.CHICOMON)
                                     .setAnimations("idle5", "sit11", "walk7", null, "attack3", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f, 1.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "lighdramon").toString()));
 
@@ -450,7 +450,7 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle9", "sit6", "walk7", null, "attack6", null)
                                     .setDigitronEvo("tuskmon")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "tuskmon").toString()));
 
@@ -460,7 +460,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle7", "sit5", "walk9", null, "attack6", "attack6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.0f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "darklizardmon").toString()));
 
@@ -471,7 +471,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle5", "sit4", "walk7", null, null, "attack6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "greymonvirus").toString()));
 
@@ -482,7 +482,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle9", "sit6", "walk9", null, "attack7", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "darktyrannomon").toString()));
 
@@ -492,7 +492,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.JYARIMON)
                                     .setAnimations("idle8", "sit6", "walk9", "fly6", "attack13", "shoot7")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "devidramon").toString()));
 
@@ -503,7 +503,7 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.CHICOMON)
                                     .setAnimations("idle8", "sit4", "walk10", "fly4", "attack13", null)
                                     .setDigitronEvo("devidramon")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "gargomon").toString()));
 
@@ -513,7 +513,7 @@ public class InitDigimons {
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.BUBBMON)
                                     .setAnimations("idle10", "sit3", "walk7", null, "attack11", "shoot8")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.75f, 1.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "tentomon").toString()));
 
@@ -524,7 +524,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.BUBBMON)
                                     .setAnimations("idle3", "sit6", "walk9", "fly7", "attack6", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "kuwagamon").toString()));
 
@@ -534,7 +534,7 @@ public class InitDigimons {
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.BUBBMON)
                                     .setAnimations("idle3", "sit2", "walk8", null, "attack3", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f, 1.55f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "kunemon").toString()));
 
@@ -544,7 +544,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.BUBBMON)
                                     .setAnimations("idle8", "sit3", "walk9", null, "attack5", "attack")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "roachmon").toString()));
 
@@ -555,7 +555,7 @@ public class InitDigimons {
                                     .setMountDigimon(-0.25)
                                     .setBabyDrops(BabyDigimonItems.BUBBMON)
                                     .setAnimations("idle3", null, "walk9", "fly7", "attack6", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f, 1.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "flymon").toString()));
 
@@ -566,7 +566,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.BUBBMON)
                                     .setAnimations("idle3", "sit6", "walk7", "fly7", "attack5", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "kabuterimon").toString()));
 
@@ -576,7 +576,7 @@ public class InitDigimons {
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.PUNIMON)
                                     .setAnimations("idle3", "sit", "walk7", null, "attack7", "shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "bearmon").toString()));
 
@@ -587,7 +587,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.PUNIMON)
                                     .setAnimations("idle8", "sit10", "walk7", null, "attack3", "shoot6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.75f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "grizzlymon").toString()));
 
@@ -597,7 +597,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.PUNIMON)
                                     .setAnimations("idle3", null, "walk7", null, "attack8", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "chakmon").toString()));
 
@@ -608,7 +608,7 @@ public class InitDigimons {
                                     .setMountDigimon(0)
                                     .setBabyDrops(BabyDigimonItems.PUNIMON)
                                     .setAnimations("idle8", "sit11", "walk7", null, "attack3", "shoot6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f, 1.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "blackgaogamon").toString()));
 
@@ -618,9 +618,9 @@ public class InitDigimons {
                                     .setDefaultSpMove("bear_punch")
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.PUNIMON)
-                                    .setAnimations("idle3", "sit3", "walk5", null, "attack5", "shoot5")
+                                    .setAnimations("idle10", "sit3", "walk9", null, "attack13", "shoot8")
                                     .setDigitronEvo("blackgabumon")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "gabumon").toString()));
 
@@ -629,8 +629,8 @@ public class InitDigimons {
                                     .setDefaultSpMove("bear_punch")
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.PUNIMON)
-                                    .setAnimations("idle3", "sit3", "walk5", null, "attack5", "shoot5")
-                            , MobCategory.CREATURE)
+                                    .setAnimations("idle10", "sit3", "walk9", null, "attack13", "shoot8")
+                            , MobCategory.MONSTER)
                     .sized(1f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "blackgabumon").toString()));
 
@@ -642,7 +642,7 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.PUNIMON)
                                     .setDigitronEvo("garurumonblack")
                                     .setAnimations("idle8", "sit11", "walk7", null, "attack3", "shoot6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.75f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "garurumon").toString()));
 
@@ -653,7 +653,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.PUNIMON)
                                     .setAnimations("idle8", "sit11", "walk7", null, "attack3", "shoot6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.75f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "garurumonblack").toString()));
 
@@ -664,7 +664,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.PUNIMON)
                                     .setAnimations("idle9", "sit6", "walk7", null, "attack3", "shoot6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.75f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "dolurumon").toString()));
 
@@ -674,7 +674,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.PUNIMON)
                                     .setAnimations("idle6", "sit2", "walk7", null, "attack3", "shoot3")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.75f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "drimogemon").toString()));
 
@@ -684,7 +684,7 @@ public class InitDigimons {
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.JYARIMON)
                                     .setAnimations("idle3", "sit3", "walk7", null, "attack7", "attack6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 1.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "guilmon").toString()));
 
@@ -696,7 +696,7 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.JYARIMON)
                                     .setAnimations("idle9", "sit6", "walk9", null, null, null)
                                     .setDigitronEvo("blackgrowlmon")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "growlmon").toString()));
 
@@ -707,7 +707,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.JYARIMON, BabyDigimonItems.PETITMON)
                                     .setAnimations("idle9", "sit6", "walk9", null, null, null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "growlmondata").toString()));
 
@@ -718,7 +718,7 @@ public class InitDigimons {
                                     .setMountDigimon(-0.2)
                                     .setBabyDrops(BabyDigimonItems.JYARIMON, BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle9", "sit6", "walk9", null, null, null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "blackgrowlmon").toString()));
 
@@ -728,7 +728,7 @@ public class InitDigimons {
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.PUYOMON)
                                     .setAnimations("idle3", null, "walk7", "float", "shoot5", "shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 1.55f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "jellymon").toString()));
 
@@ -737,8 +737,7 @@ public class InitDigimons {
                                     .setDefaultSpMove("thunderbolt")
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.PUYOMON)
-                                    .setAnimations("idle3", "sit6", "walk5", "fly4", "shoot", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 1.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "teslajellymon").toString()));
 
@@ -749,7 +748,7 @@ public class InitDigimons {
                                     .setMountDigimon(-0.2)
                                     .setBabyDrops(BabyDigimonItems.PUYOMON)
                                     .setAnimations("idle6", "sit2", "walk8", "swim", "attack9", "shoot3")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "octomon").toString()));
 
@@ -760,7 +759,7 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.DATIRIMON)
                                     .setMountDigimon(0)
                                     .setAnimations("idle3", "sit2", "walk5", "swim2", "attack5", "shoot3")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f, 1f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "archelomon").toString()));
 
@@ -770,7 +769,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.PUYOMON)
                                     .setAnimations("idle6", "sit2", "walk8", "swim", "attack10", "shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "gesomon").toString()));
 
@@ -781,7 +780,7 @@ public class InitDigimons {
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.PETITMON)
                                     .setAnimations("idle10", "sit3", "walk7", null, "attack12", "attack13")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "dracomon").toString()));
 
@@ -792,7 +791,7 @@ public class InitDigimons {
                                     .setMountDigimon(-0.4)
                                     .setBabyDrops(BabyDigimonItems.PETITMON)
                                     .setAnimations("idle3", "sit2", "fly3", "fly2", null, "shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "airdramon").toString()));
 
@@ -803,7 +802,7 @@ public class InitDigimons {
                                     .setMountDigimon(0.15)
                                     .setBabyDrops(BabyDigimonItems.PETITMON)
                                     .setAnimations("idle3", "sit6", "walk9", null, "attack6", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.35f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "coredramongreen").toString()));
 
@@ -814,7 +813,7 @@ public class InitDigimons {
                                     .setMountDigimon(0.15)
                                     .setBabyDrops(BabyDigimonItems.PETITMON)
                                     .setAnimations("idle3", "sit6", "walk9", null, "attack6", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.35f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "coredramon").toString()));
 
@@ -825,7 +824,7 @@ public class InitDigimons {
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.DOKIMON)
                                     .setAnimations("idle10", null, "walk5", null, "attack7", "shoot2")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.75f, 1.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "pulsemon").toString()));
 
@@ -836,7 +835,7 @@ public class InitDigimons {
                                     .setMountDigimon(-0.1d)
                                     .setBabyDrops(BabyDigimonItems.DOKIMON)
                                     .setAnimations("idle7", "sit5", "walk9", null, "attack7", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.35f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "bulkmon").toString()));
 
@@ -846,7 +845,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.DOKIMON)
                                     .setAnimations("idle9", "sit3", "walk5", null, null, "shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "thunderballmon").toString()));
 
@@ -856,7 +855,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.DOKIMON)
                                     .setAnimations("idle8", null, "walk7", null, "attack5", "shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "namakemon").toString()));
 
@@ -866,7 +865,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.DOKIMON)
                                     .setAnimations("idle8", "sit7", "walk8", null, "attack5", "shoot6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "exermon").toString()));
 
@@ -877,7 +876,7 @@ public class InitDigimons {
                                     .setMountDigimon(0d)
                                     .setBabyDrops(BabyDigimonItems.DOKIMON)
                                     .setAnimations("idle9", "sit11", "walk7", null, "attack3", "shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f, 1.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "runnermon").toString()));
 
@@ -887,7 +886,7 @@ public class InitDigimons {
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.NYOKIMON)
                                     .setAnimations("idle3", null, "walk7", "fly4", null, "shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 1.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "piyomon").toString()));
 
@@ -899,7 +898,7 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.NYOKIMON)
                                     .setDigitronEvo("saberdramon")
                                     .setAnimations("idle7", "sit6", "walk9", null, "attack6", "shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "birdramon").toString()));
 
@@ -910,7 +909,7 @@ public class InitDigimons {
                                     .setMountDigimon(-0.6)
                                     .setBabyDrops(BabyDigimonItems.NYOKIMON)
                                     .setAnimations("idle7", "sit6", "walk9", null, "attack6", "shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "saberdramon").toString()));
 
@@ -921,7 +920,7 @@ public class InitDigimons {
                                     .setMountDigimon(-0.6)
                                     .setBabyDrops(BabyDigimonItems.NYOKIMON)
                                     .setAnimations("idle8", "sit5", "walk13", null, "attack6", "shoot8")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "mailbirdramon").toString()));
 
@@ -931,7 +930,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.NYOKIMON)
                                     .setAnimations("idle8", "sit6", "walk7", null, "attack5", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "akatorimon").toString()));
 
@@ -942,7 +941,7 @@ public class InitDigimons {
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.CONOMON)
                                     .setAnimations("idle3", "sit8", "walk7", null, "attack8", "shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.75f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "lopmon").toString()));
 
@@ -951,8 +950,8 @@ public class InitDigimons {
                                     .setDefaultSpMove("gatling_arm")
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.CONOMON)
-                                    .setAnimations(null, null, "walk6", null, null, "shoot5")
-                            , MobCategory.CREATURE)
+                                    .setAnimations("idle10", "sit16", "walk12", null, "attack13", "shoot8")
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "blackgalgomon").toString()));
 
@@ -962,7 +961,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.CONOMON)
                                     .setAnimations("idle6", "sit6", "walk7", null, null, "attack")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "turuiemon").toString()));
 
@@ -973,7 +972,7 @@ public class InitDigimons {
                                     .setMountDigimon(0.2)
                                     .setBabyDrops(BabyDigimonItems.CONOMON)
                                     .setAnimations("idle3", "sit5", "walk9", null, "attack6", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f, 2.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "wendimon").toString()));
 
@@ -984,7 +983,7 @@ public class InitDigimons {
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.KIIMON)
                                     .setAnimations("idle3", "sit3", "walk5", null, "attack7", "shoot2")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.75f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "impmon").toString()));
 
@@ -994,7 +993,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.KIIMON)
                                     .setAnimations("idle8", "sit7", "fly4", "fly4", "attack7", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 1.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "bakemon").toString()));
 
@@ -1004,7 +1003,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.KIIMON)
                                     .setAnimations("idle3", "sit6", "walk7", "fly4", "attack5", "shoot6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 2.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "icedevimon").toString()));
 
@@ -1014,7 +1013,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.KIIMON)
                                     .setAnimations("idle3", "sit6", "walk7", "fly4", "attack5", "shoot6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "boogiemon").toString()));
 
@@ -1024,7 +1023,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.KIIMON)
                                     .setAnimations("idle4", "sit6", "walk6", null, "attack5", "shoot2")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "wizardmon").toString()));
 
@@ -1035,7 +1034,7 @@ public class InitDigimons {
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.SUNAMON)
                                     .setAnimations("idle3", "sit12", "walk7", null, "attack3", "shoot6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f, 0.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "sunarizamon").toString()));
 
@@ -1046,7 +1045,7 @@ public class InitDigimons {
                                     .setMountDigimon(0d)
                                     .setBabyDrops(BabyDigimonItems.SUNAMON)
                                     .setAnimations("idle5", "sit3", null, null, "attack6", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "golemon").toString()));
 
@@ -1057,7 +1056,7 @@ public class InitDigimons {
                                     .setMountDigimon(0.1d)
                                     .setBabyDrops(BabyDigimonItems.SUNAMON)
                                     .setAnimations("idle8", "sit5", "walk9", null, "attack7", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "baboongamon").toString()));
 
@@ -1068,7 +1067,7 @@ public class InitDigimons {
                                     .setMountDigimon(0)
                                     .setBabyDrops(BabyDigimonItems.SUNAMON, BabyDigimonItems.PUNIMON)
                                     .setAnimations("idle5", "sit5", "walk7", null, null, null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "cyclomon").toString()));
 
@@ -1078,7 +1077,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.SUNAMON, BabyDigimonItems.DATIRIMON)
                                     .setAnimations("idle5", "sit6", "walk7", null, "attack3", "shoot6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "tortamon").toString()));
 
@@ -1088,7 +1087,7 @@ public class InitDigimons {
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.POYOMON)
                                     .setAnimations("idle5", "sit2", null, "fly4", "attack10", "attack10")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f, 1.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "patamon").toString()));
 
@@ -1099,7 +1098,7 @@ public class InitDigimons {
                                     .setMountDigimon(0)
                                     .setBabyDrops(BabyDigimonItems.POYOMON)
                                     .setAnimations("idle3", "sit11", "walk7", "fly4", "attack3", "shoot6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f, 2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "unimon").toString()));
 
@@ -1110,7 +1109,7 @@ public class InitDigimons {
                                     .setMountDigimon(-0.15)
                                     .setBabyDrops(BabyDigimonItems.POYOMON)
                                     .setAnimations("idle3", "sit11", "walk7", "fly4", "attack3", "shoot6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f, 2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "pegasmon").toString()));
 
@@ -1120,7 +1119,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.POYOMON)
                                     .setAnimations("idle8", "sit5", "walk9", null, null, null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f, 2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "mimicmon").toString()));
 
@@ -1131,7 +1130,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.POYOMON)
                                     .setAnimations("idle3", "sit11", "walk7", null, "attack3", "shoot6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f, 2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "centalmon").toString()));
 
@@ -1141,7 +1140,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.POYOMON)
                                     .setAnimations("idle8", "sit9", "walk7", "float", "attack8", "attack8")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f, 2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "angemon").toString()));
 
@@ -1151,7 +1150,7 @@ public class InitDigimons {
                                     .setEvoStage(2)
                                     .setBabyDrops(BabyDigimonItems.JYARIMON)
                                     .setAnimations("idle3", null, "walk12", null, "attack7", "shoot7")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1f, 1.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "shoutmon").toString()));
 
@@ -1161,7 +1160,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.BUBBMON)
                                     .setAnimations("idle3", "sit6", "walk12", null, "attack12", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f, 2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "ballistamon").toString()));
 
@@ -1171,7 +1170,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.JYARIMON)
                                     .setAnimations("idle3", null, "walk7", null, null, "attack6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 2.50f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "redveedramon").toString()));
 
@@ -1181,7 +1180,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.BUBBMON, BabyDigimonItems.JYARIMON)
                                     .setAnimations("idle3", "sit6", "walk12", null, "attack12", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f, 2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "shoutmonx2").toString()));
 
@@ -1191,7 +1190,7 @@ public class InitDigimons {
                                     .setEvoStage(3)
                                     .setBabyDrops(BabyDigimonItems.JYARIMON)
                                     .setAnimations("idle8", "sit6", "walk7", null, "attack5", "attack12")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f, 2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "kingshoutmon").toString()));
 
@@ -1201,7 +1200,7 @@ public class InitDigimons {
                                     .setEvoStage(4)
                                     .setBabyDrops(BabyDigimonItems.BUBBMON, BabyDigimonItems.JYARIMON, BabyDigimonItems.PUNIMON)
                                     .setAnimations("idle5", "sit14", "walk5", null, "attack12", "attack6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f, 3.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "shoutmonx3").toString()));
 
@@ -1211,7 +1210,7 @@ public class InitDigimons {
                                     .setEvoStage(4)
                                     .setBabyDrops(BabyDigimonItems.JYARIMON)
                                     .setAnimations("idle8", "sit15", "walk12", null, "attack13", null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f, 3f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "omegashoutmon").toString()));
 
@@ -1223,7 +1222,7 @@ public class InitDigimons {
                                     .setEvoStage(4)
                                     .setBabyDrops(BabyDigimonItems.DOKIMON)
                                     .setAnimations("idle3", "sit4", "walk7",null,null,"attack")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f,0.95f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "mamemon").toString()));
 
@@ -1233,7 +1232,7 @@ public class InitDigimons {
                                     .setEvoStage(4)
                                     .setBabyDrops(BabyDigimonItems.BOTAMON, BabyDigimonItems.DOKIMON)
                                     .setAnimations("idle9", "sit3", "walk7",null,"attack12","shoot8")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(0.8f,0.95f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "mametyramon").toString()));
 
@@ -1244,7 +1243,7 @@ public class InitDigimons {
                                     .setMountDigimon(0.25)
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle5","sit6","walk9","float","attack7","attack6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.3f,2.7f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "aeroveedramon").toString()));
 
@@ -1255,7 +1254,7 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.PUNIMON)
                                     .setAnimations("idle3","sit13","walk10",null,null,null)
                                     .setDigitronEvo("blackweregarurumon")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f,2.4f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "weregarurumon").toString()));
 
@@ -1265,7 +1264,7 @@ public class InitDigimons {
                                     .setEvoStage(4)
                                     .setBabyDrops(BabyDigimonItems.PUNIMON)
                                     .setAnimations("idle3","sit13","walk10",null,null,null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f,2.4f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "blackweregarurumon").toString()));
 
@@ -1277,7 +1276,7 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setDigitronEvo("metalgreymonvirus")
                                     .setAnimations("idle9","sit6","walk9","float2","attack11",null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f,2.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "metalgreymon").toString()));
 
@@ -1289,7 +1288,7 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.PETITMON, BabyDigimonItems.JYARIMON)
                                     .setDigitronEvo("gigadramon")
                                     .setAnimations("idle8","sit6","float2","float2","attack12","shoot8")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f,2.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "megadramon").toString()));
 
@@ -1300,7 +1299,7 @@ public class InitDigimons {
                                     .setMountDigimon(0.35)
                                     .setBabyDrops(BabyDigimonItems.PETITMON, BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle8",null,"float2","float2","attack12","shoot8")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f,2.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "gigadramon").toString()));
 
@@ -1312,7 +1311,7 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.JYARIMON)
                                     .setDigitronEvo("blackmegalogrowlmon")
                                     .setAnimations("idle9",null,"walk9",null,"attack7","shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f,2.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "megalogrowlmon").toString()));
 
@@ -1323,7 +1322,7 @@ public class InitDigimons {
                                     .setMountDigimon(-0.2)
                                     .setBabyDrops(BabyDigimonItems.JYARIMON, BabyDigimonItems.PETITMON, BabyDigimonItems.SUNAMON)
                                     .setAnimations("idle9","sit6","walk9",null,"attack7","shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f,2.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "megalogrowlmondata").toString()));
 
@@ -1334,7 +1333,7 @@ public class InitDigimons {
                                     .setMountDigimon(-0.2)
                                     .setBabyDrops(BabyDigimonItems.JYARIMON, BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle9","sit6","walk9",null,"attack7","shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f,2.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "blackmegalogrowlmon").toString()));
 
@@ -1345,7 +1344,7 @@ public class InitDigimons {
                                     .setMountDigimon(0.1)
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle5","sit6","walk9",null,"attack6",null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f,2.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "metaltyrannomon").toString()));
 
@@ -1355,7 +1354,7 @@ public class InitDigimons {
                                     .setEvoStage(4)
                                     .setBabyDrops(BabyDigimonItems.PUYOMON)
                                     .setAnimations("idle3","sit6","walk10","fly6",null,"shoot7")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f,2.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "thetismon").toString()));
 
@@ -1366,7 +1365,7 @@ public class InitDigimons {
                                     .setMountDigimon(0.35)
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle9","sit6","walk9","float2","attack11",null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f,2.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "metalgreymonvirus").toString()));
 
@@ -1377,7 +1376,7 @@ public class InitDigimons {
                                     .setMountDigimon(0)
                                     .setBabyDrops(BabyDigimonItems.BOTAMON, BabyDigimonItems.PETITMON)
                                     .setAnimations("idle5","sit5","walk7",null,"attack4","shoot3")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.7f,1.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "groundramon").toString()));
 
@@ -1388,7 +1387,7 @@ public class InitDigimons {
                                     .setMountDigimon(0)
                                     .setBabyDrops(BabyDigimonItems.BOTAMON, BabyDigimonItems.SUNAMON, BabyDigimonItems.DATIRIMON)
                                     .setAnimations("idle5","sit5",null,null,"attack4","shoot2")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f,3.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "brachimon").toString()));
 
@@ -1399,7 +1398,7 @@ public class InitDigimons {
                                     .setMountDigimon(0.1)
                                     .setBabyDrops(BabyDigimonItems.SUNAMON)
                                     .setAnimations("idle8","sit5","walk9",null,"attack8","attack11")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f,2.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "gogmamon").toString()));
 
@@ -1409,7 +1408,7 @@ public class InitDigimons {
                                     .setEvoStage(4)
                                     .setBabyDrops(BabyDigimonItems.BUBBMON)
                                     .setAnimations("idle9","sit5","walk9",null,"attack7","shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f,2.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "alturkabuterimonblue").toString()));
 
@@ -1419,7 +1418,7 @@ public class InitDigimons {
                                     .setEvoStage(4)
                                     .setBabyDrops(BabyDigimonItems.BUBBMON)
                                     .setAnimations("idle9","sit5","walk9",null,"attack7","shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f,2.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "alturkabuterimon").toString()));
 
@@ -1433,7 +1432,7 @@ public class InitDigimons {
                                             BabyDigimonItems.PETITMON, BabyDigimonItems.DATIRIMON, BabyDigimonItems.NYOKIMON, BabyDigimonItems.KIIMON,
                                             BabyDigimonItems.DOKIMON)
                                     .setAnimations("idle3","sit6","walk7",null,null,"attack5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f,2.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "monzaemon").toString()));
 
@@ -1443,7 +1442,7 @@ public class InitDigimons {
                                     .setEvoStage(4)
                                     .setBabyDrops(BabyDigimonItems.PUNIMON)
                                     .setAnimations("idle3","sit13","walk10",null,null,"shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.50f,2.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "blackmachgaogamon").toString()));
 
@@ -1454,7 +1453,7 @@ public class InitDigimons {
                                     .setMountDigimon(1)
                                     .setBabyDrops(BabyDigimonItems.NYOKIMON)
                                     .setAnimations("idle3","sit13","walk9","float2","attack6","shoot7")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.9f,3.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "garudamon").toString()));
 
@@ -1465,7 +1464,7 @@ public class InitDigimons {
                                     .setMountDigimon(0.2)
                                     .setBabyDrops(BabyDigimonItems.BUBBMON, BabyDigimonItems.DOKIMON)
                                     .setAnimations("idle8","sit5","walk7","fly7","attack7","attack6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.5f,2.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "okuwamon").toString()));
 
@@ -1475,7 +1474,7 @@ public class InitDigimons {
                                     .setEvoStage(4)
                                     .setBabyDrops(BabyDigimonItems.DATIRIMON)
                                     .setAnimations("idle4","sit14","walk6",null,"attack5","shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.25f,3.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "shawujinmon").toString()));
 
@@ -1485,7 +1484,7 @@ public class InitDigimons {
                                     .setEvoStage(4)
                                     .setBabyDrops(BabyDigimonItems.CONOMON)
                                     .setAnimations("idle8","sit13","walk10",null,"attack7",null)
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.25f,2.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "andiramon").toString()));
 
@@ -1495,7 +1494,7 @@ public class InitDigimons {
                                     .setEvoStage(4)
                                     .setBabyDrops(BabyDigimonItems.POYOMON)
                                     .setAnimations("idle8","sit9","walk6","fly6","attack11","shoot5")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.25f,3.3f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "holyangemon").toString()));
 
@@ -1504,7 +1503,7 @@ public class InitDigimons {
                                 .setDefaultSpMove("doctase")
                                     .setEvoStage(4).setBabyDrops(BabyDigimonItems.PUYOMON, BabyDigimonItems.KIIMON)
                                     .setAnimations(null,"sit9","walk9",null,"attack6","shoot")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.25f,3.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "marinedevimon").toString()));
 
@@ -1513,7 +1512,7 @@ public class InitDigimons {
                                     .setDefaultSpMove("gatling_arm")
                                     .setEvoStage(4).setBabyDrops(BabyDigimonItems.CHICOMON)
                                     .setAnimations("idle3", "sit13", "walk10", null, "attack13", "shoot3")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 3f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "paildramon").toString()));
 
@@ -1522,7 +1521,7 @@ public class InitDigimons {
                                     .setDefaultSpMove("mach_tornado")
                                     .setEvoStage(4).setBabyDrops(BabyDigimonItems.CHICOMON, BabyDigimonItems.JYARIMON)
                                     .setAnimations("idle8", "sit9", "walk5", null, "attack12", "shoot8")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.0f, 3f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "cyberdramon").toString()));
 
@@ -1532,7 +1531,7 @@ public class InitDigimons {
                                     .setEvoStage(4)
                                     .setBabyDrops(BabyDigimonItems.BOTAMON, BabyDigimonItems.CHICOMON)
                                     .setAnimations("idle3", null, "walk7", null, null, "attack6")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.25f, 2.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "goldveedramon").toString()));
 
@@ -1543,7 +1542,7 @@ public class InitDigimons {
                                     .setMountDigimon(-0.2f)
                                     .setBabyDrops(BabyDigimonItems.POYOMON, BabyDigimonItems.CHICOMON)
                                     .setAnimations("idle8", "sit6", "walk9", null, "attack7", "shoot8")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.25f, 2.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "manticoremon").toString()));
 
@@ -1554,7 +1553,7 @@ public class InitDigimons {
                                     .setMountDigimon(-0.2f)
                                     .setBabyDrops(BabyDigimonItems.CHICOMON)
                                     .setAnimations("idle9", "sit5", "walk7", null, "attack3", "shoot10")
-                            , MobCategory.CREATURE)
+                            , MobCategory.MONSTER)
                     .sized(1.25f, 3.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "saggitarimon").toString()));
 }

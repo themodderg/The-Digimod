@@ -1,4 +1,6 @@
 {
+  "diet": "scrap",
+
   "evolutions": {
     "saggitarimon": {
       "conditions": {

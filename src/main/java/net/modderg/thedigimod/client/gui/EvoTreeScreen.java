@@ -58,12 +58,14 @@ public class EvoTreeScreen extends Screen {
         super.render(guiGraphics, mouseX, mouseY, partialTicks);
     }
 
+    static final int scrollSpeed = 10;
+
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int p_96554_) {
         if (keyCode == InputConstants.KEY_UP || keyCode == InputConstants.KEY_W)
-            guiOffset = Math.max(height/2 - treeHeight, guiOffset - 3);
+            guiOffset = (int) Math.max(height/1.75d - treeHeight, guiOffset - scrollSpeed);
         if (keyCode == InputConstants.KEY_DOWN|| keyCode == InputConstants.KEY_S)
-            guiOffset = Math.min(0, guiOffset + 3);
+            guiOffset = Math.min(0, guiOffset + scrollSpeed);
 
         return super.keyPressed(keyCode, scanCode, p_96554_);
     }
@@ -71,9 +73,9 @@ public class EvoTreeScreen extends Screen {
     @Override
     public boolean mouseScrolled(double p_94686_, double p_94687_, double delta) {
         if (delta < 0)
-            guiOffset = (int) Math.max(height/1.75d - treeHeight, guiOffset - 5);
+            guiOffset = (int) Math.max(height/1.75d - treeHeight, guiOffset - scrollSpeed);
         else if (delta > 0)
-            guiOffset = Math.min(0, guiOffset + 5);
+            guiOffset = Math.min(0, guiOffset + scrollSpeed);
 
 
         return super.mouseScrolled(p_94686_, p_94687_, delta);
@@ -193,7 +195,7 @@ public class EvoTreeScreen extends Screen {
         guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_xp.png"),
                 x,yMultiplier,0,0,69,11, 69,11);
 
-        guiGraphics.drawString(Minecraft.getInstance().font, name.substring(0, Math.min(name.length(), 12)), x+3, yMultiplier + 2, CommonColors.WHITE);
+        guiGraphics.drawString(Minecraft.getInstance().font, name.substring(0, Math.min(name.length(), 11)), x+3, yMultiplier + 2, CommonColors.WHITE);
 
         guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_end.png"),
                 x,y,0,0,69,3, 69,3);

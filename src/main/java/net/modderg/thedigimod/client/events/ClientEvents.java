@@ -6,11 +6,14 @@ import net.minecraft.client.particle.HugeExplosionParticle;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.DyeableLeatherItem;
+import net.minecraft.world.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.*;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.client.particles.custom.*;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
@@ -27,16 +30,21 @@ import net.modderg.thedigimod.server.projectiles.ProjectileDefault;
 import net.modderg.thedigimod.client.projectile.CustomProjectileRender;
 import net.modderg.thedigimod.server.projectiles.InitProjectiles;
 
+import static net.modderg.thedigimod.server.item.DigivicesItems.vicesMap;
+
 public class ClientEvents {
     @Mod.EventBusSubscriber(modid = TheDigiMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class ClientDistEventBusSubscriber {
 
         @SubscribeEvent
-        public static void registerEntityRenders(FMLClientSetupEvent event) {
-            event.enqueueWork(() -> {
-                MenuScreens.register(InitMenu.DIGIMON_CONTAINER.get(), DigimonInventoryScreen::new);
+        public static void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
+            event.register((p_92708_, p_92709_) -> p_92709_ > 0 ? -1 : ((DyeableLeatherItem) p_92708_.getItem()).getColor(p_92708_),
+                    vicesMap.stream().map(RegistryObject::get).toArray(Item[]::new));
+        }
 
-            });
+        @SubscribeEvent
+        public static void registerEntityRenders(FMLClientSetupEvent event) {
+            event.enqueueWork(() -> MenuScreens.register(InitMenu.DIGIMON_CONTAINER.get(), DigimonInventoryScreen::new));
         }
 
         @SubscribeEvent

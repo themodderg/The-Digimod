@@ -8,7 +8,7 @@
     "minecraft:stony_peaks"
   ],
   "weight": 16,
-  "minCount": 4,
+  "minCount": 1,
   "maxCount": 8,
-  "entity_tag": "forge:wind_rookie"
+  "entity_tag": "thedigimod:spawns/wind_rookie"
 }

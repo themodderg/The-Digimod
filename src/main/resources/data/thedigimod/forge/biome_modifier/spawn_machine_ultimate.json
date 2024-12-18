@@ -9,6 +9,6 @@
   ],
   "weight": 2,
   "minCount": 1,
-  "maxCount": 2,
-  "entity_tag": "forge:aquan_ultimate"
+  "maxCount": 4,
+  "entity_tag": "thedigimod:spawns/aquan_ultimate"
 }

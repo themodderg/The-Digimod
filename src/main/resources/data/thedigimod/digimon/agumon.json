@@ -1,5 +1,6 @@
 {
   "profession": "lumberjack",
+  "diet": "carnivore",
   "evolutions": {
     "tyrannomon": {
       "conditions": {

@@ -87,12 +87,15 @@ public class CustomSwimmerDigimon extends CustomDigimon {
     public static <T extends CustomDigimon & GeoEntity> AnimationController<T> waterAnimController(T digimon) {
         return new AnimationController<>(digimon, "movement", 10, event -> {
 
+            long time = digimon.level().getDayTime() % 24000;
+            boolean night = digimon.sleeps && time > 13000 && time < 23000;
+
             if (digimon.isEvolving()) {
                 event.getController().setAnimation(RawAnimation.begin().then("show", Animation.LoopType.LOOP));
                 return PlayState.CONTINUE;
             }
             if (digimon.isInSittingPose()) {
-                event.getController().setAnimation(RawAnimation.begin().then(digimon.sitAnim, Animation.LoopType.HOLD_ON_LAST_FRAME));
+                event.getController().setAnimation(RawAnimation.begin().then(night ? "sleep" : digimon.sitAnim, Animation.LoopType.HOLD_ON_LAST_FRAME));
                 return PlayState.CONTINUE;
             }
 

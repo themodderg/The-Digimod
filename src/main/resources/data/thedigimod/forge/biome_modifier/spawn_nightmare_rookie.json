@@ -11,6 +11,6 @@
   ],
   "weight": 5,
   "minCount": 1,
-  "maxCount": 5,
-  "entity_tag": "forge:nightmare_rookie"
+  "maxCount": 6,
+  "entity_tag": "thedigimod:spawns/nightmare_rookie"
 }

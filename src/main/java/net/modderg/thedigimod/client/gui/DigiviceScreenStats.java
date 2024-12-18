@@ -9,20 +9,15 @@ import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.modderg.thedigimod.TheDigiMod;
-import net.modderg.thedigimod.client.packet.CToSOpenDigiInventoryPacket;
 import net.modderg.thedigimod.client.packet.CToSSetRollFirstEvoPacket;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
 import net.modderg.thedigimod.server.entity.managers.EvolutionCondition;
 import net.modderg.thedigimod.server.item.InitItems;
-import net.modderg.thedigimod.client.packet.CToSMemorySpawnCommandPacket;
 import net.modderg.thedigimod.server.packet.PacketInit;
-import net.modderg.thedigimod.server.sound.DigiSounds;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -123,7 +118,7 @@ public class DigiviceScreenStats {
         IntStream.range(0, cd.getXpDrop().length).forEach(i->
                 digitalBlit(graphics,"item/"+ getXpItem(cd.getXpDrop()[i]) + ".png", screenWidth-26,screenHeight-74 + 22*i,20,20));
 
-        int iconX = screenWidth-49 - 24*evoRowCols, iconY = screenHeight-50;
+        int iconX = screenWidth-49 - 24*evoRowCols, iconY = screenHeight-49;
         digitalBlit(graphics,"icons/"+ cd.getLowerCaseSpecies()+".png",
                 iconX ,iconY,20,20);
 
@@ -140,17 +135,27 @@ public class DigiviceScreenStats {
             digitalBlit(graphics,"icons/rank_"+ cd.getRank()+".png",
                     iconX+14,iconY-6,8,9);
 
-        int prevoX = edgeX+6;
-        String[] preEvos = cd.getPreEvos();
+        int foodX = edgeX+8, foodY = screenHeight -84;
+        boolean mouseOnFoodX = x>= foodX && foodX+16 >=x;
 
-        int prevoIter = 0;
+        graphics.renderItem(cd.getDiet().maxTierFood, foodX, foodY);
+        if(mouseOnFoodX && y>= foodY && foodY+16 >=y)
+            graphics.renderTooltip(Minecraft.getInstance().font, cd.getDiet().maxTierFood, x, y);
+        foodY += 20;
 
-        for (String s : preEvos){
-            digitalBlit(graphics,"icons/"+ s +".png",
-                    prevoX,screenHeight-88 + 21*prevoIter,20,20);
+        graphics.renderItem(cd.getDiet().highTierFood, foodX, foodY);
+        if(mouseOnFoodX && y>= foodY && foodY+16 >=y)
+            graphics.renderTooltip(Minecraft.getInstance().font, cd.getDiet().highTierFood, x, y);
+        foodY += 20;
 
-            prevoIter++;
-        }
+        graphics.renderItem(cd.getDiet().midTierFood, foodX, foodY);
+        if(mouseOnFoodX && y>= foodY && foodY+16 >=y)
+            graphics.renderTooltip(Minecraft.getInstance().font, cd.getDiet().midTierFood, x, y);
+        foodY += 20;
+
+        graphics.renderItem(cd.getDiet().lowTierFood, foodX, foodY);
+        if(mouseOnFoodX && y>= foodY && foodY+16 >=y)
+            graphics.renderTooltip(Minecraft.getInstance().font, cd.getDiet().lowTierFood, x, y);
 
         EvolutionCondition[] renderCond = {null};
         int[] renderCondPos = {0,0};
@@ -177,9 +182,6 @@ public class DigiviceScreenStats {
                 }
             }
         });
-
-        if(x>= prevoX && prevoX + 20 >=x && y>= screenHeight-88 && screenHeight-5 >=y)
-            digitalBlit(graphics,"gui/dark_shard_cond.png", x-25,y-22,25,24);
 
         if(renderCond[0] != null){
             EvolutionCondition cond = renderCond[0];
@@ -260,7 +262,7 @@ public class DigiviceScreenStats {
         guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_xp.png"),
                 x,yMultiplier,0,0,69,11, 69,11);
 
-        guiGraphics.drawString(Minecraft.getInstance().font, name.substring(0, Math.min(name.length(), 12)), x+3, yMultiplier + 2,
+        guiGraphics.drawString(Minecraft.getInstance().font, name.substring(0, Math.min(name.length(), 11)), x+3, yMultiplier + 2,
                 meetsConds ? 0x00FF00:CommonColors.WHITE);
 
         guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_end.png"),

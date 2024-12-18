@@ -12,7 +12,7 @@
     "minecraft:basalt_deltas"
   ],
   "weight": 16,
-  "minCount": 4,
+  "minCount": 1,
   "maxCount": 8,
-  "entity_tag": "forge:earth_rookie"
+  "entity_tag": "thedigimod:spawns/earth_rookie"
 }

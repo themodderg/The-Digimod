@@ -5,6 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
@@ -27,6 +28,7 @@ import net.modderg.thedigimod.client.gui.inventory.InitMenu;
 import net.modderg.thedigimod.server.goods.AbstractTrainingGood;
 import net.modderg.thedigimod.server.goods.InitGoods;
 import net.modderg.thedigimod.server.item.*;
+import net.modderg.thedigimod.server.item.custom.DigiviceItem;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import net.modderg.thedigimod.client.particles.DigitalParticles;
 import net.modderg.thedigimod.server.projectiles.InitProjectiles;
@@ -84,8 +86,9 @@ public class TheDigiMod {
     }
 
     private void setup(final FMLCommonSetupEvent event) {
-
         event.enqueueWork(PacketInit::register);
+        ComposterBlock.COMPOSTABLES.put(InitItems.POOP.get(), 0.7f);
+        ComposterBlock.COMPOSTABLES.put(InitItems.GOLD_POOP.get(), 1f);
     }
 
     private void setAttributes(final EntityAttributeCreationEvent event) {
@@ -102,7 +105,7 @@ public class TheDigiMod {
     private void addCreativeTab(BuildCreativeModeTabContentsEvent event){
         if(event.getTab() == DigitalCreativeTab.DIGITAL_TAB.get()){
 
-            for(RegistryObject<Item> item : DigivicesItems.vicesMap.values())
+            for(RegistryObject<DigiviceItem> item : DigivicesItems.vicesMap)
                 event.accept(item.get());
 
             event.accept(InitItems.DIGIMON_CARD);
@@ -112,10 +115,13 @@ public class TheDigiMod {
                 event.accept(item.get());
 
             event.accept(InitItems.DIGI_MEAT);
-            event.accept(InitItems.BIG_DIGI_MEAT);
-            event.accept(InitItems.ROTTEN_DIGI_MEAT);
+            event.accept(InitItems.DIGI_RIBS);
+            event.accept(InitItems.DIGI_MEAT_ROTTEN);
+            event.accept(InitItems.DIGI_MEAT_BIG);
             event.accept(InitItems.GUILMON_BREAD);
             event.accept(InitItems.DIGI_CAKE);
+            event.accept(InitItems.POOP);
+            event.accept(InitItems.GOLD_POOP);
 
             event.accept(InitItems.BLACK_DIGITRON);
             event.accept(InitItems.DARK_TOWER_SHARD);

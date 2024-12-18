@@ -6,7 +6,7 @@
     "minecraft:warped_forest"
   ],
   "weight": 16,
-  "minCount": 4,
+  "minCount": 1,
   "maxCount": 8,
-  "entity_tag": "forge:beast_rookie"
+  "entity_tag": "thedigimod:spawns/beast_rookie"
 }

@@ -19,8 +19,7 @@ public class DigitalMeleeAttackGoal extends MeleeAttackGoal {
 
     @Override
     public boolean canContinueToUse() {
-        return (super.canContinueToUse() && !digimon.isOrderedToSit() && !digimon.canBeControlledByRider()
-        );
+        return (super.canContinueToUse() && !digimon.isOrderedToSit() && !digimon.canBeControlledByRider());
     }
 
     @Override

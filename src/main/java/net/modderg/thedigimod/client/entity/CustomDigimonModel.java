@@ -29,7 +29,7 @@ public class CustomDigimonModel<D extends CustomDigimon> extends GeoModel<Custom
 
     @Override
     public ResourceLocation getAnimationResource(CustomDigimon digimon) {
-        return new ResourceLocation(TheDigiMod.MOD_ID, "animations/digimons_anims.json");
+        return new ResourceLocation(TheDigiMod.MOD_ID, "animations/" + digimon.animFileName + ".json");
     }
 
 

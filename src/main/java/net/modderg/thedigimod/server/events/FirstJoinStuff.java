@@ -10,6 +10,7 @@ import net.modderg.thedigimod.server.ModCommonConfigs;
 import net.modderg.thedigimod.server.item.BabyDigimonItems;
 import net.modderg.thedigimod.server.item.DigivicesItems;
 import net.modderg.thedigimod.server.item.InitItems;
+import net.modderg.thedigimod.server.item.custom.DigiviceItem;
 
 import java.util.List;
 import java.util.Random;
@@ -17,6 +18,11 @@ import java.util.Random;
 public class FirstJoinStuff {
 
     public static RegistryObject<Item> chooseItem(List<RegistryObject<Item>> items) {
+        Random rand = new Random();
+        return items.get(rand.nextInt(items.size()));
+    }
+
+    public static RegistryObject<DigiviceItem> chooseExtendsItem(List<RegistryObject<DigiviceItem>> items) {
         Random rand = new Random();
         return items.get(rand.nextInt(items.size()));
     }
@@ -38,7 +44,7 @@ public class FirstJoinStuff {
 
                 ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
 
-                _setstack = new ItemStack(chooseItem(DigivicesItems.vicesMap.values().stream().toList()).get());
+                _setstack = new ItemStack(chooseExtendsItem(DigivicesItems.vicesMap).get());
 
                 ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
 

@@ -1,4 +1,6 @@
 {
+  "diet": "bug",
+
   "evolutions": {
     "alturkabuterimon": {
       "conditions": {

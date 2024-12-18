@@ -1,4 +1,6 @@
 {
+  "diet": "baby",
+
   "evolutions": {
     "koromon": {
       "conditions": {
@@ -8,5 +10,7 @@
   },
   "xps": [
     0
-  ]
+  ],
+
+  "diet": "baby"
 }

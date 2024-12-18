@@ -1,4 +1,5 @@
 {
+  "diet" : "poop",
   "evolutions": {
     "monzaemon": {
       "conditions": {
