@@ -48,6 +48,8 @@ public class InitItems {
     public static final RegistryObject<Item> DIGI_MEAT_ROTTEN = ITEMS.register("digi_meat_rotten", () -> new Item(new Item.Properties().food(Foods.POTATO)));
     public static final RegistryObject<Item> DIGI_MEAT_BIG = ITEMS.register("digi_meat_big", () -> new Item(new Item.Properties().food(Foods.BEEF)));
     public static final RegistryObject<Item> DIGI_RIBS = ITEMS.register("digi_ribs", () -> new Item(new Item.Properties().food(Foods.COOKED_BEEF)));
+
+    public static final RegistryObject<Item> DIGI_SUSHI = ITEMS.register("digi_sushi", () -> new Item(new Item.Properties().food(Foods.COOKED_SALMON)));
     public static final RegistryObject<Item> GUILMON_BREAD = ITEMS.register("guilmon_bread", () -> new Item(new Item.Properties().food(Foods.BREAD)));
     public static final RegistryObject<Item> DIGI_CAKE = ITEMS.register("digi_cake", () -> new Item(new Item.Properties().food(Foods.BREAD)));
 

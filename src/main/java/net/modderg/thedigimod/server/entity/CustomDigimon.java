@@ -26,13 +26,14 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -626,10 +627,10 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     private int poopTicks = -1;
-    private int dirtyCounter = 0;
+
     public void eatItem(ItemStack itemStack, int moodAdd, int heal) {
 
-        poopTicks = 500;
+        poopTicks = 1000;
 
         this.playSound(itemStack.getItem().getEatingSound(), 0.15F, 1.0F);
         this.moodManager.addMoodPoints(moodAdd);
@@ -788,6 +789,10 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     public void setRollFirstEvo(int evoIdx) {this.getEntityData().set(ROLL_EVO_FIRST, evoIdx);}
     public int getRollFirstEvo() {return this.getEntityData().get(ROLL_EVO_FIRST);}
 
+    protected static final EntityDataAccessor<Integer> DIRTY_COUNTER = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT);
+    public void setDirtyCounter(int count) {this.getEntityData().set(DIRTY_COUNTER, count);}
+    public int getDirtyCounter() {return this.getEntityData().get(DIRTY_COUNTER);}
+
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
@@ -810,6 +815,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         this.entityData.define(BOSS, false);
         this.entityData.define(RANK, "zero");
         this.entityData.define(ROLL_EVO_FIRST, -1);
+        this.entityData.define(DIRTY_COUNTER, 0);
     }
 
     @Override
@@ -876,6 +882,9 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         if (compound.contains("ROLL_EVO_FIRST"))
             this.setRollFirstEvo(compound.getInt("ROLL_EVO_FIRST"));
 
+        if (compound.contains("DIRTY_COUNTER"))
+            this.setDirtyCounter(compound.getInt("DIRTY_COUNTER"));
+
         inventory.deserializeNBT(compound);
     }
 
@@ -902,6 +911,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         compound.putString("RANK", this.getRank());
         compound.put("Inventory", inventory.serializeNBT());
         compound.putInt("ROLL_EVO_FIRST", this.getRollFirstEvo());
+        compound.putInt("DIRTY_COUNTER", this.getDirtyCounter());
     }
 
     private final DigimonInventory inventory = new DigimonInventory(this, 5);
@@ -946,7 +956,21 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     public @NotNull InteractionResult mobInteract(Player player, @NotNull InteractionHand hand) {
         ItemStack itemStack = player.getItemInHand(hand);
         ItemStack otherItemStack = player.getItemInHand(hand.equals(InteractionHand.MAIN_HAND) ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
-        Item item = itemStack.getItem();
+
+        if (itemStack.is(Items.WATER_BUCKET) || itemStack.is(Items.PAPER)){
+
+            this.setDirtyCounter(0);
+
+            if(itemStack.getItem() instanceof BucketItem bucket){
+                this.playSound(SoundEvents.BUCKET_EMPTY);
+                itemStack = new ItemStack(Items.BUCKET);
+            } else{
+                this.playSound(SoundEvents.BOOK_PAGE_TURN);
+                itemStack.shrink(1);
+            }
+
+            return InteractionResult.SUCCESS;
+        }
 
         if (this.isFood(itemStack))
             return InteractionResult.CONSUME;
@@ -1053,8 +1077,9 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         if(poopTicks-- == 0){
             this.spawnAtLocation(InitItems.POOP.get());
             this.playSound(SoundEvents.BEEHIVE_EXIT);
-            dirtyCounter++;
-            if(dirtyCounter > 5)
+            this.setDirtyCounter(this.getDirtyCounter() + 1);
+
+            if(this.getDirtyCounter() > 2)
                 this.setCareMistakesStat(this.getCareMistakesStat() + 1);
             if (this.level() instanceof ServerLevel)
                 triggerAnim("movement", "feed");

@@ -30,7 +30,7 @@ public class DietInit {
             InitItems.DIGI_MEAT.get(), Items.COAL, Items.LAPIS_LAZULI, Items.AMETHYST_SHARD);
 
     public final static DigimonDiet SEA_DIET = new DigimonDiet(
-            InitItems.DIGI_MEAT.get(), InitItems.DIGI_MEAT_BIG.get(), Items.SALMON, Items.DRIED_KELP_BLOCK);
+            InitItems.DIGI_MEAT.get(), InitItems.DIGI_MEAT_BIG.get(), Items.SALMON, InitItems.DIGI_SUSHI.get());
 
     public final static DigimonDiet CARNIVORE_DIET = new DigimonDiet(
             Items.BONE, InitItems.DIGI_MEAT.get(), InitItems.DIGI_MEAT_BIG.get(), InitItems.DIGI_RIBS.get());

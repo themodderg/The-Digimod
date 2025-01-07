@@ -114,12 +114,13 @@ public class TheDigiMod {
             for(RegistryObject<Item> item : BabyDigimonItems.babiesMap.values())
                 event.accept(item.get());
 
-            event.accept(InitItems.DIGI_MEAT);
-            event.accept(InitItems.DIGI_RIBS);
             event.accept(InitItems.DIGI_MEAT_ROTTEN);
+            event.accept(InitItems.DIGI_MEAT);
             event.accept(InitItems.DIGI_MEAT_BIG);
+            event.accept(InitItems.DIGI_RIBS);
             event.accept(InitItems.GUILMON_BREAD);
             event.accept(InitItems.DIGI_CAKE);
+            event.accept(InitItems.DIGI_SUSHI);
             event.accept(InitItems.POOP);
             event.accept(InitItems.GOLD_POOP);
 

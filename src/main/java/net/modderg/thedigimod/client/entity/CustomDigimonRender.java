@@ -1,19 +1,28 @@
 package net.modderg.thedigimod.client.entity;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
+import software.bernie.geckolib.cache.object.GeoBone;
+import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
+
+import java.awt.*;
 
 
 public class CustomDigimonRender<D extends CustomDigimon> extends GeoEntityRenderer<CustomDigimon> {
@@ -39,6 +48,14 @@ public class CustomDigimonRender<D extends CustomDigimon> extends GeoEntityRende
         super.render(entity, entityYaw, partialTicks, stack, bufferIn, packedLightIn);
     }
 
+    @Override
+    public void renderRecursively(PoseStack poseStack, CustomDigimon animatable, GeoBone bone, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
+        if (animatable.getDirtyCounter() > 0)
+            super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, 0.949f, 0.675f, 0.812f, 0.05f);
+        else
+            super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);
+    }
+
     protected void renderDigimonInfo(CustomDigimon entity, float partialTicks, PoseStack stack, MultiBufferSource bufferIn, int packedLightIn){
         var renderNameTagEvent = new net.minecraftforge.client.event.RenderNameTagEvent(entity, entity.getDisplayName(), this, stack, bufferIn, packedLightIn, partialTicks);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(renderNameTagEvent);
@@ -46,8 +63,7 @@ public class CustomDigimonRender<D extends CustomDigimon> extends GeoEntityRende
         MutableComponent mp = MutableComponent.create(Component.literal(xpBarMath( entity.getNeededXp(), entity.getLevelXp(), 30)).getContents());
         mp.setStyle(XpStyle.withColor(TextColor.fromRgb(11534335)));
 
-        MutableComponent mp2 = MutableComponent.create(Component.literal(entity.moodManager.getMood()).getContents());
-        mp2.setStyle(XpStyle.withColor(TextColor.fromRgb(entity.moodManager.getMoodColor())));
+        MutableComponent mp2 = entity.moodManager.getMoodComponent();
 
         MutableComponent mp3 = MutableComponent.create(Component.literal(Integer.toString(Math.round(entity.getHealth())) + "/" + (int)entity.getAttribute(Attributes.MAX_HEALTH).getValue() + "Hp").getContents());
 

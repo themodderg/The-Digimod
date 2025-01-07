@@ -45,6 +45,7 @@ public class ClientEvents {
         @SubscribeEvent
         public static void registerEntityRenders(FMLClientSetupEvent event) {
             event.enqueueWork(() -> MenuScreens.register(InitMenu.DIGIMON_CONTAINER.get(), DigimonInventoryScreen::new));
+
         }
 
         @SubscribeEvent

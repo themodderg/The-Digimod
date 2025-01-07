@@ -1,5 +1,10 @@
 package net.modderg.thedigimod.server.entity.managers;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -35,27 +40,40 @@ public class MoodManager {
         setMoodPoints(Math.min(this.getMoodPoints() + i,350));
     }
 
-    public String getMood(){
-        int mood = getMoodPoints();
+    protected Style XpStyle = Style.EMPTY;
 
-        if(mood > 300)
+    public MutableComponent getMoodComponent(){
+
+        MutableComponent moodComp = Component.literal(this.getMood())
+                .setStyle(XpStyle.withColor(TextColor.fromRgb(getMoodColor(this.getMood()))));
+
+        if (digimon.getDirtyCounter() > 0){
+            moodComp.append(Component.literal(" & ").setStyle(
+                    XpStyle.withColor(ChatFormatting.WHITE)));
+            if(digimon.getDirtyCounter() == 1)
+                moodComp.append(Component.literal("Dirty")
+                        .setStyle(XpStyle.withColor(TextColor.fromRgb(0xf294b8))));
+            else if(digimon.getDirtyCounter() == 2)
+                moodComp.append(Component.literal("Very Dirty")
+                        .setStyle(XpStyle.withColor(TextColor.fromRgb(0xf294b8))));
+            else if(digimon.getDirtyCounter() > 2)
+                moodComp.append(Component.literal("Filthy")
+                        .setStyle(XpStyle.withColor(TextColor.fromRgb(0xf294b8))));
+        }
+
+        return moodComp;
+    }
+
+    public String getMood() {
+        if(getMoodPoints() > 300)
             return "Joyful";
-        else if (mood > 200)
+        else if (getMoodPoints() > 200)
             return "Happy";
         else if (getMoodPoints() > 100)
             return "Meh";
         else if (getMoodPoints() > 10)
             return "Sad";
-
         return "Depressed";
-    }
-    public int getMoodColor() {
-        int moodPoints = getMoodPoints();
-        if (moodPoints > 300) return 16761177;
-        if (moodPoints > 200) return 16777088;
-        if (moodPoints > 100) return 16646143;
-        if (moodPoints > 10) return 10262007;
-        return 6579711;
     }
 
     public int getMoodColor(String mood) {
