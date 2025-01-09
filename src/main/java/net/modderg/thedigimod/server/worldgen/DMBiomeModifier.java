@@ -11,7 +11,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.TheDigiMod;
 
-public class InitBiomeModifier {
+public class DMBiomeModifier {
 
     public static void register(IEventBus bus) {
         BIOME_MODIFIERS.register(bus);

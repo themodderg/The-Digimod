@@ -3,6 +3,8 @@ package net.modderg.thedigimod.client.events;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.particle.HugeExplosionParticle;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
@@ -16,6 +18,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.client.particles.custom.*;
+import net.modderg.thedigimod.server.block.BlocksInit;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
 import net.modderg.thedigimod.client.entity.CustomDigimonRender;
 import net.modderg.thedigimod.server.entity.InitDigimons;
@@ -45,7 +48,6 @@ public class ClientEvents {
         @SubscribeEvent
         public static void registerEntityRenders(FMLClientSetupEvent event) {
             event.enqueueWork(() -> MenuScreens.register(InitMenu.DIGIMON_CONTAINER.get(), DigimonInventoryScreen::new));
-
         }
 
         @SubscribeEvent

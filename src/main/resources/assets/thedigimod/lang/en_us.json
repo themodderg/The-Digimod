@@ -54,6 +54,7 @@
   "item.thedigimod.digi_sushi" : "Digi Sushi",
   "item.thedigimod.guilmon_bread" : "Guilmon Bread",
   "item.thedigimod.digi_cake" : "Digi Cake",
+  "block.thedigimod.led_shroom" : "LED Shroom",
   "item.thedigimod.poop" : "Digi Poop",
   "item.thedigimod.gold_poop" : "Golden Digi Poop",
 
@@ -136,6 +137,8 @@
   "item.thedigimod.chip_x_attack" : "X-Attack Chip",
   "item.thedigimod.chip_world_slash" : "World Slash Chip",
 
+  "block.thedigimod.digi_card_ore" : "Digi Card Ore Block",
+  "block.thedigimod.digi_card_deepslate_ore" : "Deepslate Digi Card Ore Block",
   "block.thedigimod.digitama_dragon" : "Dragon Digitama",
   "block.thedigimod.digitama_beast" : "Beast Digitama",
   "block.thedigimod.digitama_holy" : "Holy Digitama",

@@ -33,7 +33,7 @@ import net.modderg.thedigimod.server.packet.PacketInit;
 import net.modderg.thedigimod.client.particles.DigitalParticles;
 import net.modderg.thedigimod.server.projectiles.InitProjectiles;
 import net.modderg.thedigimod.server.sound.DigiSounds;
-import net.modderg.thedigimod.server.worldgen.InitBiomeModifier;
+import net.modderg.thedigimod.server.worldgen.DMBiomeModifier;
 
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -56,12 +56,12 @@ public class TheDigiMod {
 
         DigitalCreativeTab.CREATIVE_TABS.register(bus);
 
+        BlocksInit.BLOCKS.register(bus);
+
         InitItems.register(bus);
         BabyDigimonItems.register(bus);
         DigivicesItems.register(bus);
         AdminItems.register(bus);
-
-        BlocksInit.BLOCKS.register(bus);
 
         InitProjectiles.register(bus);
 
@@ -69,7 +69,7 @@ public class TheDigiMod {
 
         InitDigimons.register(bus);
 
-        InitBiomeModifier.BIOME_MODIFIERS.register(bus);
+        DMBiomeModifier.BIOME_MODIFIERS.register(bus);
 
         DigiSounds.SOUNDS.register(bus);
 
@@ -108,6 +108,8 @@ public class TheDigiMod {
             for(RegistryObject<DigiviceItem> item : DigivicesItems.vicesMap)
                 event.accept(item.get());
 
+            event.accept(BlocksInit.CARD_ORE_ITEM);
+            event.accept(BlocksInit.CARD_DEEPSLATE_ORE_ITEM);
             event.accept(InitItems.DIGIMON_CARD);
             event.accept(InitItems.DIGIMON_BLUE_CARD);
 
@@ -121,6 +123,7 @@ public class TheDigiMod {
             event.accept(InitItems.GUILMON_BREAD);
             event.accept(InitItems.DIGI_CAKE);
             event.accept(InitItems.DIGI_SUSHI);
+            event.accept(BlocksInit.LED_SHROOM_ITEM);
             event.accept(InitItems.POOP);
             event.accept(InitItems.GOLD_POOP);
 

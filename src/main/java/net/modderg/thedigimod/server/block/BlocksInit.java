@@ -4,6 +4,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import net.minecraftforge.registries.DeferredRegister;
@@ -17,6 +18,24 @@ import static net.modderg.thedigimod.server.item.InitItems.ITEMS;
 public class BlocksInit {
 
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, TheDigiMod.MOD_ID);
+
+    public static final RegistryObject<Block> LED_SHROOM = BLOCKS.register("led_shroom",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.SWEET_BERRY_BUSH)));
+
+    public static final RegistryObject<Item> LED_SHROOM_ITEM = ITEMS.register("led_shroom",
+            () -> new BlockItem(LED_SHROOM.get(), new Item.Properties()));
+
+    public static final RegistryObject<Block> CARD_ORE = BLOCKS.register("digi_card_ore",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
+
+    public static final RegistryObject<Item> CARD_ORE_ITEM = ITEMS.register("digi_card_ore",
+            () -> new BlockItem(CARD_ORE.get(), new Item.Properties()));
+
+    public static final RegistryObject<Block> CARD_DEEPSLATE_ORE = BLOCKS.register("digi_card_deepslate_ore",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
+
+    public static final RegistryObject<Item> CARD_DEEPSLATE_ORE_ITEM = ITEMS.register("digi_card_deepslate_ore",
+            () -> new BlockItem(CARD_DEEPSLATE_ORE.get(), new Item.Properties()));
 
     public static final RegistryObject<Block> MEAT_CROP = BLOCKS.register("digimeat_crop",
             () -> new MeatCropBlock(BlockBehaviour.Properties.copy(Blocks.WHEAT)));
@@ -74,4 +93,5 @@ public class BlocksInit {
 
     public static final RegistryObject<Item> DIGITAMA_MACHINE_ITEM = ITEMS.register("digitama_machine",
             () -> new BlockItem(BlocksInit.DIGITAMA_MACHINE.get(), new Item.Properties()));
+
 }

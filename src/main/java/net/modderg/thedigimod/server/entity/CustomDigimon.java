@@ -3,6 +3,7 @@ package net.modderg.thedigimod.server.entity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.IdMap;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -961,9 +962,10 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
             this.setDirtyCounter(0);
 
-            if(itemStack.getItem() instanceof BucketItem bucket){
+            if(itemStack.getItem() instanceof BucketItem){
                 this.playSound(SoundEvents.BUCKET_EMPTY);
-                itemStack = new ItemStack(Items.BUCKET);
+                itemStack.shrink(1);
+                player.getInventory().add(new ItemStack(Items.BUCKET));
             } else{
                 this.playSound(SoundEvents.BOOK_PAGE_TURN);
                 itemStack.shrink(1);
