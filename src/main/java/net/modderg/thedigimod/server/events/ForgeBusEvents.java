@@ -14,7 +14,7 @@ import net.modderg.thedigimod.server.entity.CustomDigimon;
 import net.modderg.thedigimod.client.packet.CToSEntityJoinedClientPacket;
 import net.modderg.thedigimod.server.packet.PacketInit;
 
-@Mod.EventBusSubscriber(bus= Mod.EventBusSubscriber.Bus.FORGE)
+@Mod.EventBusSubscriber(bus=Mod.EventBusSubscriber.Bus.FORGE)
 public class ForgeBusEvents {
 
     @SubscribeEvent

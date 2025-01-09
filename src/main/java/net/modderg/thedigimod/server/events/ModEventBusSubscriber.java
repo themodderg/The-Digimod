@@ -39,7 +39,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Supplier;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid=TheDigiMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModEventBusSubscriber {
 
     @SubscribeEvent
@@ -57,7 +57,7 @@ public class ModEventBusSubscriber {
             SpawnPlacements.Type placement = wuter? SpawnPlacements.Type.NO_RESTRICTIONS : SpawnPlacements.Type.ON_GROUND;
 
             event.register(digimon, placement, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    (a,b,c,d,e) -> CustomDigimon.checkDigimonSpawnRules(), SpawnPlacementRegisterEvent.Operation.REPLACE);
+                    (a,b,c,d,e) -> CustomDigimon.checkDigimonSpawnRules(), SpawnPlacementRegisterEvent.Operation.AND);
         }
 
         InitGoods.GOODS.getEntries().forEach(good -> {

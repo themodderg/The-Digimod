@@ -1,6 +1,8 @@
 package net.modderg.thedigimod.server.item.diets;
 
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Items;
+import net.modderg.thedigimod.server.block.BlocksInit;
 import net.modderg.thedigimod.server.item.InitItems;
 
 public class DietInit {
@@ -27,7 +29,7 @@ public class DietInit {
             Items.SUGAR, InitItems.DIGI_MEAT.get(), Items.HONEYCOMB, Items.HONEY_BOTTLE);
 
     public final static DigimonDiet ROCK_DIET = new DigimonDiet(
-            InitItems.DIGI_MEAT.get(), Items.COAL, Items.LAPIS_LAZULI, Items.AMETHYST_SHARD);
+            InitItems.DIGI_MEAT.get(), Items.COAL, BlocksInit.LED_SHROOM_ITEM.get(), Items.AMETHYST_SHARD);
 
     public final static DigimonDiet SEA_DIET = new DigimonDiet(
             InitItems.DIGI_MEAT.get(), InitItems.DIGI_MEAT_BIG.get(), Items.SALMON, InitItems.DIGI_SUSHI.get());

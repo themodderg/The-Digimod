@@ -37,6 +37,8 @@ public class InitDigimons {
                 .collect(Collectors.toMap(digimonNameList::get, digimonList::get));
     }
 
+    MobCategory DIGIMON = MobCategory.create("digimon", "thedigimod:digimon", 10, true, true, 128);
+
     public static final RegistryObject<EntityType<CustomDigimon>> BOTAMON = DIGIMONS.register("botamon",
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
                                     .setDefaultSpMove("bullet")

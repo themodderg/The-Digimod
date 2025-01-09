@@ -61,7 +61,7 @@ public class ModCommonConfigs {
         CHANCE_DROP_FOOD = BUILDER
                 .define("chance of digi food drop:", 10);
         CHANCE_DROP_CARD = BUILDER
-                .define("chance of green card drop:", 10);
+                .define("chance of green card drop:", 3);
         CHANCE_DROP_BYTES = BUILDER
                 .define("chance of stat bytes drop:", 5);
 
