@@ -50,8 +50,10 @@ public class ModEventBusSubscriber {
             EntityType<CustomDigimon> digimon = (EntityType<CustomDigimon>) dig.get();
 
             boolean wuter = digimon.equals(InitDigimons.OCTOMON.get())||
-                    digimon.equals(InitDigimons.GESOMON.get())||
+                    digimon.equals(InitDigimons.PUYOMON.get())||
                     digimon.equals(InitDigimons.PUYOYOMON.get())||
+                    digimon.equals(InitDigimons.GESOMON.get())||
+                    digimon.equals(InitDigimons.KARATUKINUMEMON.get())||
                     digimon.equals(InitDigimons.ARCHELOMON.get());
 
             SpawnPlacements.Type placement = wuter? SpawnPlacements.Type.NO_RESTRICTIONS : SpawnPlacements.Type.ON_GROUND;
