@@ -2,7 +2,6 @@ package net.modderg.thedigimod.client.packet;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -12,13 +11,12 @@ import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import net.modderg.thedigimod.server.packet.SToCLoadJsonDataPacket;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
-import net.modderg.thedigimod.server.events.ForgeBusEvents;
+import net.modderg.thedigimod.server.events.EventsForgeBus;
 
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Arrays;
 import java.util.function.Supplier;
 
 public class CToSEntityJoinedClientPacket {
@@ -43,7 +41,7 @@ public class CToSEntityJoinedClientPacket {
 
         Entity entity = context.get().getSender().level().getEntity(id);
         if(entity instanceof CustomDigimon cd){
-            JsonElement json = ForgeBusEvents.THE_DIGIMON_RELOAD_LISTENER.jsonMap.get(new ResourceLocation(TheDigiMod.MOD_ID, cd.getLowerCaseSpecies()));
+            JsonElement json = EventsForgeBus.THE_DIGIMON_RELOAD_LISTENER.jsonMap.get(new ResourceLocation(TheDigiMod.MOD_ID, cd.getLowerCaseSpecies()));
 
             if(json != null){
                 cd.jsonManager.applyJsonData(json, cd);

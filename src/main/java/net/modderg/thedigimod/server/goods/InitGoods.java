@@ -8,7 +8,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.TheDigiMod;
-import net.modderg.thedigimod.server.item.InitItems;
+import net.modderg.thedigimod.server.item.TDItems;
 
 import java.util.List;
 import java.util.Map;
@@ -37,42 +37,42 @@ public class InitGoods {
     //training goods
     public static final RegistryObject<EntityType<AbstractTrainingGood>> PUNCHING_BAG = GOODS.register("punching_bag",
             () -> EntityType.Builder.<AbstractTrainingGood>of((type, world) -> new AbstractTrainingGood(type, world)
-                                    .setName("punching_bag").setStatTrain("attack").setItem(InitItems.BAG_ITEM.get())
+                                    .setName("punching_bag").setStatTrain("attack").setItem(TDItems.BAG_ITEM.get())
 
                             , MobCategory.MISC).sized(1.0f,2.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "punching_bag").toString()));
 
     public static final RegistryObject<EntityType<AbstractTrainingGood>> SP_TARGET = GOODS.register("target",
             () -> EntityType.Builder.<AbstractTrainingGood>of((type, world) -> new AbstractTrainingGood(type, world)
-                                    .setName("target").setStatTrain("spattack").setItem(InitItems.TARGET_ITEM.get())
+                                    .setName("target").setStatTrain("spattack").setItem(TDItems.TARGET_ITEM.get())
 
                             ,MobCategory.MISC).sized(1.0f,1.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "target").toString()));
 
     public static final RegistryObject<EntityType<AbstractTrainingGood>> SP_TABLE = GOODS.register("defence_table",
             () -> EntityType.Builder.<AbstractTrainingGood>of((type, world) -> new AbstractTrainingGood(type, world)
-                                    .setName("defence_table").setStatTrain("spdefence").setItem(InitItems.TABLE_ITEM.get())
+                                    .setName("defence_table").setStatTrain("spdefence").setItem(TDItems.TABLE_ITEM.get())
 
                             , MobCategory.MISC).sized(1.0f,1.25f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "defence_table").toString()));
 
     public static final RegistryObject<EntityType<AbstractTrainingGood>> SHIELD_STAND = GOODS.register("shield",
             () -> EntityType.Builder.<AbstractTrainingGood>of((type, world) -> new AbstractTrainingGood(type, world)
-                                    .setName("shield").setStatTrain("defence").setItem(InitItems.SHIELD_ITEM.get())
+                                    .setName("shield").setStatTrain("defence").setItem(TDItems.SHIELD_ITEM.get())
 
                             , MobCategory.MISC).sized(1.0f,1.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "shield").toString()));
 
     public static final RegistryObject<EntityType<AbstractTrainingGood>> UPDATE_GOOD = GOODS.register("update",
             () -> EntityType.Builder.<AbstractTrainingGood>of((type, world) -> new AbstractTrainingGood(type, world)
-                                    .setName("update").setStatTrain("health").setItem(InitItems.UPDATE_ITEM.get())
+                                    .setName("update").setStatTrain("health").setItem(TDItems.UPDATE_ITEM.get())
 
                             , MobCategory.MISC).sized(1.0f,1.75f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "update").toString()));
 
     public static final RegistryObject<EntityType<AbstractTrainingGood>> DRAGON_BONE = GOODS.register("dragon_bone",
             () -> EntityType.Builder.<AbstractTrainingGood>of((type, world) -> new AbstractTrainingGood(type, world)
-                                    .setName("dragon_bone").setStatTrain("attack").setItem(InitItems.DRAGON_BONE_ITEM.get())
+                                    .setName("dragon_bone").setStatTrain("attack").setItem(TDItems.DRAGON_BONE_ITEM.get())
                                     .setStatMultiplier(1.5f).setXpId(0)
 
                             , MobCategory.MISC).sized(1.25f,0.75f)
@@ -80,7 +80,7 @@ public class InitGoods {
 
     public static final RegistryObject<EntityType<AbstractTrainingGood>> BALL_GOOD = GOODS.register("ball_good",
             () -> EntityType.Builder.<AbstractTrainingGood>of((type, world) -> new AbstractTrainingGood(type, world)
-                                    .setName("ball_good").setStatTrain("attack").setItem(InitItems.BALL_GOOD_ITEM.get())
+                                    .setName("ball_good").setStatTrain("attack").setItem(TDItems.BALL_GOOD_ITEM.get())
                                     .setStatMultiplier(1.5f).setXpId(1)
 
                             , MobCategory.MISC).sized(1.25f,1.25f)
@@ -88,7 +88,7 @@ public class InitGoods {
 
     public static final RegistryObject<EntityType<AbstractTrainingGood>> FLYTRAP_GOOD = GOODS.register("flytrap_good",
             () -> EntityType.Builder.<AbstractTrainingGood>of((type, world) -> new AbstractTrainingGood(type, world)
-                                    .setName("flytrap_good").setStatTrain("spdefence").setItem(InitItems.FLYTRAP_GOOD.get())
+                                    .setName("flytrap_good").setStatTrain("spdefence").setItem(TDItems.FLYTRAP_GOOD.get())
                                     .setStatMultiplier(1.5f).setXpId(2)
 
                             , MobCategory.MISC).sized(0.75f,1f)
@@ -96,7 +96,7 @@ public class InitGoods {
 
     public static final RegistryObject<EntityType<AbstractTrainingGood>> RED_FREEZER = GOODS.register("red_freezer",
             () -> EntityType.Builder.<AbstractTrainingGood>of((type, world) -> new AbstractTrainingGood(type, world)
-                                    .setName("red_freezer").setStatTrain("spattack").setItem(InitItems.RED_FREEZER.get())
+                                    .setName("red_freezer").setStatTrain("spattack").setItem(TDItems.RED_FREEZER.get())
                                     .setStatMultiplier(1.5f).setXpId(3)
 
                             , MobCategory.MISC).sized(1f,1f)
@@ -104,7 +104,7 @@ public class InitGoods {
 
     public static final RegistryObject<EntityType<AbstractTrainingGood>> WIND_VANE = GOODS.register("wind_vane",
             () -> EntityType.Builder.<AbstractTrainingGood>of((type, world) -> new AbstractTrainingGood(type, world)
-                                    .setName("wind_vane").setStatTrain("spattack").setItem(InitItems.WIND_VANE.get())
+                                    .setName("wind_vane").setStatTrain("spattack").setItem(TDItems.WIND_VANE.get())
                                     .setStatMultiplier(1.5f).setXpId(4)
 
                             ,MobCategory.MISC).sized(1f,2f)
@@ -112,7 +112,7 @@ public class InitGoods {
 
     public static final RegistryObject<EntityType<AbstractTrainingGood>> OLD_PC_GOOD = GOODS.register("old_pc",
             () -> EntityType.Builder.<AbstractTrainingGood>of((type, world) -> new AbstractTrainingGood(type, world)
-                                    .setName("old_pc").setStatTrain("defence").setItem(InitItems.OLD_PC_GOOD.get())
+                                    .setName("old_pc").setStatTrain("defence").setItem(TDItems.OLD_PC_GOOD.get())
                                     .setStatMultiplier(1.5f).setXpId(5)
 
                             , MobCategory.MISC).sized(1.5f,1.5f)
@@ -120,7 +120,7 @@ public class InitGoods {
 
     public static final RegistryObject<EntityType<AbstractTrainingGood>> TRAINING_ROCK = GOODS.register("training_rock",
             () -> EntityType.Builder.<AbstractTrainingGood>of((type, world) -> new AbstractTrainingGood(type, world)
-                                    .setName("training_rock").setStatTrain("defence").setItem(InitItems.TRAINING_ROCK.get())
+                                    .setName("training_rock").setStatTrain("defence").setItem(TDItems.TRAINING_ROCK.get())
                                     .setStatMultiplier(1.5f).setXpId(6)
 
                             , MobCategory.MISC).sized(1.75f,1.75f)
@@ -128,7 +128,7 @@ public class InitGoods {
 
     public static final RegistryObject<EntityType<AbstractTrainingGood>> CLOWN_BOX = GOODS.register("clown_box",
             () -> EntityType.Builder.<AbstractTrainingGood>of((type, world) -> new AbstractTrainingGood(type, world)
-                                    .setName("clown_box").setStatTrain("spattack").setItem(InitItems.CLOWN_BOX.get())
+                                    .setName("clown_box").setStatTrain("spattack").setItem(TDItems.CLOWN_BOX.get())
                                     .setStatMultiplier(1.5f).setXpId(7)
 
                             , MobCategory.MISC).sized(1f,1f)
@@ -136,7 +136,7 @@ public class InitGoods {
 
     public static final RegistryObject<EntityType<AbstractTrainingGood>> LIRA_GOOD = GOODS.register("lira_good",
             () -> EntityType.Builder.<AbstractTrainingGood>of((type, world) -> new AbstractTrainingGood(type, world)
-                                    .setName("lira_good").setStatTrain("spdefence").setItem(InitItems.LIRA_GOOD.get())
+                                    .setName("lira_good").setStatTrain("spdefence").setItem(TDItems.LIRA_GOOD.get())
                                     .setStatMultiplier(1.5f).setXpId(8)
 
                             , MobCategory.MISC).sized(1f,1.5f)
@@ -144,7 +144,7 @@ public class InitGoods {
 
     public static final RegistryObject<EntityType<AbstractTrainingGood>> M2_DISK_GOOD = GOODS.register("m2_disk",
             () -> EntityType.Builder.<AbstractTrainingGood>of((type, world) -> new AbstractTrainingGood(type, world)
-                                    .setName("m2_disk").setStatTrain("health").setItem(InitItems.M2_HEALTH_DISK.get())
+                                    .setName("m2_disk").setStatTrain("health").setItem(TDItems.M2_HEALTH_DISK.get())
                                     .setStatMultiplier(1.5f)
 
                             , MobCategory.MISC).sized(0.8f,1.5f)

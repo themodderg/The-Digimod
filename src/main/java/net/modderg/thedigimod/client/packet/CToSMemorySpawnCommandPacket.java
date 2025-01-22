@@ -6,7 +6,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.network.NetworkEvent;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
-import net.modderg.thedigimod.server.item.InitItems;
+import net.modderg.thedigimod.server.item.TDItems;
 import net.modderg.thedigimod.server.item.custom.DigiMemory;
 
 import java.util.function.Supplier;
@@ -34,7 +34,7 @@ public class CToSMemorySpawnCommandPacket {
             Entity entity = context.get().getSender().level().getEntity(uuid);
 
             if (entity instanceof CustomDigimon cd) {
-                ItemStack itemStack = new ItemStack(InitItems.DIGI_MEMORY.get());
+                ItemStack itemStack = new ItemStack(TDItems.DIGI_MEMORY.get());
                 ((DigiMemory)itemStack.getItem()).storeEntityInItem(cd,itemStack);
 
                 ItemEntity itemEntity = cd.spawnAtLocation(itemStack);

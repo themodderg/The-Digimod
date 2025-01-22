@@ -25,6 +25,7 @@ import net.modderg.thedigimod.server.ModCommonConfigs;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
 import net.modderg.thedigimod.server.entity.InitDigimons;
 import net.modderg.thedigimod.client.gui.inventory.InitMenu;
+import net.modderg.thedigimod.server.events.EventsBus;
 import net.modderg.thedigimod.server.goods.AbstractTrainingGood;
 import net.modderg.thedigimod.server.goods.InitGoods;
 import net.modderg.thedigimod.server.item.*;
@@ -58,7 +59,7 @@ public class TheDigiMod {
 
         BlocksInit.BLOCKS.register(bus);
 
-        InitItems.register(bus);
+        TDItems.register(bus);
         BabyDigimonItems.register(bus);
         DigivicesItems.register(bus);
         AdminItems.register(bus);
@@ -87,8 +88,10 @@ public class TheDigiMod {
 
     private void setup(final FMLCommonSetupEvent event) {
         event.enqueueWork(PacketInit::register);
-        ComposterBlock.COMPOSTABLES.put(InitItems.POOP.get(), 0.7f);
-        ComposterBlock.COMPOSTABLES.put(InitItems.GOLD_POOP.get(), 1f);
+        ComposterBlock.COMPOSTABLES.put(TDItems.POOP.get(), 0.7f);
+        ComposterBlock.COMPOSTABLES.put(TDItems.GOLD_POOP.get(), 1f);
+
+        TheDigiMod.addNetworkMessage(EventsBus.PlayerVariablesSyncMessage.class, EventsBus.PlayerVariablesSyncMessage::buffer, EventsBus.PlayerVariablesSyncMessage::new, EventsBus.PlayerVariablesSyncMessage::handler);
     }
 
     private void setAttributes(final EntityAttributeCreationEvent event) {
@@ -110,90 +113,90 @@ public class TheDigiMod {
 
             event.accept(BlocksInit.CARD_ORE_ITEM);
             event.accept(BlocksInit.CARD_DEEPSLATE_ORE_ITEM);
-            event.accept(InitItems.DIGIMON_CARD);
-            event.accept(InitItems.DIGIMON_BLUE_CARD);
+            event.accept(TDItems.DIGIMON_CARD);
+            event.accept(TDItems.DIGIMON_BLUE_CARD);
 
             for(RegistryObject<Item> item : BabyDigimonItems.babiesMap.values())
                 event.accept(item.get());
 
-            event.accept(InitItems.DIGI_MEAT_ROTTEN);
-            event.accept(InitItems.DIGI_MEAT);
-            event.accept(InitItems.DIGI_MEAT_BIG);
-            event.accept(InitItems.DIGI_RIBS);
-            event.accept(InitItems.GUILMON_BREAD);
-            event.accept(InitItems.DIGI_CAKE);
-            event.accept(InitItems.DIGI_SUSHI);
+            event.accept(TDItems.DIGI_MEAT_ROTTEN);
+            event.accept(TDItems.DIGI_MEAT);
+            event.accept(TDItems.DIGI_MEAT_BIG);
+            event.accept(TDItems.DIGI_RIBS);
+            event.accept(TDItems.GUILMON_BREAD);
+            event.accept(TDItems.DIGI_CAKE);
+            event.accept(TDItems.DIGI_SUSHI);
             event.accept(BlocksInit.LED_SHROOM_ITEM);
-            event.accept(InitItems.POOP);
-            event.accept(InitItems.GOLD_POOP);
+            event.accept(TDItems.POOP);
+            event.accept(TDItems.GOLD_POOP);
 
-            event.accept(InitItems.BLACK_DIGITRON);
-            event.accept(InitItems.DARK_TOWER_SHARD);
+            event.accept(TDItems.BLACK_DIGITRON);
+            event.accept(TDItems.DARK_TOWER_SHARD);
 
-            event.accept(InitItems.ATTACK_BYTE);
-            event.accept(InitItems.DEFENSE_BYTE);
-            event.accept(InitItems.SPATTACK_BYTE);
-            event.accept(InitItems.SPDEFENSE_BYTE);
-            event.accept(InitItems.HEALTH_BYTE);
+            event.accept(TDItems.ATTACK_BYTE);
+            event.accept(TDItems.DEFENSE_BYTE);
+            event.accept(TDItems.SPATTACK_BYTE);
+            event.accept(TDItems.SPDEFENSE_BYTE);
+            event.accept(TDItems.HEALTH_BYTE);
 
-            event.accept(InitItems.TRAINING_BAG);
-            event.accept(InitItems.BAG_ITEM);
-            event.accept(InitItems.TABLE_ITEM);
-            event.accept(InitItems.TARGET_ITEM);
-            event.accept(InitItems.SHIELD_ITEM);
-            event.accept(InitItems.UPDATE_ITEM);
-            event.accept(InitItems.DRAGON_BONE_ITEM);
-            event.accept(InitItems.BALL_GOOD_ITEM);
-            event.accept(InitItems.CLOWN_BOX);
-            event.accept(InitItems.FLYTRAP_GOOD);
-            event.accept(InitItems.OLD_PC_GOOD);
-            event.accept(InitItems.LIRA_GOOD);
-            event.accept(InitItems.RED_FREEZER);
-            event.accept(InitItems.WIND_VANE);
-            event.accept(InitItems.TRAINING_ROCK);
-            event.accept(InitItems.M2_HEALTH_DISK);
+            event.accept(TDItems.TRAINING_BAG);
+            event.accept(TDItems.BAG_ITEM);
+            event.accept(TDItems.TABLE_ITEM);
+            event.accept(TDItems.TARGET_ITEM);
+            event.accept(TDItems.SHIELD_ITEM);
+            event.accept(TDItems.UPDATE_ITEM);
+            event.accept(TDItems.DRAGON_BONE_ITEM);
+            event.accept(TDItems.BALL_GOOD_ITEM);
+            event.accept(TDItems.CLOWN_BOX);
+            event.accept(TDItems.FLYTRAP_GOOD);
+            event.accept(TDItems.OLD_PC_GOOD);
+            event.accept(TDItems.LIRA_GOOD);
+            event.accept(TDItems.RED_FREEZER);
+            event.accept(TDItems.WIND_VANE);
+            event.accept(TDItems.TRAINING_ROCK);
+            event.accept(TDItems.M2_HEALTH_DISK);
 
-            event.accept(InitItems.DIGI_CORE);
+            event.accept(TDItems.DIGI_CORE);
 
-            event.accept(InitItems.CHIP_BULLET);
-            event.accept(InitItems.CHIP_PEPPER_BREATH);
-            event.accept(InitItems.CHIP_MEGA_FLAME);
-            event.accept(InitItems.CHIP_V_ARROW);
-            event.accept(InitItems.CHIP_GOLD_ARROW);
-            event.accept(InitItems.CHIP_HYPER_HEAT);
-            event.accept(InitItems.CHIP_METEOR_WING);
-            event.accept(InitItems.CHIP_BEAST_SLASH);
-            event.accept(InitItems.CHIP_INK_GUN);
-            event.accept(InitItems.CHIP_SNOW_BULLET);
-            event.accept(InitItems.CHIP_PETIT_THUNDER);
-            event.accept(InitItems.CHIP_OCEAN_STORM);
-            event.accept(InitItems.CHIP_MEGA_BLASTER);
-            event.accept(InitItems.CHIP_THUNDERBOLT);
-            event.accept(InitItems.CHIP_GATLING_ARM);
-            event.accept(InitItems.CHIP_DEADLY_STING);
-            event.accept(InitItems.CHIP_TRON_FLAME);
-            event.accept(InitItems.CHIP_DEATH_CLAW);
-            event.accept(InitItems.CHIP_POISON_BREATH);
-            event.accept(InitItems.CHIP_HEAVENS_KNUCKLE);
-            event.accept(InitItems.CHIP_HOLY_SHOOT);
-            event.accept(InitItems.CHIP_GLIDING_ROCKS);
-            event.accept(InitItems.CHIP_POOP_THROW);
-            event.accept(InitItems.CHIP_SAND_BLAST);
-            event.accept(InitItems.CHIP_BEAR_PUNCH);
-            event.accept(InitItems.CHIP_PETIT_TWISTER);
-            event.accept(InitItems.CHIP_NIGHT_OF_FIRE);
-            event.accept(InitItems.CHIP_DISC_ATTACK);
-            event.accept(InitItems.CHIP_SMILEY_BOMB);
-            event.accept(InitItems.CHIP_GIGA_DESTROYER);
-            event.accept(InitItems.CHIP_DOCTASE);
-            event.accept(InitItems.CHIP_MAGMA_SPIT);
-            event.accept(InitItems.CHIP_CRYSTAL_RAIN);
-            event.accept(InitItems.CHIP_LOVE_SONG);
-            event.accept(InitItems.CHIP_MACH_TORNADO);
-            event.accept(InitItems.CHIP_DIVINE_AXE);
-            event.accept(InitItems.CHIP_CRUEL_SISSORS);
-            event.accept(InitItems.CHIP_X_ATTACK);
-            event.accept(InitItems.CHIP_WORLD_SLASH);
+            event.accept(TDItems.CHIP_BULLET);
+            event.accept(TDItems.CHIP_PEPPER_BREATH);
+            event.accept(TDItems.CHIP_MEGA_FLAME);
+            event.accept(TDItems.CHIP_V_ARROW);
+            event.accept(TDItems.CHIP_GOLD_ARROW);
+            event.accept(TDItems.CHIP_HYPER_HEAT);
+            event.accept(TDItems.CHIP_METEOR_WING);
+            event.accept(TDItems.CHIP_BEAST_SLASH);
+            event.accept(TDItems.CHIP_INK_GUN);
+            event.accept(TDItems.CHIP_SNOW_BULLET);
+            event.accept(TDItems.CHIP_PETIT_THUNDER);
+            event.accept(TDItems.CHIP_OCEAN_STORM);
+            event.accept(TDItems.CHIP_MEGA_BLASTER);
+            event.accept(TDItems.CHIP_THUNDERBOLT);
+            event.accept(TDItems.CHIP_GATLING_ARM);
+            event.accept(TDItems.CHIP_DEADLY_STING);
+            event.accept(TDItems.CHIP_TRON_FLAME);
+            event.accept(TDItems.CHIP_DEATH_CLAW);
+            event.accept(TDItems.CHIP_POISON_BREATH);
+            event.accept(TDItems.CHIP_HEAVENS_KNUCKLE);
+            event.accept(TDItems.CHIP_HOLY_SHOOT);
+            event.accept(TDItems.CHIP_GLIDING_ROCKS);
+            event.accept(TDItems.CHIP_POOP_THROW);
+            event.accept(TDItems.CHIP_SAND_BLAST);
+            event.accept(TDItems.CHIP_BEAR_PUNCH);
+            event.accept(TDItems.CHIP_PETIT_TWISTER);
+            event.accept(TDItems.CHIP_NIGHT_OF_FIRE);
+            event.accept(TDItems.CHIP_DISC_ATTACK);
+            event.accept(TDItems.CHIP_SMILEY_BOMB);
+            event.accept(TDItems.CHIP_GIGA_DESTROYER);
+            event.accept(TDItems.CHIP_DOCTASE);
+            event.accept(TDItems.CHIP_MAGMA_SPIT);
+            event.accept(TDItems.CHIP_CRYSTAL_RAIN);
+            event.accept(TDItems.CHIP_LOVE_SONG);
+            event.accept(TDItems.CHIP_MACH_TORNADO);
+            event.accept(TDItems.CHIP_DIVINE_AXE);
+            event.accept(TDItems.CHIP_CRUEL_SISSORS);
+            event.accept(TDItems.CHIP_X_ATTACK);
+            event.accept(TDItems.CHIP_WORLD_SLASH);
 
             event.accept(BlocksInit.DIGITAMA_DRAGON_ITEM);
             event.accept(BlocksInit.DIGITAMA_BEAST_ITEM);

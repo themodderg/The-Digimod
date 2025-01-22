@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.modderg.thedigimod.server.item.InitItems;
+import net.modderg.thedigimod.server.item.TDItems;
 import org.jetbrains.annotations.NotNull;
 
 public class MeatCropBlock extends CropBlock {
@@ -43,7 +43,7 @@ public class MeatCropBlock extends CropBlock {
 
     @Override
     protected ItemLike getBaseSeedId() {
-        return InitItems.DIGI_MEAT.get();
+        return TDItems.DIGI_MEAT.get();
     }
 
     @Override

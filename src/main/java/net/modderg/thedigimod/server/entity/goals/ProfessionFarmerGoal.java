@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
-import net.modderg.thedigimod.server.item.InitItems;
+import net.modderg.thedigimod.server.item.TDItems;
 
 import java.util.stream.IntStream;
 
@@ -169,6 +169,6 @@ public class ProfessionFarmerGoal extends ProfessionAbstractGoal{
     }
 
     public boolean isCropItem(ItemStack item){
-        return (item.is(ItemTags.VILLAGER_PLANTABLE_SEEDS)) || item.is(InitItems.DIGI_MEAT.get());
+        return (item.is(ItemTags.VILLAGER_PLANTABLE_SEEDS)) || item.is(TDItems.DIGI_MEAT.get());
     }
 }

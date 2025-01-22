@@ -7,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.network.NetworkEvent;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
-import net.modderg.thedigimod.server.item.InitItems;
 import oshi.util.tuples.Pair;
 
 import java.util.function.Supplier;

@@ -8,7 +8,7 @@
     "minecraft:bamboo_jungle",
     "minecraft:cherry_grove"
   ],
-  "weight": 5,
+  "weight": 10,
   "minCount": 1,
   "maxCount": 6,
   "entity_tag": "thedigimod:spawns/planinsect_adult"

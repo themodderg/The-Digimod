@@ -5,7 +5,7 @@
     "minecraft:sunflower_plains",
     "minecraft:warped_forest"
   ],
-  "weight": 5,
+  "weight": 10,
   "minCount": 1,
   "maxCount": 6,
   "entity_tag": "thedigimod:spawns/beast_adult"

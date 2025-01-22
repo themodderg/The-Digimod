@@ -7,7 +7,7 @@
     "minecraft:birch_forest",
     "minecraft:old_growth_birch_forest"
   ],
-  "weight": 5,
+  "weight": 10,
   "minCount": 1,
   "maxCount": 6,
   "entity_tag": "thedigimod:spawns/holy_adult"

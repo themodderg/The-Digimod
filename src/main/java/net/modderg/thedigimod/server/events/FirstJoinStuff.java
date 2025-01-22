@@ -9,7 +9,7 @@ import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.server.ModCommonConfigs;
 import net.modderg.thedigimod.server.item.BabyDigimonItems;
 import net.modderg.thedigimod.server.item.DigivicesItems;
-import net.modderg.thedigimod.server.item.InitItems;
+import net.modderg.thedigimod.server.item.TDItems;
 import net.modderg.thedigimod.server.item.custom.DigiviceItem;
 
 import java.util.List;
@@ -30,10 +30,10 @@ public class FirstJoinStuff {
     public static void giveFirstJoinItems(Entity entity) {
         if (entity == null)
             return;
-        if (!(entity.getCapability(ModEventBusSubscriber.PLAYER_VARIABLES_CAPABILITY, null).orElse(new ModEventBusSubscriber.PlayerVariables())).firstJoin) {
+        if (!(entity.getCapability(EventsBus.PLAYER_VARIABLES_CAPABILITY, null).orElse(new EventsBus.PlayerVariables())).firstJoin) {
             {
                 boolean _setval = true;
-                entity.getCapability(ModEventBusSubscriber.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                entity.getCapability(EventsBus.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
                     capability.firstJoin = _setval;
                     capability.syncPlayerVariables(entity);
                 });
@@ -49,9 +49,9 @@ public class FirstJoinStuff {
                 ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
 
                 if(ModCommonConfigs.GIVE_TRAINING_BAG.get())
-                    ItemHandlerHelper.giveItemToPlayer(_player, new ItemStack(InitItems.TRAINING_BAG.get()));
+                    ItemHandlerHelper.giveItemToPlayer(_player, new ItemStack(TDItems.TRAINING_BAG.get()));
 
-                ItemHandlerHelper.giveItemToPlayer(_player, new ItemStack(InitItems.DIGI_MEAT.get(), 20));
+                ItemHandlerHelper.giveItemToPlayer(_player, new ItemStack(TDItems.DIGI_MEAT.get(), 20));
             }
         }
     }

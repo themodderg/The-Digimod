@@ -77,7 +77,7 @@ public class EvolutionCondition {
         return this;
     }
 
-    public void renderCondition (GuiGraphics guiGraphics, int x, int y){
+    public void renderCondition(GuiGraphics guiGraphics, int x, int y){
         if(!this.checkConditions())
             guiGraphics.drawString(Minecraft.getInstance().font, "-", x - 4, y+3,CommonColors.RED);
     }
@@ -150,6 +150,8 @@ public class EvolutionCondition {
             guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_wins.png"),
                     x,y,0,0,69,11, 69,11);
             guiGraphics.drawString(Minecraft.getInstance().font, ">"+ min, x+25, y+3,CommonColors.WHITE);
+
+            super.renderCondition(guiGraphics, x, y);
         }
     }
 }

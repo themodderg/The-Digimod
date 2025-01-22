@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-public class InitItems {
+public class TDItems {
 
     public static void register(IEventBus bus) {
         ITEMS.register(bus);
@@ -61,7 +61,7 @@ public class InitItems {
     public static final RegistryObject<Item> DIGI_CORE = ITEMS.register("digi_core", () -> new StatUpItem(new Item.Properties().stacksTo(1), "lifes",0));
     public static final RegistryObject<Item> DARK_TOWER_SHARD = ITEMS.register("dark_tower_shard", () -> new DarkTowerShardItem(new Item.Properties()));
 
-    public static final RegistryObject<Item> TRAINING_BAG = ITEMS.register("training_bag", () -> new ContainerItem(new Item.Properties(), new RegistryObject[]{InitItems.TABLE_ITEM, InitItems.BAG_ITEM, InitItems.SHIELD_ITEM, InitItems.TARGET_ITEM, InitItems.UPDATE_ITEM}));
+    public static final RegistryObject<Item> TRAINING_BAG = ITEMS.register("training_bag", () -> new ContainerItem(new Item.Properties(), new RegistryObject[]{TDItems.TABLE_ITEM, TDItems.BAG_ITEM, TDItems.SHIELD_ITEM, TDItems.TARGET_ITEM, TDItems.UPDATE_ITEM}));
     public static final RegistryObject<Item> ATTACK_BYTE = ITEMS.register("byteattack", () -> new StatUpItem(new Item.Properties(), "attack", 5));
     public static final RegistryObject<Item> DEFENSE_BYTE = ITEMS.register("bytedefense", () -> new StatUpItem(new Item.Properties(), "defence",5));
     public static final RegistryObject<Item> SPATTACK_BYTE = ITEMS.register("bytespattack", () -> new StatUpItem(new Item.Properties(), "spattack",5));

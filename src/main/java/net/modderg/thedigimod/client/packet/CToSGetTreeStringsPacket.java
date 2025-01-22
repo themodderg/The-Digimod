@@ -1,19 +1,16 @@
 package net.modderg.thedigimod.client.packet;
 
-import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.network.NetworkEvent;
 import net.modderg.thedigimod.TheDigiMod;
-import net.modderg.thedigimod.server.events.ForgeBusEvents;
+import net.modderg.thedigimod.server.events.EventsForgeBus;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import net.modderg.thedigimod.server.packet.StoCGetTreeStringsPacket;
 
-import java.util.UUID;
 import java.util.function.Supplier;
 
 public class CToSGetTreeStringsPacket {
@@ -47,7 +44,7 @@ public class CToSGetTreeStringsPacket {
     }
 
     void buildLineString(JsonObject parentJson, String name){
-        JsonObject json = ForgeBusEvents.THE_DIGIMON_RELOAD_LISTENER.jsonMap.get(new ResourceLocation(TheDigiMod.MOD_ID, name)).getAsJsonObject();
+        JsonObject json = EventsForgeBus.THE_DIGIMON_RELOAD_LISTENER.jsonMap.get(new ResourceLocation(TheDigiMod.MOD_ID, name)).getAsJsonObject();
 
         JsonObject currentJson = new JsonObject();
         parentJson.add(name, currentJson);

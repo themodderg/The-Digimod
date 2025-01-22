@@ -3,7 +3,6 @@ package net.modderg.thedigimod.server.entity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.IdMap;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -58,7 +57,7 @@ import net.modderg.thedigimod.server.goods.AbstractTrainingGood;
 import net.modderg.thedigimod.client.gui.DigiviceScreenStats;
 import net.modderg.thedigimod.server.item.AdminItems;
 import net.modderg.thedigimod.server.item.BabyDigimonItems;
-import net.modderg.thedigimod.server.item.InitItems;
+import net.modderg.thedigimod.server.item.TDItems;
 import net.modderg.thedigimod.server.item.diets.DietInit;
 import net.modderg.thedigimod.server.item.diets.DigimonDiet;
 import net.modderg.thedigimod.server.packet.PacketInit;
@@ -1077,7 +1076,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         checkChangeStats();
 
         if(poopTicks-- == 0){
-            this.spawnAtLocation(InitItems.POOP.get());
+            this.spawnAtLocation(TDItems.POOP.get());
             this.playSound(SoundEvents.BEEHIVE_EXIT);
             this.setDirtyCounter(this.getDirtyCounter() + 1);
 
@@ -1221,19 +1220,19 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
             dropItem((Item) getReincarnateTo()[random.nextInt(getReincarnateTo().length)].get(), (CHANCE_DROP_BABY.get() * multiplier));
 
-            dropItem(InitItems.itemMap.get("chip_" + this.getSpMoveName()).get(), (CHANCE_DROP_MOVE_CHIP.get() * multiplier));
+            dropItem(TDItems.itemMap.get("chip_" + this.getSpMoveName()).get(), (CHANCE_DROP_MOVE_CHIP.get() * multiplier));
 
-            dropItem(InitItems.DIGI_MEAT.get(), (CHANCE_DROP_FOOD.get() * multiplier));
-            dropItem(InitItems.GUILMON_BREAD.get(), (CHANCE_DROP_FOOD.get() * multiplier));
+            dropItem(TDItems.DIGI_MEAT.get(), (CHANCE_DROP_FOOD.get() * multiplier));
+            dropItem(TDItems.GUILMON_BREAD.get(), (CHANCE_DROP_FOOD.get() * multiplier));
 
-            dropItem(InitItems.DIGIMON_CARD.get(), (CHANCE_DROP_CARD.get() * multiplier));
+            dropItem(TDItems.DIGIMON_CARD.get(), (CHANCE_DROP_CARD.get() * multiplier));
 
             if (!this.isBaby2()) {
-                dropItem(InitItems.ATTACK_BYTE.get(), (CHANCE_DROP_BYTES.get() * multiplier));
-                dropItem(InitItems.DEFENSE_BYTE.get(), (CHANCE_DROP_BYTES.get() * multiplier));
-                dropItem(InitItems.SPATTACK_BYTE.get(), (CHANCE_DROP_BYTES.get() * multiplier));
-                dropItem(InitItems.SPDEFENSE_BYTE.get(), (CHANCE_DROP_BYTES.get() * multiplier));
-                dropItem(InitItems.HEALTH_BYTE.get(), (CHANCE_DROP_BYTES.get() * multiplier));
+                dropItem(TDItems.ATTACK_BYTE.get(), (CHANCE_DROP_BYTES.get() * multiplier));
+                dropItem(TDItems.DEFENSE_BYTE.get(), (CHANCE_DROP_BYTES.get() * multiplier));
+                dropItem(TDItems.SPATTACK_BYTE.get(), (CHANCE_DROP_BYTES.get() * multiplier));
+                dropItem(TDItems.SPDEFENSE_BYTE.get(), (CHANCE_DROP_BYTES.get() * multiplier));
+                dropItem(TDItems.HEALTH_BYTE.get(), (CHANCE_DROP_BYTES.get() * multiplier));
             }
 
             for (int j = 0; j <= (this.isBaby2() ? 0 :this.isBaby2() ? 2 : this.isRookie() ? 7 : this.isChampion() ? 20 : this.isUltimate() ? 40 : 60); j++) {

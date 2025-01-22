@@ -1,15 +1,12 @@
 package net.modderg.thedigimod.server.entity.goals;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
-import net.modderg.thedigimod.server.item.InitItems;
+import net.modderg.thedigimod.server.item.TDItems;
 
 import java.util.Collections;
 import java.util.EnumSet;
@@ -67,7 +64,7 @@ public class EatShitGoal extends Goal {
 
         Collections.shuffle(items, new Random());
 
-        itemTarget = items.stream().filter(i -> i.getItem().is(InitItems.POOP.get()) || i.getItem().is(InitItems.GOLD_POOP.get()))
+        itemTarget = items.stream().filter(i -> i.getItem().is(TDItems.POOP.get()) || i.getItem().is(TDItems.GOLD_POOP.get()))
                 .findFirst().orElse(null);
 
         return itemTarget != null;

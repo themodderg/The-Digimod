@@ -4,7 +4,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import net.minecraftforge.registries.DeferredRegister;
@@ -13,7 +12,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 import net.modderg.thedigimod.TheDigiMod;
 
-import static net.modderg.thedigimod.server.item.InitItems.ITEMS;
+import static net.modderg.thedigimod.server.item.TDItems.ITEMS;
 
 public class BlocksInit {
 

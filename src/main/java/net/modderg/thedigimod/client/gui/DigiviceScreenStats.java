@@ -1,6 +1,7 @@
 package net.modderg.thedigimod.client.gui;
 
 import com.mojang.blaze3d.platform.Window;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -16,7 +17,7 @@ import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.client.packet.CToSSetRollFirstEvoPacket;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
 import net.modderg.thedigimod.server.entity.managers.EvolutionCondition;
-import net.modderg.thedigimod.server.item.InitItems;
+import net.modderg.thedigimod.server.item.TDItems;
 import net.modderg.thedigimod.server.packet.PacketInit;
 
 import java.util.HashMap;
@@ -130,7 +131,7 @@ public class DigiviceScreenStats {
                 chipX ,chipY,20,20);
 
         if(x>= chipX && chipX+20 >=x && y>= chipY && chipY+20 >=y)
-            graphics.renderTooltip(Minecraft.getInstance().font, new ItemStack(InitItems.itemMap.get("chip_"+ cd.getSpMoveName()).get()), x, y);
+            graphics.renderTooltip(Minecraft.getInstance().font, new ItemStack(TDItems.itemMap.get("chip_"+ cd.getSpMoveName()).get()), x, y);
         else
             digitalBlit(graphics,"icons/rank_"+ cd.getRank()+".png",
                     iconX+14,iconY-6,8,9);
@@ -183,12 +184,12 @@ public class DigiviceScreenStats {
             }
         });
 
-        if(renderCond[0] != null){
+        if (renderCond[0] != null) {
             EvolutionCondition cond = renderCond[0];
 
-            digitalBlit(graphics,"icons/rank_"+ cond.getRank() +".png", renderCondPos[0]+14,renderCondPos[1]-6,8,9);
+            digitalBlit(graphics, "icons/rank_" + cond.getRank() + ".png", renderCondPos[0] + 14, renderCondPos[1] - 6, 8, 9);
 
-            renderEvoConditions(graphics,cond,x-69,y, I18n.get("entity.thedigimod." + cond.getEvolution()), cond.checkConditions());
+            renderEvoConditions(graphics, cond, x - 69, y, I18n.get("entity.thedigimod." + cond.getEvolution()), cond.checkConditions());
         }
     }
 
@@ -243,31 +244,48 @@ public class DigiviceScreenStats {
         };
     }
 
-    public static void renderEvoConditions(GuiGraphics guiGraphics, EvolutionCondition conditions, int x, int y, String name, boolean meetsConds){
+    public static void renderEvoConditions(GuiGraphics guiGraphics, EvolutionCondition conditions, int x, int y, String name, boolean meetsConds) {
         int yMultiplier = y - 11;
 
+        guiGraphics.pose().pushPose();
 
-        for(EvolutionCondition cond :conditions.conditions){
-            cond.renderCondition(guiGraphics, x,yMultiplier);
+        guiGraphics.pose().translate(0, 0, 200);
+
+        RenderSystem.disableDepthTest();
+
+        for (EvolutionCondition cond : conditions.conditions) {
+            cond.renderCondition(guiGraphics, x, yMultiplier);
             yMultiplier -= 11;
         }
-        if(conditions.conditions.isEmpty()) {
+
+        if (conditions.conditions.isEmpty()) {
             guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_none.png"),
-                    x,yMultiplier,0,0,69,11, 69,11);
+                    x, yMultiplier, 0, 0, 69, 11, 69, 11);
             yMultiplier -= 11;
         }
+
         guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_top.png"),
-                x,yMultiplier-3,0,0,69,3, 69,3);
+                x, yMultiplier - 3, 0, 0, 69, 3, 69, 3);
 
         guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_xp.png"),
-                x,yMultiplier,0,0,69,11, 69,11);
+                x, yMultiplier, 0, 0, 69, 11, 69, 11);
 
-        guiGraphics.drawString(Minecraft.getInstance().font, name.substring(0, Math.min(name.length(), 11)), x+3, yMultiplier + 2,
-                meetsConds ? 0x00FF00:CommonColors.WHITE);
+        guiGraphics.drawString(
+                Minecraft.getInstance().font,
+                name.substring(0, Math.min(name.length(), 11)),
+                x + 3,
+                yMultiplier + 2,
+                meetsConds ? 0x00FF00 : CommonColors.WHITE
+        );
 
         guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_end.png"),
-                x,y,0,0,69,3, 69,3);
+                x, y, 0, 0, 69, 3, 69, 3);
+
+        RenderSystem.enableDepthTest();
+
+        guiGraphics.pose().popPose();
     }
+
 
     static final ResourceLocation EMPTYPIC = new ResourceLocation(TheDigiMod.MOD_ID,"textures/icons/empty.png");
 

@@ -1,9 +1,8 @@
 package net.modderg.thedigimod.server.item.diets;
 
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Items;
 import net.modderg.thedigimod.server.block.BlocksInit;
-import net.modderg.thedigimod.server.item.InitItems;
+import net.modderg.thedigimod.server.item.TDItems;
 
 public class DietInit {
 
@@ -23,32 +22,32 @@ public class DietInit {
     }
 
     public final static DigimonDiet BBY_DIET = new DigimonDiet(
-            Items.SUGAR, InitItems.DIGI_MEAT.get(), Items.MILK_BUCKET, InitItems.DIGI_CAKE.get());
+            Items.SUGAR, TDItems.DIGI_MEAT.get(), Items.MILK_BUCKET, TDItems.DIGI_CAKE.get());
 
     public final static DigimonDiet BUG_DIET = new DigimonDiet(
-            Items.SUGAR, InitItems.DIGI_MEAT.get(), Items.HONEYCOMB, Items.HONEY_BOTTLE);
+            Items.SUGAR, TDItems.DIGI_MEAT.get(), Items.HONEYCOMB, Items.HONEY_BOTTLE);
 
     public final static DigimonDiet ROCK_DIET = new DigimonDiet(
-            InitItems.DIGI_MEAT.get(), Items.COAL, BlocksInit.LED_SHROOM_ITEM.get(), Items.AMETHYST_SHARD);
+            TDItems.DIGI_MEAT.get(), Items.COAL, BlocksInit.LED_SHROOM_ITEM.get(), Items.AMETHYST_SHARD);
 
     public final static DigimonDiet SEA_DIET = new DigimonDiet(
-            InitItems.DIGI_MEAT.get(), InitItems.DIGI_MEAT_BIG.get(), Items.SALMON, InitItems.DIGI_SUSHI.get());
+            TDItems.DIGI_MEAT.get(), TDItems.DIGI_MEAT_BIG.get(), Items.SALMON, TDItems.DIGI_SUSHI.get());
 
     public final static DigimonDiet CARNIVORE_DIET = new DigimonDiet(
-            Items.BONE, InitItems.DIGI_MEAT.get(), InitItems.DIGI_MEAT_BIG.get(), InitItems.DIGI_RIBS.get());
+            Items.BONE, TDItems.DIGI_MEAT.get(), TDItems.DIGI_MEAT_BIG.get(), TDItems.DIGI_RIBS.get());
 
     public final static DigimonDiet CRAP_DIET = new DigimonDiet(
-            InitItems.DIGI_MEAT.get(), InitItems.DIGI_MEAT_ROTTEN.get(), InitItems.POOP.get(), InitItems.GOLD_POOP.get());
+            TDItems.DIGI_MEAT.get(), TDItems.DIGI_MEAT_ROTTEN.get(), TDItems.POOP.get(), TDItems.GOLD_POOP.get());
 
     public final static DigimonDiet SCRAP_DIET = new DigimonDiet(
-            InitItems.DIGI_MEAT.get(), Items.IRON_NUGGET, Items.COPPER_INGOT, Items.IRON_INGOT);
+            TDItems.DIGI_MEAT.get(), Items.IRON_NUGGET, Items.COPPER_INGOT, Items.IRON_INGOT);
 
     public final static DigimonDiet BOTANIC_DIET = new DigimonDiet(
-            InitItems.DIGI_MEAT.get(), Items.BONE_MEAL, InitItems.DIGI_MEAT_BIG.get(), Items.WATER_BUCKET);
+            TDItems.DIGI_MEAT.get(), Items.BONE_MEAL, TDItems.DIGI_MEAT_BIG.get(), Items.WATER_BUCKET);
 
     public final static DigimonDiet HERBIVORE_DIET = new DigimonDiet(
-            InitItems.DIGI_MEAT.get(), Items.BONE_MEAL, InitItems.DIGI_MEAT_BIG.get(), Items.POTION);
+            TDItems.DIGI_MEAT.get(), Items.BONE_MEAL, TDItems.DIGI_MEAT_BIG.get(), Items.POTION);
 
     public final static DigimonDiet REGULAR_DIET = new DigimonDiet(
-            InitItems.GUILMON_BREAD.get(), InitItems.DIGI_MEAT.get(), InitItems.DIGI_MEAT_BIG.get(), InitItems.DIGI_CAKE.get());
+            TDItems.GUILMON_BREAD.get(), TDItems.DIGI_MEAT.get(), TDItems.DIGI_MEAT_BIG.get(), TDItems.DIGI_CAKE.get());
 }

@@ -11,7 +11,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.TheDigiMod;
-import net.modderg.thedigimod.server.item.InitItems;
+import net.modderg.thedigimod.server.item.TDItems;
 import net.modderg.thedigimod.client.particles.DigitalParticles;
 import net.modderg.thedigimod.server.projectiles.effects.*;
 
@@ -151,7 +151,7 @@ public class InitProjectiles {
             PROJECTILES.register("world_slash", () ->
                 EntityType.Builder.<ProjectileDefault>of(
                     (type, level) -> new ProjectileDefault(type, level)
-                                    .setParticle(InitItems.CHIP_WORLD_SLASH.get())
+                                    .setParticle(TDItems.CHIP_WORLD_SLASH.get())
                                     .setPhysical()
                             , MobCategory.MISC)
                     .sized(1f,0.5f)
@@ -161,7 +161,7 @@ public class InitProjectiles {
             PROJECTILES.register("bear_punch", () ->
                     EntityType.Builder.<ProjectileDefault>of(
                                     (type, level) -> new ProjectileDefault(type, level)
-                                            .setParticle(InitItems.CHIP_BEAST_SLASH.get())
+                                            .setParticle(TDItems.CHIP_BEAST_SLASH.get())
                                             .setPhysical()
                                     , MobCategory.MISC)
                             .sized(0.7f,0.7f)
@@ -193,7 +193,7 @@ public class InitProjectiles {
             PROJECTILES.register("ocean_storm", () ->
                     EntityType.Builder.<ProjectileDefault>of(
                             (type, level) -> new ProjectileDefault(type, level)
-                                    .setParticle(InitItems.CHIP_OCEAN_STORM.get())
+                                    .setParticle(TDItems.CHIP_OCEAN_STORM.get())
                                     .setRepeat(2)
                             ,MobCategory.MISC)
                     .sized(1f,1f)
@@ -215,7 +215,7 @@ public class InitProjectiles {
             PROJECTILES.register("mega_blaster", () ->
                     EntityType.Builder.<ProjectileDefault>of(
                             (type, level) -> new ProjectileLaserDefault(type, level)
-                                    .setParticle(InitItems.CHIP_MEGA_BLASTER.get())
+                                    .setParticle(TDItems.CHIP_MEGA_BLASTER.get())
                                     .setBright()
                                     .addOnHitEffects(new ProjectilePotionOwnerEffect(MobEffects.MOVEMENT_SPEED, 100))
                             , MobCategory.MISC)
@@ -284,7 +284,7 @@ public class InitProjectiles {
             PROJECTILES.register("deadly_sting", () ->
                     EntityType.Builder.<ProjectileDefault>of(
                             (type, level) -> new ProjectileDefault(type,level)
-                                    .setParticle(InitItems.CHIP_DEADLY_STING.get())
+                                    .setParticle(TDItems.CHIP_DEADLY_STING.get())
                                     .addOnHitEffects(new ProjectilePotionEffect(MobEffects.POISON, 100))
                             ,MobCategory.MISC)
                     .sized(0.7f,0.7f)
@@ -320,7 +320,7 @@ public class InitProjectiles {
             PROJECTILES.register("petit_twister", () ->
                     EntityType.Builder.<ProjectileDefault>of(
                             (type, level) -> new ProjectileDefault(type,level)
-                                    .setParticle(InitItems.CHIP_PETIT_TWISTER.get())
+                                    .setParticle(TDItems.CHIP_PETIT_TWISTER.get())
                                     .addOnHitEffects(new ProjectileEffectKnockUp())
                             ,MobCategory.MISC)
                     .sized(0.7f,0.7f)
@@ -330,7 +330,7 @@ public class InitProjectiles {
             PROJECTILES.register("mach_tornado", () ->
                     EntityType.Builder.<ProjectileDefault>of(
                                     (type, level) -> new ProjectileUnderTarget(type,level)
-                                            .setParticle(InitItems.CHIP_MACH_TORNADO.get())
+                                            .setParticle(TDItems.CHIP_MACH_TORNADO.get())
                                             .addOnHitEffects(new ProjectileEffectKnockUp())
                                             .addOnHitEffects(new ProjectileEffectFire(5))
                                     ,MobCategory.MISC)
@@ -343,7 +343,7 @@ public class InitProjectiles {
                     EntityType.Builder.<ProjectileDefault>of(
                             (type, level) -> new ProjectileDefault(type,level)
                                     .setBright()
-                                    .setParticle(InitItems.BLACK_DIGITRON.get())
+                                    .setParticle(TDItems.BLACK_DIGITRON.get())
                                     .addOnHitEffects(new ProjectileEffectFire(3))
                                     .setDoppelgangerAttack()
                             ,MobCategory.MISC)
@@ -354,7 +354,7 @@ public class InitProjectiles {
             PROJECTILES.register("death_claw", () ->
                     EntityType.Builder.<ProjectileDefault>of(
                             (type, level) -> new ProjectileDefault(type,level)
-                                    .setParticle(InitItems.BLACK_DIGITRON.get())
+                                    .setParticle(TDItems.BLACK_DIGITRON.get())
                                     .setBright()
                             ,MobCategory.MISC)
                     .sized(1f,1f)
@@ -366,7 +366,7 @@ public class InitProjectiles {
                             (type, level) -> new ProjectileParticleStreamDefault(type,level)
                                     .setStreams(5)
                                     .setRange(6.5f)
-                                    .setParticle(InitItems.CHIP_POISON_BREATH.get())
+                                    .setParticle(TDItems.CHIP_POISON_BREATH.get())
                                     .setDoppelgangerAttack()
                                     .addOnHitEffects(new ProjectilePotionEffect(MobEffects.POISON, 100))
                             ,MobCategory.MISC)
@@ -459,7 +459,7 @@ public class InitProjectiles {
             PROJECTILES.register("crystal_rain", () ->
                     EntityType.Builder.<ProjectileSkyFallingDefault>of(
                                     (type, level) -> (ProjectileSkyFallingDefault) new ProjectileSkyFallingDefault(type,level)
-                                            .setParticle(InitItems.CHIP_CRYSTAL_RAIN.get())
+                                            .setParticle(TDItems.CHIP_CRYSTAL_RAIN.get())
                                             .setBright()
                                             .setParticleRadius(2d)
                                     , MobCategory.MISC)
