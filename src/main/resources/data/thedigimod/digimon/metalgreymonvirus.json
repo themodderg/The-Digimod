@@ -1,4 +1,6 @@
 {
+  "has_emissive_texture" : true,
+
   "diet": "carnivore",
 
   "xps": [

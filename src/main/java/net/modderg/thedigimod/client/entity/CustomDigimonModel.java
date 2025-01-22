@@ -1,5 +1,7 @@
 package net.modderg.thedigimod.client.entity;
 
+import ca.weblite.objc.Client;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -30,6 +32,13 @@ public class CustomDigimonModel<D extends CustomDigimon> extends GeoModel<Custom
     @Override
     public ResourceLocation getAnimationResource(CustomDigimon digimon) {
         return new ResourceLocation(TheDigiMod.MOD_ID, "animations/" + digimon.animFileName + ".json");
+    }
+
+    public ResourceLocation getEmissiveTexture(CustomDigimon digimon) {
+        if(digimon.isEmissive)
+            return new ResourceLocation(TheDigiMod.MOD_ID,
+                    "textures/entities/" + digimon.getLowerCaseSpecies() + "_emissive.png");
+        return null;
     }
 
 

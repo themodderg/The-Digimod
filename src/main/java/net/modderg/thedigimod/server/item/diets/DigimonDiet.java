@@ -24,12 +24,12 @@ public class DigimonDiet {
 
     public Pair<Integer, Integer> getCaloriesAndHeal(ItemStack itemStack){
         if(itemStack.equals(maxTierFood))
-            return new Pair<>(120, 60);
+            return new Pair<>(200, 60);
         else if(itemStack.equals(highTierFood))
-            return new Pair<>(50, 25);
+            return new Pair<>(100, 25);
         else if(itemStack.equals(midTierFood))
-            return new Pair<>(20, 10);
+            return new Pair<>(50, 10);
         else
-            return new Pair<>(10, 5);
+            return new Pair<>(25, 5);
     }
 }

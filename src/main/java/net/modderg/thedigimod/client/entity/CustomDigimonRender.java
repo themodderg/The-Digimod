@@ -1,6 +1,5 @@
 package net.modderg.thedigimod.client.entity;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -8,32 +7,33 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
+import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
-import java.awt.*;
 
-
-public class CustomDigimonRender<D extends CustomDigimon> extends GeoEntityRenderer<CustomDigimon> {
+public class CustomDigimonRender extends GeoEntityRenderer<CustomDigimon> {
     protected Style XpStyle = Style.EMPTY;
 
     public CustomDigimonRender(EntityRendererProvider.Context renderManager) {
         super(renderManager, new CustomDigimonModel<>());
     }
 
+    private final AutoGlowingGeoLayer<CustomDigimon> glowingLayer = new AutoGlowingGeoLayer<>(this);
+
     @Override
-    public void render(@NotNull CustomDigimon entity, float entityYaw, float partialTicks, PoseStack stack, MultiBufferSource bufferIn, int packedLightIn) {
+    public void render(@NotNull CustomDigimon entity, float entityYaw, float partialTicks, @NotNull PoseStack stack, @NotNull MultiBufferSource bufferIn, int packedLightIn) {
+
+        if (entity.isEmissive && !this.renderLayers.getRenderLayers().contains(glowingLayer))
+            this.addRenderLayer(glowingLayer);
 
         if(this.shadowRadius == 0)
             this.shadowRadius = (float) entity.getBoundingBox().getXsize()/2;
@@ -60,7 +60,7 @@ public class CustomDigimonRender<D extends CustomDigimon> extends GeoEntityRende
         var renderNameTagEvent = new net.minecraftforge.client.event.RenderNameTagEvent(entity, entity.getDisplayName(), this, stack, bufferIn, packedLightIn, partialTicks);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(renderNameTagEvent);
 
-        MutableComponent mp = MutableComponent.create(Component.literal(xpBarMath( entity.getNeededXp(), entity.getLevelXp(), 30)).getContents());
+        MutableComponent mp = MutableComponent.create(Component.literal(xpBarMath( entity.getNeededXp(), entity.getLevelXp())).getContents());
         mp.setStyle(XpStyle.withColor(TextColor.fromRgb(11534335)));
 
         MutableComponent mp2 = entity.moodManager.getMoodComponent();
@@ -79,15 +79,15 @@ public class CustomDigimonRender<D extends CustomDigimon> extends GeoEntityRende
         }
     }
 
-    protected String xpBarMath(int max, int current, int size){
+    protected String xpBarMath(int max, int current){
         StringBuilder sb = new StringBuilder();
-        int percentage = (size*(100*current/max))/100;
+        int percentage = (30 *(100*current/max))/100;
         int i = 0;
         while(i < percentage){
             sb.append("|");
             i++;
         }
-        while(i < size){
+        while(i < 30){
             sb.append("·");
             i++;
         }

@@ -23,6 +23,9 @@ public class DigimonJsonDataManager {
 
             JsonObject json = jsonElement.getAsJsonObject();
 
+            if(json.has("has_emissive_texture"))
+                digimon.isEmissive = json.getAsJsonPrimitive("has_emissive_texture").getAsBoolean();
+
             if(json.has("xps")){
 
                 JsonArray array = json.getAsJsonArray("xps");

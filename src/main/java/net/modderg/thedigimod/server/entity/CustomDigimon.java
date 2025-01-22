@@ -86,6 +86,8 @@ import static net.modderg.thedigimod.server.ModCommonConfigs.*;
 
 public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteerable, RangedAttackMob, MenuProvider {
 
+    public boolean isEmissive = false;
+
     public MoodManager moodManager = new MoodManager(this);
 
     public ParticleManager particleManager = new ParticleManager();
@@ -643,7 +645,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
     public void eatItemAnim(ItemStack itemStack){
         particleManager.spawnItemParticles(itemStack, 16, this);
-        itemStack.shrink(1);
+
         this.playSound(itemStack.getItem().getEatingSound(), 0.20F, 1.0F);
 
         if (this.level() instanceof ServerLevel)
@@ -1010,7 +1012,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         } else if (isEdible)
             eatItem(item, 1, 1);
 
-        return isDietItem;
+        return isDietItem || isEdible;
     }
 
     public void getInPlayerHead(Entity player){

@@ -25,6 +25,7 @@ public class DigivicesItems {
         vicesMap = List.of(
                 VITALBRACELET,
                 DIGIVICE,
+                DIGIVICE2020,
                 VPET,
                 DIGIVICE_IC,
                 DIGIVICE_BURST,
@@ -35,6 +36,7 @@ public class DigivicesItems {
 
     public static final RegistryObject<DigiviceItem> VITALBRACELET = DIGIVICES.register("vitalbracelet", () -> new DigiviceItem(new Item.Properties().stacksTo(1), 0x7AB9F4));
     public static final RegistryObject<DigiviceItem> DIGIVICE = DIGIVICES.register("digivice", () -> new DigiviceItem(new Item.Properties().stacksTo(1), 0XCDF8FF));
+    public static final RegistryObject<DigiviceItem> DIGIVICE2020 = DIGIVICES.register("digivice2020", () -> new DigiviceItem(new Item.Properties().stacksTo(1), 0x7AB9F4));
     public static final RegistryObject<DigiviceItem> VPET = DIGIVICES.register("vpet", () -> new DigiviceItem(new Item.Properties().stacksTo(1), 0XFD6363));
     public static final RegistryObject<DigiviceItem> DIGIVICE_IC = DIGIVICES.register("digivice_ic", () -> new DigiviceItem(new Item.Properties().stacksTo(1), 0XFFA65D));
     public static final RegistryObject<DigiviceItem> DIGIVICE_BURST = DIGIVICES.register("digivice_burst", () -> new DigiviceItem(new Item.Properties().stacksTo(1), 0XFFA65D));
