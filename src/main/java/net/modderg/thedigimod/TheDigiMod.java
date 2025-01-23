@@ -116,8 +116,20 @@ public class TheDigiMod {
             event.accept(TDItems.DIGIMON_CARD);
             event.accept(TDItems.DIGIMON_BLUE_CARD);
 
-            for(RegistryObject<Item> item : BabyDigimonItems.babiesMap.values())
-                event.accept(item.get());
+            event.accept(BabyDigimonItems.BOTAMON);
+            event.accept(BabyDigimonItems.CHICOMON);
+            event.accept(BabyDigimonItems.JYARIMON);
+            event.accept(BabyDigimonItems.PETITMON);
+            event.accept(BabyDigimonItems.DATIRIMON);
+            event.accept(BabyDigimonItems.PUYOMON);
+            event.accept(BabyDigimonItems.CONOMON);
+            event.accept(BabyDigimonItems.POYOMON);
+            event.accept(BabyDigimonItems.BUBBMON);
+            event.accept(BabyDigimonItems.PUNIMON);
+            event.accept(BabyDigimonItems.DOKIMON);
+            event.accept(BabyDigimonItems.NYOKIMON);
+            event.accept(BabyDigimonItems.KIIMON);
+            event.accept(BabyDigimonItems.SUNAMON);
 
             event.accept(TDItems.DIGI_MEAT_ROTTEN);
             event.accept(TDItems.DIGI_MEAT);

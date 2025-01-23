@@ -186,13 +186,22 @@ public class InitDigimons {
                     .sized(0.9f, 0.9f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "koromon").toString()));
 
+    public static final RegistryObject<EntityType<CustomDigimon>> PAGUMON = DIGIMONS.register("pagumon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
+                                    .setDefaultSpMove("bullet")
+                                    .setBabyDrops(BabyDigimonItems.BOTAMON)
+                                    .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(0.9f, 0.9f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "pagumon").toString()));
+
     public static final RegistryObject<EntityType<CustomDigimon>> CHIBIMON = DIGIMONS.register("chibimon",
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
                                     .setDefaultSpMove("bullet")
                                     .setBabyDrops(BabyDigimonItems.CHICOMON)
                                     .setAnimations("idle5", "sit7", "walk7", null, "attack8", null)
                             , MobCategory.CREATURE)
-                    .sized(0.9f, 0.9f)
+                    .sized(0.9f, 1.2f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "chibimon").toString()));
 
     public static final RegistryObject<EntityType<CustomDigimon>> MOCHIMON = DIGIMONS.register("mochimon",
@@ -340,6 +349,17 @@ public class InitDigimons {
                                     .setBabyDrops(BabyDigimonItems.BOTAMON)
                                     .setAnimations("idle11", "sit3", "walk5", null, null, "attack13")
                                     .setDigitronEvo("agumonblack")
+                            , MobCategory.CREATURE)
+                    .sized(0.75f, 1.5f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "agumon").toString()));
+
+    public static final RegistryObject<EntityType<CustomDigimon>> TYUMON = DIGIMONS.register("tyumon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
+                                    .setDefaultSpMove("poop_throw")
+                                    .setEvoStage(2)
+                                    .setBabyDrops(BabyDigimonItems.BOTAMON)
+                                    .setAnimations("idle10", null, "walk12", null, "attack8", "shoot5")
+                                    .setDigitronEvo("tyumon")
                             , MobCategory.CREATURE)
                     .sized(0.75f, 1.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "agumon").toString()));

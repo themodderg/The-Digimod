@@ -28,7 +28,7 @@ public class DigiviceScreenCommands {
         renderCommandWanderButton(screen, target);
         renderCommandWorkButton(screen, target);
         renderCommandInventoryButton(screen, target);
-        if(target != null){
+        if(target instanceof CustomDigimon){
             renderCommandMemoryButton(screen, target);
             renderCommandLineButton(screen, target);
         }
