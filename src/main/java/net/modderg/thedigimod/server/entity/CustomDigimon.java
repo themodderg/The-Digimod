@@ -640,6 +640,8 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         if(canHeal())
             this.heal(heal);
 
+        itemStack.shrink(1);
+
         eatItemAnim(itemStack);
     }
 

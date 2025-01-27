@@ -47,6 +47,16 @@ public class InitDigimons {
                     .sized(0.8f, 0.8f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "botamon").toString()));
 
+    public static final RegistryObject<EntityType<CustomDigimon>> ZURUMON = DIGIMONS.register("zurumon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
+                                    .setDefaultSpMove("bullet")
+                                    .setEvoStage(0)
+                                    .setBabyDrops(BabyDigimonItems.ZURUMON)
+                                    .setAnimations("idle6", "sit7", "walk8", null, "attack2", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(0.8f, 0.8f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "zurumon").toString()));
+
     public static final RegistryObject<EntityType<CustomDigimon>> CHICOMON = DIGIMONS.register("chicomon",
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
                                     .setDefaultSpMove("bullet")

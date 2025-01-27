@@ -1,0 +1,14 @@
+{
+  "diet": "baby",
+
+  "evolutions": {
+    "pagumon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    }
+  },
+  "xps": [
+    7
+  ]
+}

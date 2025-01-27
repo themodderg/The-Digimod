@@ -129,6 +129,7 @@ public class TheDigiMod {
             event.accept(BabyDigimonItems.DOKIMON);
             event.accept(BabyDigimonItems.NYOKIMON);
             event.accept(BabyDigimonItems.KIIMON);
+            event.accept(BabyDigimonItems.ZURUMON);
             event.accept(BabyDigimonItems.SUNAMON);
 
             event.accept(TDItems.DIGI_MEAT_ROTTEN);

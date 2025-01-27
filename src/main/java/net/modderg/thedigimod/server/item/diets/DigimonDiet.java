@@ -19,15 +19,15 @@ public class DigimonDiet {
     }
 
     public boolean isPartOfDiet(ItemStack itemStack){
-        return itemStack.equals(maxTierFood) || itemStack.equals(highTierFood) || itemStack.equals(midTierFood) || itemStack.equals(lowTierFood);
+        return itemStack.is(maxTierFood.getItem()) || itemStack.is(highTierFood.getItem()) || itemStack.is(midTierFood.getItem()) || itemStack.is(lowTierFood.getItem());
     }
 
     public Pair<Integer, Integer> getCaloriesAndHeal(ItemStack itemStack){
-        if(itemStack.equals(maxTierFood))
+        if(itemStack.is(maxTierFood.getItem()))
             return new Pair<>(200, 60);
-        else if(itemStack.equals(highTierFood))
+        else if(itemStack.is(highTierFood.getItem()))
             return new Pair<>(100, 25);
-        else if(itemStack.equals(midTierFood))
+        else if(itemStack.is(midTierFood.getItem()))
             return new Pair<>(50, 10);
         else
             return new Pair<>(25, 5);
