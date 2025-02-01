@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 @SuppressWarnings({"unused","SpellCheckingInspection"})
-public class InitDigimons {
+public class TDEntities {
 
     public static void register(IEventBus bus) {
         DIGIMONS.register(bus);
@@ -199,7 +199,7 @@ public class InitDigimons {
     public static final RegistryObject<EntityType<CustomDigimon>> PAGUMON = DIGIMONS.register("pagumon",
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
                                     .setDefaultSpMove("bullet")
-                                    .setBabyDrops(BabyDigimonItems.BOTAMON)
+                                    .setBabyDrops(BabyDigimonItems.ZURUMON)
                                     .setAnimations("idle6", "sit7", "walk4", null, "attack2", "shoot4")
                             , MobCategory.CREATURE)
                     .sized(0.9f, 0.9f)
@@ -341,6 +341,16 @@ public class InitDigimons {
                     .sized(1f, 1.7f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "numemon").toString()));
 
+    public static final RegistryObject<EntityType<CustomDigimon>> RAREMON = DIGIMONS.register("raremon",
+            () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
+                                    .setDefaultSpMove("poop_throw")
+                                    .setEvoStage(3)
+                                    .setBabyDrops(BabyDigimonItems.ZURUMON)
+                                    .setAnimations("idle6", "sit2", "walk8", null, "attack14", "shoot4")
+                            , MobCategory.CREATURE)
+                    .sized(1f, 2f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "raremon").toString()));
+
     public static final RegistryObject<EntityType<CustomDigimon>> KARATUKINUMEMON = DIGIMONS.register("karatukinumemon",
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomSwimmerDigimon(type, world)
                                     .setDefaultSpMove("poop_throw")
@@ -367,7 +377,7 @@ public class InitDigimons {
             () -> EntityType.Builder.<CustomDigimon>of((type, world) -> new CustomDigimon(type, world)
                                     .setDefaultSpMove("poop_throw")
                                     .setEvoStage(2)
-                                    .setBabyDrops(BabyDigimonItems.BOTAMON)
+                                    .setBabyDrops(BabyDigimonItems.ZURUMON)
                                     .setAnimations("idle10", null, "walk12", null, "attack8", "shoot5")
                                     .setDigitronEvo("tyumon")
                             , MobCategory.CREATURE)

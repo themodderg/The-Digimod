@@ -535,7 +535,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         if(condition == null)
             return null;
 
-        RegistryObject<EntityType<?>> evoName = InitDigimons.digimonMap.get(condition.getEvolution());
+        RegistryObject<EntityType<?>> evoName = TDEntities.digimonMap.get(condition.getEvolution());
         return ((CustomDigimon) Objects.requireNonNull(evoName.get().create(this.level()))).setRank(condition.getRank());
     }
 
@@ -545,7 +545,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         if (preEvos.length == 0)
             return;
 
-        CustomDigimon preEvo = (CustomDigimon) InitDigimons.digimonMap.get(preEvos[preEvos.length-1]).get().create(this.level());
+        CustomDigimon preEvo = (CustomDigimon) TDEntities.digimonMap.get(preEvos[preEvos.length-1]).get().create(this.level());
 
         assert preEvo != null;
         preEvo.copyOtherDigi(this);

@@ -5,7 +5,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
 
-import static net.modderg.thedigimod.server.entity.InitDigimons.*;
+import static net.modderg.thedigimod.server.entity.TDEntities.*;
 
 
 public class GroupsDigimon {

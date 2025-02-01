@@ -4,7 +4,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -23,7 +22,7 @@ import net.modderg.thedigimod.server.block.BlocksInit;
 import net.modderg.thedigimod.client.ModClientConfigs;
 import net.modderg.thedigimod.server.ModCommonConfigs;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
-import net.modderg.thedigimod.server.entity.InitDigimons;
+import net.modderg.thedigimod.server.entity.TDEntities;
 import net.modderg.thedigimod.client.gui.inventory.InitMenu;
 import net.modderg.thedigimod.server.events.EventsBus;
 import net.modderg.thedigimod.server.goods.AbstractTrainingGood;
@@ -68,7 +67,7 @@ public class TheDigiMod {
 
         InitGoods.register(bus);
 
-        InitDigimons.register(bus);
+        TDEntities.register(bus);
 
         DMBiomeModifier.BIOME_MODIFIERS.register(bus);
 
@@ -96,7 +95,7 @@ public class TheDigiMod {
 
     private void setAttributes(final EntityAttributeCreationEvent event) {
 
-        InitDigimons.DIGIMONS.getEntries()
+        TDEntities.DIGIMONS.getEntries()
                 .forEach(digimon -> event.put((EntityType<? extends LivingEntity>) digimon.get(),
                         CustomDigimon.setCustomAttributes().build()));
 

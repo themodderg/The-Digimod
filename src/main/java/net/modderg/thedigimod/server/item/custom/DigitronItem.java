@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
-import net.modderg.thedigimod.server.entity.InitDigimons;
+import net.modderg.thedigimod.server.entity.TDEntities;
 import net.modderg.thedigimod.server.sound.DigiSounds;
 
 public class DigitronItem extends EvolutionTriggerItem{
@@ -20,7 +20,7 @@ public class DigitronItem extends EvolutionTriggerItem{
     @Override
     public InteractionResult interactLivingEntity(ItemStack item, Player player, LivingEntity entity, InteractionHand hand) {
         if(entity instanceof CustomDigimon cd && cd.getOwner() != null && cd.isOwnedBy(player) && cd.digitronEvo != null){
-            CustomDigimon evoD = (CustomDigimon) InitDigimons.digimonMap.get(cd.digitronEvo).get().create(cd.level());
+            CustomDigimon evoD = (CustomDigimon) TDEntities.digimonMap.get(cd.digitronEvo).get().create(cd.level());
             evoD.copyOtherDigiAndData(cd);
             evoD.setRank(cd.getRank());
             entity.level().addFreshEntity(evoD);

@@ -11,7 +11,7 @@ import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.server.entity.CustomDigimon;
-import net.modderg.thedigimod.server.entity.InitDigimons;
+import net.modderg.thedigimod.server.entity.TDEntities;
 import net.modderg.thedigimod.server.goods.AbstractTrainingGood;
 import net.modderg.thedigimod.server.goods.InitGoods;
 import net.modderg.thedigimod.server.events.EventsBus.*;
@@ -22,16 +22,16 @@ public class EventsModBus {
     @SubscribeEvent
     public static void onSpawnPlacementRegister(SpawnPlacementRegisterEvent event) {
 
-        for (RegistryObject<EntityType<?>> dig : InitDigimons.DIGIMONS.getEntries()) {
+        for (RegistryObject<EntityType<?>> dig : TDEntities.DIGIMONS.getEntries()) {
 
             EntityType<CustomDigimon> digimon = (EntityType<CustomDigimon>) dig.get();
 
-            boolean wuter = digimon.equals(InitDigimons.OCTOMON.get())||
-                    digimon.equals(InitDigimons.PUYOMON.get())||
-                    digimon.equals(InitDigimons.PUYOYOMON.get())||
-                    digimon.equals(InitDigimons.GESOMON.get())||
-                    digimon.equals(InitDigimons.KARATUKINUMEMON.get())||
-                    digimon.equals(InitDigimons.ARCHELOMON.get());
+            boolean wuter = digimon.equals(TDEntities.OCTOMON.get())||
+                    digimon.equals(TDEntities.PUYOMON.get())||
+                    digimon.equals(TDEntities.PUYOYOMON.get())||
+                    digimon.equals(TDEntities.GESOMON.get())||
+                    digimon.equals(TDEntities.KARATUKINUMEMON.get())||
+                    digimon.equals(TDEntities.ARCHELOMON.get());
 
             SpawnPlacements.Type placement = wuter? SpawnPlacements.Type.NO_RESTRICTIONS : SpawnPlacements.Type.ON_GROUND;
 

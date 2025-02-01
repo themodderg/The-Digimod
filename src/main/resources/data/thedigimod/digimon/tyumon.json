@@ -4,5 +4,49 @@
 
   "xps": [
     6
-  ]
+  ],
+  "evolutions": {
+    "numemon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    },
+    "namakemon": {
+      "conditions": {
+        "always_can": "false",
+        "mood": "Meh",
+        "xp": [
+          "6:50",
+          "5:50"
+        ]
+      }
+    },
+    "raremon": {
+      "conditions": {
+        "always_can": "false",
+        "mood": "Meh",
+        "xp": [
+          "6:100"
+        ]
+      }
+    },
+    "karatukinumemon": {
+      "conditions": {
+        "always_can": "false",
+        "mood": "Meh",
+        "xp": [
+          "4:100"
+        ]
+      }
+    },
+    "roachmon": {
+      "conditions": {
+        "always_can": "false",
+        "mood": "Meh",
+        "xp": [
+          "2:100"
+        ]
+      }
+    }
+  }
 }
