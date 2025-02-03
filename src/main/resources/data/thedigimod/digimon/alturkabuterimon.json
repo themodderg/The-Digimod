@@ -1,9 +1,9 @@
 {
-  "has_emissive_texture" : true,
-
+  "has_emissive_texture": true,
   "diet": "bug",
   "profession": "lumberjack",
   "xps": [
     2
-  ]
+  ],
+  "evo_stage": 4
 }

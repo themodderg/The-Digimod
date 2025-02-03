@@ -1,6 +1,5 @@
 {
   "diet": "bug",
-
   "evolutions": {
     "alturkabuterimon": {
       "conditions": {
@@ -29,5 +28,6 @@
   },
   "xps": [
     2
-  ]
+  ],
+  "evo_stage": 3
 }

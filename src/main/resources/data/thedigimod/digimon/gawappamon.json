@@ -1,6 +1,5 @@
 {
   "diet": "seafood",
-
   "profession": "farmer",
   "evolutions": {
     "shawujinmon": {
@@ -20,5 +19,6 @@
   },
   "xps": [
     3
-  ]
+  ],
+  "evo_stage": 3
 }

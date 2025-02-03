@@ -1,6 +1,5 @@
 {
   "diet": "scrap",
-
   "evolutions": {
     "saggitarimon": {
       "conditions": {
@@ -20,5 +19,6 @@
   "xps": [
     5,
     0
-  ]
+  ],
+  "evo_stage": 3
 }

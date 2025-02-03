@@ -1,6 +1,5 @@
 {
-  "has_emissive_texture" : true,
-
+  "has_emissive_texture": true,
   "profession": "miner",
   "evolutions": {
     "marinedevimon": {
@@ -20,5 +19,6 @@
   "xps": [
     7,
     3
-  ]
+  ],
+  "evo_stage": 3
 }

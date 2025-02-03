@@ -1,6 +1,5 @@
 {
   "diet": "baby",
-
   "evolutions": {
     "impmon": {
       "conditions": {
@@ -10,5 +9,6 @@
   },
   "xps": [
     7
-  ]
+  ],
+  "evo_stage": 1
 }

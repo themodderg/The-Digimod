@@ -1,9 +1,9 @@
 {
   "diet": "carnivore",
-
   "profession": "miner",
   "xps": [
     0,
     2
-  ]
+  ],
+  "evo_stage": 4
 }

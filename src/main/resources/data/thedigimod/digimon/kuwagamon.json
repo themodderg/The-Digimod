@@ -1,6 +1,5 @@
 {
   "diet": "bug",
-
   "evolutions": {
     "okuwamon": {
       "conditions": {
@@ -18,5 +17,6 @@
   },
   "xps": [
     2
-  ]
+  ],
+  "evo_stage": 3
 }

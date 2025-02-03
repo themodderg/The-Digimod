@@ -156,6 +156,7 @@ public class DigiviceScreenCommands {
     private static final ResourceLocation MEMORYBUTTON =new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/button_memory.png");
     public static void renderCommandMemoryButton(DigiviceScreen screen, Entity cd) {
 
+
         ImageButton attButton = new CommandImageButton(2, 46, 20, 20, 0, 0, 0, MEMORYBUTTON, 20, 20,
                 (button) -> {
                     PacketInit.sendToServer(new CToSMemorySpawnCommandPacket(cd.getId()));

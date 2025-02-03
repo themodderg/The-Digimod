@@ -1,6 +1,5 @@
 {
   "diet": "carnivore",
-
   "evolutions": {
     "metalgreymonvirus": {
       "conditions": {
@@ -20,5 +19,6 @@
   "xps": [
     7,
     0
-  ]
+  ],
+  "evo_stage": 3
 }

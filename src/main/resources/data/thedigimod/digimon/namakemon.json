@@ -1,6 +1,5 @@
 {
   "diet": "poop",
-
   "profession": "farmer",
   "evolutions": {
     "monzaemon": {
@@ -16,6 +15,12 @@
     }
   },
   "xps": [
-    1
-  ]
+    1,
+    9
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.0,
+    "height": 2.5
+  }
 }

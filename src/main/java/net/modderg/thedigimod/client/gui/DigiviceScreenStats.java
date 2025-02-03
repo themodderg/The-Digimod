@@ -44,8 +44,8 @@ public class DigiviceScreenStats {
 
 
     private static void renderDigimonDataInfo(GuiGraphics guiGraphics, CustomDigimon cd){
-        guiGraphics.blit(DATA_GUI,guiGraphics.guiWidth()-95,guiGraphics.guiHeight()-104,0,0,95,104,
-                95,104);
+        guiGraphics.blit(DATA_GUI,guiGraphics.guiWidth()-95,guiGraphics.guiHeight()-115,0,0,95,115,
+                95,115);
 
         drawHUDRightStrings(guiGraphics, 95,0,
                 Component.literal("Dragon: " + cd.getSpecificGainedXps(0)).withStyle(style -> style.withColor(TextColor.fromRgb(0xD86D1C))),
@@ -56,7 +56,8 @@ public class DigiviceScreenStats {
                 Component.literal("Machine: " + cd.getSpecificGainedXps(5)).withStyle(style -> style.withColor(TextColor.fromRgb(0xAEB0B0))),
                 Component.literal("Earth: " + cd.getSpecificGainedXps(6)).withStyle(style -> style.withColor(TextColor.fromRgb(0xB57F68))),
                 Component.literal("Nightmare: " + cd.getSpecificGainedXps(7)).withStyle(style -> style.withColor(TextColor.fromRgb(0x9546CA))),
-                Component.literal("Holy: " + cd.getSpecificGainedXps(8)).withStyle(style -> style.withColor(TextColor.fromRgb(0xDED4CA)))
+                Component.literal("Holy: " + cd.getSpecificGainedXps(8)).withStyle(style -> style.withColor(TextColor.fromRgb(0xDED4CA))),
+                Component.literal("Poop: " + cd.getSpecificGainedXps(9)).withStyle(style -> style.withColor(TextColor.fromRgb(0xCA4CB5)))
         );
     }
 
@@ -119,7 +120,7 @@ public class DigiviceScreenStats {
         IntStream.range(0, cd.getXpDrop().length).forEach(i->
                 digitalBlit(graphics,"item/"+ getXpItem(cd.getXpDrop()[i]) + ".png", screenWidth-26,screenHeight-74 + 22*i,20,20));
 
-        int iconX = screenWidth-49 - 24*evoRowCols, iconY = screenHeight-49;
+        int iconX = screenWidth-49 - 24*evoRowCols, iconY = screenHeight-50;
         digitalBlit(graphics,"icons/"+ cd.getLowerCaseSpecies()+".png",
                 iconX ,iconY,20,20);
 
@@ -134,7 +135,7 @@ public class DigiviceScreenStats {
             graphics.renderTooltip(Minecraft.getInstance().font, new ItemStack(TDItems.itemMap.get("chip_"+ cd.getSpMoveName()).get()), x, y);
         else
             digitalBlit(graphics,"icons/rank_"+ cd.getRank()+".png",
-                    iconX+14,iconY-6,8,9);
+                    iconX+13,iconY-6,8,9);
 
         int foodX = edgeX+8, foodY = screenHeight -84;
         boolean mouseOnFoodX = x>= foodX && foodX+16 >=x;
@@ -240,7 +241,8 @@ public class DigiviceScreenStats {
             case 5 -> "machine_data";
             case 6 -> "earth_data";
             case 7 -> "nightmare_data";
-            default -> "holy_data";
+            case 8 -> "holy_data";
+            default -> "poop_data";
         };
     }
 

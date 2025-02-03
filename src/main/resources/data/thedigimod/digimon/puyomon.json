@@ -1,7 +1,6 @@
 {
-  "has_emissive_texture" : true,
+  "has_emissive_texture": true,
   "diet": "baby",
-
   "evolutions": {
     "puyoyomon": {
       "conditions": {
@@ -11,5 +10,6 @@
   },
   "xps": [
     3
-  ]
+  ],
+  "evo_stage": 0
 }

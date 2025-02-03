@@ -1,6 +1,5 @@
 {
   "diet": "baby",
-
   "evolutions": {
     "goromon": {
       "conditions": {
@@ -10,5 +9,6 @@
   },
   "xps": [
     6
-  ]
+  ],
+  "evo_stage": 0
 }

@@ -1,6 +1,5 @@
 {
   "diet": "carnivore",
-
   "evolutions": {
     "groundramon": {
       "conditions": {
@@ -19,5 +18,6 @@
   "xps": [
     6,
     0
-  ]
+  ],
+  "evo_stage": 3
 }

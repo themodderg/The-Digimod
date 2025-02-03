@@ -1,6 +1,5 @@
 {
   "diet": "baby",
-
   "evolutions": {
     "mochimon": {
       "conditions": {
@@ -10,5 +9,6 @@
   },
   "xps": [
     2
-  ]
+  ],
+  "evo_stage": 0
 }

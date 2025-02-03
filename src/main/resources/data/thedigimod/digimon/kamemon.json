@@ -1,6 +1,5 @@
 {
   "diet": "seafood",
-
   "profession": "farmer",
   "evolutions": {
     "archelomon": {
@@ -44,5 +43,6 @@
   },
   "xps": [
     3
-  ]
+  ],
+  "evo_stage": 2
 }

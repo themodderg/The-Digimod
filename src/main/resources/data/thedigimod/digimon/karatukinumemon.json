@@ -1,6 +1,5 @@
 {
   "diet": "poop",
-
   "evolutions": {
     "monzaemon": {
       "conditions": {
@@ -15,6 +14,12 @@
     }
   },
   "xps": [
-    3
-  ]
+    3,
+    9
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.0,
+    "height": 1.7
+  }
 }

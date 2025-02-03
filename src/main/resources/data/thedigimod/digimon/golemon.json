@@ -1,6 +1,5 @@
 {
   "diet": "rock",
-
   "evolutions": {
     "gogmamon": {
       "conditions": {
@@ -18,5 +17,6 @@
   },
   "xps": [
     6
-  ]
+  ],
+  "evo_stage": 3
 }

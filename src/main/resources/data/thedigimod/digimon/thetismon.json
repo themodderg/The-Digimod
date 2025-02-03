@@ -1,9 +1,9 @@
 {
-  "has_emissive_texture" : true,
-
+  "has_emissive_texture": true,
   "profession": "tree_lover",
   "xps": [
     3
   ],
-  "diet":"seafood"
+  "diet": "seafood",
+  "evo_stage": 4
 }

@@ -1,6 +1,5 @@
 {
   "diet": "baby",
-
   "evolutions": {
     "bearmon": {
       "conditions": {
@@ -28,5 +27,6 @@
   },
   "xps": [
     1
-  ]
+  ],
+  "evo_stage": 1
 }

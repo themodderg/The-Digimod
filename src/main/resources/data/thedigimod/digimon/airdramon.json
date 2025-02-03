@@ -1,6 +1,5 @@
 {
   "diet": "carnivore",
-
   "evolutions": {
     "megadramon": {
       "conditions": {
@@ -33,5 +32,6 @@
   "xps": [
     0,
     4
-  ]
+  ],
+  "evo_stage": 3
 }

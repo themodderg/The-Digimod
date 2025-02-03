@@ -1,8 +1,8 @@
 {
-  "has_emissive_texture" : true,
-
+  "has_emissive_texture": true,
   "profession": "transporter",
   "xps": [
     7
-  ]
+  ],
+  "evo_stage": 3
 }

@@ -1,6 +1,5 @@
 {
   "diet": "carnivore",
-
   "profession": "lumberjack",
   "evolutions": {
     "growlmondata": {
@@ -56,5 +55,6 @@
   },
   "xps": [
     0
-  ]
+  ],
+  "evo_stage": 2
 }

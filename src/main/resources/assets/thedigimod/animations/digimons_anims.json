@@ -2155,14 +2155,13 @@
 		},
 		"walk8": {
 			"loop": true,
-			"animation_length": 2,
 			"bones": {
 				"entity": {
 					"rotation": {
 						"vector": [0, "math.cos(-40+query.anim_time*180)*5", 0]
 					},
 					"position": {
-						"vector": [0, 0, "-math.cos(-80+query.anim_time*180)*0.5"]
+						"vector": [0, 0.1, "-math.cos(-80+query.anim_time*180)*0.5"]
 					},
 					"scale": {
 						"vector": ["1-math.cos(query.anim_time*180)*0.0125", "1+math.cos(query.anim_time*180)*0.0125", "1-math.cos(query.anim_time*180)*0.0125"]
@@ -2233,12 +2232,18 @@
 				},
 				"arm2": {
 					"rotation": {
-						"vector": [0, "math.cos(-40+query.anim_time*180)*15", 0]
+						"vector": ["-4.5297+math.cos(query.anim_time*180)*5", 14.99952, 0.69028]
+					},
+					"position": {
+						"vector": [0, "-math.cos(-80+query.anim_time*180)*2.5 + 1", -1]
 					}
 				},
 				"arm": {
 					"rotation": {
-						"vector": [0, "math.cos(-40+query.anim_time*180 + 90)*15", 0]
+						"vector": ["-4.9185+math.cos(query.anim_time*180 + 90)*5", -22.42537, 1.31169]
+					},
+					"position": {
+						"vector": [0, "math.cos(-80+query.anim_time*180 + 90)*2.5 + 1", 1]
 					}
 				}
 			}
@@ -2943,6 +2948,46 @@
 				"entity": {
 					"rotation": {
 						"vector": ["math.cos(-120+query.anim_time*720)*2", 0, 0]
+					}
+				}
+			}
+		},
+		"walk14": {
+			"loop": true,
+			"bones": {
+				"body": {
+					"rotation": {
+						"vector": ["math.cos(query.anim_time * 720)*10 + 10", "math.cos(query.anim_time * 360)*2.5", "math.cos(query.anim_time * 360)"]
+					},
+					"position": {
+						"vector": ["math.max(-math.cos(query.anim_time * 720) + 0.25, 1) ", "math.cos(query.anim_time * 720)*3 + 3", "-math.cos(query.anim_time * 360)"]
+					},
+					"scale": {
+						"vector": [
+							"math.max(-math.cos(query.anim_time * 720) + 0.25, 1) ",
+							"-math.max(-math.cos(query.anim_time * 720) + 0.25, 1) + 2 ",
+							"math.max(-math.cos(query.anim_time * 720) + 0.25, 1) "
+						]
+					}
+				},
+				"ear": {
+					"rotation": {
+						"vector": [0, 0, "(math.cos(query.anim_time * 720 + 180) + 1) * 10"]
+					}
+				},
+				"ear2": {
+					"rotation": {
+						"vector": [0, 0, "-1 * (math.cos(query.anim_time * 720 + 180) + 1) * 10"]
+					}
+				},
+				"arm2": {
+					"rotation": {
+						"vector": [0, "math.cos(query.anim_time * 720)*15 + 10", "math.cos(query.anim_time * 720)*15 + 10"]
+					}
+				},
+				"arm": {
+					"rotation": {
+						"vector": [0, "-math.cos(query.anim_time * 720)*15 - 10", "-math.cos(query.anim_time * 720)*15 - 10"]
 					}
 				}
 			}

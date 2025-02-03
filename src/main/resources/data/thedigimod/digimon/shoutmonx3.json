@@ -1,9 +1,9 @@
 {
   "diet": "scrap",
-
   "profession": "miner",
   "xps": [
     5,
     0
-  ]
+  ],
+  "evo_stage": 4
 }

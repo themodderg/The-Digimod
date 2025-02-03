@@ -26,6 +26,9 @@ public class DigimonJsonDataManager {
             if(json.has("has_emissive_texture"))
                 digimon.isEmissive = json.getAsJsonPrimitive("has_emissive_texture").getAsBoolean();
 
+            if(json.has("evo_stage"))
+                digimon.setEvoStage(json.getAsJsonPrimitive("evo_stage").getAsInt());
+
             if(json.has("xps")){
 
                 JsonArray array = json.getAsJsonArray("xps");
@@ -66,6 +69,7 @@ public class DigimonJsonDataManager {
 
             if(json.has("diet"))
                 digimon.setDiet(DietInit.getDiet(json.getAsJsonPrimitive("diet").getAsString()));
+
             if(digimon.getDiet()==DietInit.CRAP_DIET)
                 digimon.goalSelector.addGoal(8, new EatShitGoal(digimon));
         }

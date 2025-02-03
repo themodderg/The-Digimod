@@ -1,6 +1,5 @@
 {
   "diet": "carnivore",
-
   "evolutions": {
     "aeroveedramon": {
       "conditions": {
@@ -17,5 +16,6 @@
   },
   "xps": [
     0
-  ]
+  ],
+  "evo_stage": 3
 }

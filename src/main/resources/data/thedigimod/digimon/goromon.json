@@ -1,8 +1,6 @@
 {
-  "has_emissive_texture" : true,
-
+  "has_emissive_texture": true,
   "diet": "baby",
-
   "evolutions": {
     "sunarizamon": {
       "conditions": {
@@ -12,5 +10,6 @@
   },
   "xps": [
     6
-  ]
+  ],
+  "evo_stage": 1
 }

@@ -1,6 +1,5 @@
 {
   "diet": "rock",
-
   "profession": "miner",
   "evolutions": {
     "tortamon": {
@@ -69,5 +68,6 @@
   },
   "xps": [
     6
-  ]
+  ],
+  "evo_stage": 2
 }

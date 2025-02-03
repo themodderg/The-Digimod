@@ -1,8 +1,6 @@
 {
-  "has_emissive_texture" : true,
-
+  "has_emissive_texture": true,
   "diet": "carnivore",
-
   "profession": "miner",
   "evolutions": {
     "cyberdramon": {
@@ -21,6 +19,8 @@
     }
   },
   "xps": [
-    7, 0
-  ]
+    7,
+    0
+  ],
+  "evo_stage": 3
 }

@@ -298,7 +298,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         }
     }
 
-    //dragon-0 beast-1 insectplant-2 aquan-3 wind-4 machine-5 earth-6 nightmare-7 holy-8
+    //dragon-0 beast-1 insectplant-2 aquan-3 wind-4 machine-5 earth-6 nightmare-7 holy-8 poop-9
     protected static final EntityDataAccessor<String> SPECIFICXPS = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.STRING);
 
     public void saveGainedXp(int s) {
@@ -326,6 +326,15 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
     public int getSpecificGainedXps(int i) {
         String[] ss = this.getGainedXps().split("-");
+
+        if(ss.length <= 9){
+            setGainedXps(getGainedXps() + "-0");
+            ss = this.getGainedXps().split("-");
+        } else if (ss[i].equals("")){
+            ss[i] = "0";
+            setGainedXps(String.join("-", ss));
+        }
+
         return Integer.parseInt(ss[i]);
     }
 
@@ -805,7 +814,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         this.entityData.define(CURRENTLEVEL, 1);
         this.entityData.define(LEVELXP, 0);
         this.entityData.define(EXPERIENCETOTAL, 0);
-        this.entityData.define(SPECIFICXPS, "0-0-0-0-0-0-0-0-0");
+        this.entityData.define(SPECIFICXPS, "0-0-0-0-0-0-0-0-0-0");
         this.entityData.define(MoodManager.MOODPOINTS, 249);
         this.entityData.define(ATTACK_STAT, 1);
         this.entityData.define(DEFENCE_STAT, 1);

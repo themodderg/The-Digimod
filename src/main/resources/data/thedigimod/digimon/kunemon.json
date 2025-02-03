@@ -1,6 +1,5 @@
 {
   "diet": "bug",
-
   "profession": "farmer",
   "evolutions": {
     "kuwagamon": {
@@ -33,5 +32,6 @@
   },
   "xps": [
     2
-  ]
+  ],
+  "evo_stage": 2
 }

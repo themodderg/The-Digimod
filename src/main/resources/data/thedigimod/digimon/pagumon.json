@@ -1,6 +1,5 @@
 {
   "diet": "baby",
-
   "evolutions": {
     "tyumon": {
       "conditions": {
@@ -8,8 +7,12 @@
       }
     }
   },
-
   "xps": [
     7
-  ]
+  ],
+  "evo_stage": 1,
+  "hitbox": {
+    "width": 0.9,
+    "height": 0.9
+  }
 }

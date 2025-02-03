@@ -1,6 +1,5 @@
 {
-  "has_emissive_texture" : true,
-
+  "has_emissive_texture": true,
   "evolutions": {
     "saggitarimon": {
       "conditions": {
@@ -19,5 +18,6 @@
   },
   "xps": [
     5
-  ]
+  ],
+  "evo_stage": 3
 }

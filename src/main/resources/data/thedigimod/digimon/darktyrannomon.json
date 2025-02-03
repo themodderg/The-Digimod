@@ -1,6 +1,5 @@
 {
   "diet": "carnivore",
-
   "evolutions": {
     "metaltyrannomon": {
       "conditions": {
@@ -43,5 +42,6 @@
   "xps": [
     7,
     0
-  ]
+  ],
+  "evo_stage": 3
 }

@@ -1,6 +1,5 @@
 {
   "diet": "seafood",
-
   "profession": "lumberjack",
   "evolutions": {
     "marinedevimon": {
@@ -20,5 +19,6 @@
   "xps": [
     7,
     3
-  ]
+  ],
+  "evo_stage": 3
 }

@@ -1,6 +1,5 @@
 {
   "diet": "scrap",
-
   "profession": "miner",
   "evolutions": {
     "mamemon": {
@@ -18,5 +17,6 @@
   },
   "xps": [
     5
-  ]
+  ],
+  "evo_stage": 3
 }

@@ -1,6 +1,5 @@
 {
   "diet": "bug",
-
   "profession": "tree_lover",
   "evolutions": {
     "okuwamon": {
@@ -19,5 +18,6 @@
   "xps": [
     2,
     5
-  ]
+  ],
+  "evo_stage": 3
 }

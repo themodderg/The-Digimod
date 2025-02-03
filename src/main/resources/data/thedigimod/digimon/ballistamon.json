@@ -1,6 +1,5 @@
 {
   "diet": "scrap",
-
   "profession": "miner",
   "evolutions": {
     "shoutmonx3": {
@@ -19,5 +18,6 @@
   "xps": [
     5,
     2
-  ]
+  ],
+  "evo_stage": 3
 }

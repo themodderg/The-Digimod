@@ -1,6 +1,5 @@
 {
   "diet": "carnivore",
-
   "evolutions": {
     "megalogrowlmondata": {
       "conditions": {
@@ -42,5 +41,6 @@
   },
   "xps": [
     0
-  ]
+  ],
+  "evo_stage": 3
 }

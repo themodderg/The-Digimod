@@ -1,6 +1,5 @@
 {
   "diet": "carnivore",
-
   "profession": "miner",
   "evolutions": {
     "veedramon": {
@@ -71,5 +70,6 @@
   },
   "xps": [
     0
-  ]
+  ],
+  "evo_stage": 2
 }

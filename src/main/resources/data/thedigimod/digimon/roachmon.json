@@ -1,6 +1,5 @@
 {
   "diet": "poop",
-
   "profession": "tree_lover",
   "evolutions": {
     "monzaemon": {
@@ -17,5 +16,6 @@
   },
   "xps": [
     2
-  ]
+  ],
+  "evo_stage": 3
 }

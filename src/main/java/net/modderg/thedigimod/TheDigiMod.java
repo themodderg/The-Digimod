@@ -240,6 +240,7 @@ public class TheDigiMod {
             event.accept(AdminItems.EARTH_DATA);
             event.accept(AdminItems.NIGHTMARE_DATA);
             event.accept(AdminItems.HOLY_DATA);
+            event.accept(AdminItems.POOP_DATA);
             event.accept(AdminItems.DRAGON_PACK);
             event.accept(AdminItems.BEAST_PACK);
             event.accept(AdminItems.PLANTINSECT_PACK);
@@ -249,6 +250,7 @@ public class TheDigiMod {
             event.accept(AdminItems.EARTH_PACK);
             event.accept(AdminItems.NIGHTMARE_PACK);
             event.accept(AdminItems.HOLY_PACK);
+            event.accept(AdminItems.POOP_PACK);
         }
     }
 

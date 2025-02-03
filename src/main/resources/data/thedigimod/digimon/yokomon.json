@@ -1,6 +1,5 @@
 {
   "diet": "baby",
-
   "evolutions": {
     "piyomon": {
       "conditions": {
@@ -10,5 +9,6 @@
   },
   "xps": [
     4
-  ]
+  ],
+  "evo_stage": 1
 }

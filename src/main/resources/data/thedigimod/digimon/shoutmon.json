@@ -1,6 +1,5 @@
 {
   "diet": "carnivore",
-
   "profession": "lumberjack",
   "evolutions": {
     "redveedramon": {
@@ -47,5 +46,6 @@
   },
   "xps": [
     0
-  ]
+  ],
+  "evo_stage": 2
 }

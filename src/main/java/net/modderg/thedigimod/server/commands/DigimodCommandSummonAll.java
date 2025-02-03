@@ -17,20 +17,16 @@ public class DigimodCommandSummonAll {
         ServerPlayer player = source.getPlayerOrException();
         Level level = player.level();
 
-        if(level instanceof ServerLevel world){
+        if(level instanceof ServerLevel world)
             for (EntityType<?> entityType : ForgeRegistries.ENTITY_TYPES.getValues()) {
-
                 String namespace = ForgeRegistries.ENTITY_TYPES.getKey(entityType).getNamespace();
-                if (namespace.equals("thedigimod")) {
-
+                if (namespace.equals("thedigimod"))
                     if (entityType.create(world) instanceof CustomDigimon mob) {
                         mob.setPos(player.position().add(mob.getRandom().nextInt(10), 0 , mob.getRandom().nextInt(10)));
                         world.addFreshEntity(mob);
                         mob.finalizeSpawn(world, world.getCurrentDifficultyAt(mob.blockPosition()), net.minecraft.world.entity.MobSpawnType.COMMAND, null, null);
                     }
-                }
             }
-        }
 
         return 1;
     }

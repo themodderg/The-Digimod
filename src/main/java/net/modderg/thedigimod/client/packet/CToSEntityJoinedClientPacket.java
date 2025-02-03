@@ -1,8 +1,6 @@
 package net.modderg.thedigimod.client.packet;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
+import com.google.gson.*;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -46,11 +44,13 @@ public class CToSEntityJoinedClientPacket {
             if(json != null){
                 cd.jsonManager.applyJsonData(json, cd);
 
-//                in case I ever need to write some stuff for every digimon on its json
-//                JsonArray array = new JsonArray();
-//                Arrays.stream(cd.getXpDrop()).forEach(array::add);
-//                json.getAsJsonObject().add("xps", array);
-//                saveJsonMapToFile(cd.getLowerCaseSpecies(), json);
+                JsonElement hitbox = new JsonObject();
+                hitbox.getAsJsonObject().add("width", new JsonPrimitive(cd.getBbWidth()));
+                hitbox.getAsJsonObject().add("height", new JsonPrimitive(cd.getBbHeight()));
+
+                json.getAsJsonObject().add("hitbox", hitbox);
+
+                saveJsonMapToFile(cd.getLowerCaseSpecies(), json);
 
                 PacketInit.sendToAll(new SToCLoadJsonDataPacket(cd.getId(), json.toString()));
             }
@@ -58,7 +58,7 @@ public class CToSEntityJoinedClientPacket {
     }
 
     public void saveJsonMapToFile(String id, JsonElement json) {
-        Path path = Paths.get("C:\\Users\\juanc\\OneDrive\\Escritorio\\mods\\The-Digimod\\src\\main\\resources\\data\\thedigimod\\digimon", id + ".json");
+        Path path = Paths.get("C:\\Users\\juanc\\OneDrive\\Escritorio\\mods\\The-Digimod-private\\src\\main\\resources\\data\\thedigimod\\digimon", id + ".json");
 
         try (FileWriter fileWriter = new FileWriter(path.toFile())) {
 

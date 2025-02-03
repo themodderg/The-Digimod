@@ -1,11 +1,10 @@
 {
-  "has_emissive_texture" : true,
-
+  "has_emissive_texture": true,
   "diet": "carnivore",
-
   "xps": [
     5,
     7,
     0
-  ]
+  ],
+  "evo_stage": 4
 }

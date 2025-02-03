@@ -11,10 +11,6 @@ public class CustomXpItem extends DigimonItem {
     public int xpId;
     public int charges;
 
-    public int getXpId(){
-        return xpId;
-    }
-
     public CustomXpItem(Properties p_41383_, int id, int charges) {
         super(p_41383_);
         xpId = id;
@@ -26,10 +22,10 @@ public class CustomXpItem extends DigimonItem {
         if(entity instanceof CustomDigimon){
             CustomDigimon digimon = (CustomDigimon) entity;
             if(!digimon.isEvolving()){
-                for(int i = 0; i < charges; i++){
+                for(int i = 0; i < charges; i++)
                     if(!digimon.level().isClientSide())
                         digimon.gainSpecificXp(xpId);
-                }
+
                 item.shrink(1);
                 return InteractionResult.CONSUME;
             }

@@ -1,8 +1,8 @@
 {
-  "has_emissive_texture" : true,
-
+  "has_emissive_texture": true,
   "xps": [
     1,
     4
-  ]
+  ],
+  "evo_stage": 3
 }

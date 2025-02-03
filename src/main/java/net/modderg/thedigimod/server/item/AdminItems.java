@@ -45,6 +45,7 @@ public class AdminItems {
     public static final RegistryObject<Item> EARTH_DATA = CREATIVE_ITEMS.register("earth_data", () -> new CustomXpItem(new Item.Properties(), 6,1));
     public static final RegistryObject<Item> NIGHTMARE_DATA = CREATIVE_ITEMS.register("nightmare_data", () -> new CustomXpItem(new Item.Properties(), 7,1));
     public static final RegistryObject<Item> HOLY_DATA = CREATIVE_ITEMS.register("holy_data", () -> new CustomXpItem(new Item.Properties(), 8,1));
+    public static final RegistryObject<Item> POOP_DATA = CREATIVE_ITEMS.register("poop_data", () -> new CustomXpItem(new Item.Properties(), 9,1));
 
     public static final RegistryObject<Item> DRAGON_PACK = CREATIVE_ITEMS.register("dragon_pack", () -> new CustomXpItem(new Item.Properties(), 0,9));
     public static final RegistryObject<Item> BEAST_PACK= CREATIVE_ITEMS.register("beast_pack", () -> new CustomXpItem(new Item.Properties(), 1,9));
@@ -55,6 +56,7 @@ public class AdminItems {
     public static final RegistryObject<Item> EARTH_PACK = CREATIVE_ITEMS.register("earth_pack", () -> new CustomXpItem(new Item.Properties(), 6,9));
     public static final RegistryObject<Item> NIGHTMARE_PACK = CREATIVE_ITEMS.register("nightmare_pack", () -> new CustomXpItem(new Item.Properties(), 7,9));
     public static final RegistryObject<Item> HOLY_PACK = CREATIVE_ITEMS.register("holy_pack", () -> new CustomXpItem(new Item.Properties(), 8,9));
+    public static final RegistryObject<Item> POOP_PACK = CREATIVE_ITEMS.register("poop_pack", () -> new CustomXpItem(new Item.Properties(), 9,9));
 
     //admin stuff
     public static final RegistryObject<Item> ADMIN_LOGO = CREATIVE_ITEMS.register("admin_logo", () -> new DigimonItem(new Item.Properties().stacksTo(1)));

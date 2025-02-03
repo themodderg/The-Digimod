@@ -1,6 +1,5 @@
 {
   "diet": "baby",
-
   "evolutions": {
     "keemon": {
       "conditions": {
@@ -10,5 +9,6 @@
   },
   "xps": [
     7
-  ]
+  ],
+  "evo_stage": 0
 }

@@ -34,6 +34,10 @@ public class CToSMemorySpawnCommandPacket {
             Entity entity = context.get().getSender().level().getEntity(uuid);
 
             if (entity instanceof CustomDigimon cd) {
+
+                if(cd.isEvolving())
+                    return;
+
                 ItemStack itemStack = new ItemStack(TDItems.DIGI_MEMORY.get());
                 ((DigiMemory)itemStack.getItem()).storeEntityInItem(cd,itemStack);
 

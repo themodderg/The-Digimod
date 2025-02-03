@@ -1,10 +1,9 @@
 {
-  "has_emissive_texture" : true,
-
+  "has_emissive_texture": true,
   "diet": "scrap",
-
   "xps": [
     5,
     4
-  ]
+  ],
+  "evo_stage": 3
 }

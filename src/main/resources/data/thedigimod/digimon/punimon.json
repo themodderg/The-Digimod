@@ -1,6 +1,5 @@
 {
   "diet": "baby",
-
   "evolutions": {
     "tsunomon": {
       "conditions": {
@@ -10,5 +9,6 @@
   },
   "xps": [
     1
-  ]
+  ],
+  "evo_stage": 0
 }

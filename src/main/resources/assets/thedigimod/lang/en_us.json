@@ -38,6 +38,7 @@
   "item.thedigimod.earth_data" : "Earth Data",
   "item.thedigimod.nightmare_data" : "Nightmare Data",
   "item.thedigimod.holy_data" : "Holy Data",
+  "item.thedigimod.poop_data" : "Poop Data",
 
   "item.thedigimod.dragon_pack" : "Dragon Pack",
   "item.thedigimod.beast_pack" : "Beast Pack",
@@ -48,6 +49,7 @@
   "item.thedigimod.earth_pack" : "Earth Pack",
   "item.thedigimod.nightmare_pack" : "Nightmare Pack",
   "item.thedigimod.holy_pack" : "Holy Pack",
+  "item.thedigimod.poop_pack" : "Poop Pack",
 
   "item.thedigimod.digi_meat" : "Digi Meat",
   "item.thedigimod.digi_meat_rotten" : "Rotten Digi Meat",
@@ -241,6 +243,9 @@
   "entity.thedigimod.keemon" : "Yarmon",
   "entity.thedigimod.impmon" : "Impmon",
   "entity.thedigimod.numemon" : "Numemon",
+  "entity.thedigimod.doggymon" : "Doggymon",
+  "entity.thedigimod.scumon" : "Scumon",
+  "entity.thedigimod.vegiemon" : "Vegiemon",
   "entity.thedigimod.raremon" : "Raremon",
   "entity.thedigimod.bakemon" : "Bakemon",
   "entity.thedigimod.icedevimon" : "IceDevimon",
