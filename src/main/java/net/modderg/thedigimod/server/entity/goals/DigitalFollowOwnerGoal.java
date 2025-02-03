@@ -9,15 +9,15 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
-import net.modderg.thedigimod.server.entity.CustomSwimmerDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
+import net.modderg.thedigimod.server.entity.SwimmerDigimonEntity;
 
 import java.util.EnumSet;
 
 
 public class DigitalFollowOwnerGoal extends Goal {
 
-    private final CustomDigimon tamable;
+    private final DigimonEntity tamable;
     private LivingEntity owner;
     private final LevelReader level;
     private final double speedModifier;
@@ -28,7 +28,7 @@ public class DigitalFollowOwnerGoal extends Goal {
     private float oldWaterCost;
     private final boolean canFly;
 
-    public DigitalFollowOwnerGoal(CustomDigimon p_25294_, double p_25295_, float p_25296_, float p_25297_, boolean p_25298_) {
+    public DigitalFollowOwnerGoal(DigimonEntity p_25294_, double p_25295_, float p_25296_, float p_25297_, boolean p_25298_) {
         this.tamable = p_25294_;
         this.level = p_25294_.level();
         this.speedModifier = p_25295_;
@@ -68,7 +68,7 @@ public class DigitalFollowOwnerGoal extends Goal {
 
     public void start() {
         this.timeToRecalcPath = 0;
-        if(!(tamable instanceof CustomSwimmerDigimon)){
+        if(!(tamable instanceof SwimmerDigimonEntity)){
             this.oldWaterCost = this.tamable.getPathfindingMalus(BlockPathTypes.WATER);
             this.tamable.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
         }
@@ -77,7 +77,7 @@ public class DigitalFollowOwnerGoal extends Goal {
     public void stop() {
         this.owner = null;
         this.navigation.stop();
-        if(!(tamable instanceof CustomSwimmerDigimon)){
+        if(!(tamable instanceof SwimmerDigimonEntity)){
             this.tamable.setPathfindingMalus(BlockPathTypes.WATER, this.oldWaterCost);
         }
     }
@@ -127,7 +127,7 @@ public class DigitalFollowOwnerGoal extends Goal {
 
     private boolean canTeleportTo(BlockPos p_25308_) {
         BlockPathTypes blockpathtypes = WalkNodeEvaluator.getBlockPathTypeStatic(this.level, p_25308_.mutable());
-        if ((!(tamable instanceof CustomSwimmerDigimon) || blockpathtypes != BlockPathTypes.WATER) && blockpathtypes != BlockPathTypes.WALKABLE) {
+        if ((!(tamable instanceof SwimmerDigimonEntity) || blockpathtypes != BlockPathTypes.WATER) && blockpathtypes != BlockPathTypes.WALKABLE) {
             return false;
         } else {
             BlockState blockstate = this.level.getBlockState(p_25308_.below());

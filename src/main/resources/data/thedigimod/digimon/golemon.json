@@ -18,5 +18,20 @@
   "xps": [
     6
   ],
-  "evo_stage": 3
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.5,
+    "height": 2.5
+  },
+  "default_sp_move": "gliding_rocks",
+  "anims": [
+    "idle5",
+    "sit3",
+    "walk",
+    "fly",
+    "attack6",
+    "shoot"
+  ],
+  "rider_offset": 0.0,
+  "movement_type": "ground"
 }

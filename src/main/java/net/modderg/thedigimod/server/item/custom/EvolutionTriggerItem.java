@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.registries.RegistryObject;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 
 public class EvolutionTriggerItem extends DigimonItem {
 
@@ -23,7 +23,7 @@ public class EvolutionTriggerItem extends DigimonItem {
 
     @Override
     public InteractionResult interactLivingEntity(ItemStack item, Player player, LivingEntity entity, InteractionHand hand) {
-        if(entity instanceof CustomDigimon){
+        if(entity instanceof DigimonEntity){
             spawnEvoParticles(new UseOnContext(player, hand, new BlockHitResult(entity.position(), player.getDirection(), entity.blockPosition(), true)), entity.blockPosition());
         }
         return super.interactLivingEntity(item, player, entity, hand);

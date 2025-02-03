@@ -10,7 +10,7 @@ import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 
 import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.TheDigiMod;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.entity.TDEntities;
 import net.modderg.thedigimod.server.goods.AbstractTrainingGood;
 import net.modderg.thedigimod.server.goods.InitGoods;
@@ -24,7 +24,7 @@ public class EventsModBus {
 
         for (RegistryObject<EntityType<?>> dig : TDEntities.DIGIMONS.getEntries()) {
 
-            EntityType<CustomDigimon> digimon = (EntityType<CustomDigimon>) dig.get();
+            EntityType<DigimonEntity> digimon = (EntityType<DigimonEntity>) dig.get();
 
             boolean wuter = digimon.equals(TDEntities.OCTOMON.get())||
                     digimon.equals(TDEntities.PUYOMON.get())||
@@ -36,7 +36,7 @@ public class EventsModBus {
             SpawnPlacements.Type placement = wuter? SpawnPlacements.Type.NO_RESTRICTIONS : SpawnPlacements.Type.ON_GROUND;
 
             event.register(digimon, placement, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    (a,b,c,d,e) -> CustomDigimon.checkDigimonSpawnRules(), SpawnPlacementRegisterEvent.Operation.AND);
+                    (a,b,c,d,e) -> DigimonEntity.checkDigimonSpawnRules(), SpawnPlacementRegisterEvent.Operation.AND);
         }
 
         InitGoods.GOODS.getEntries().forEach(good -> {

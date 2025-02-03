@@ -14,7 +14,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.*;
 import net.minecraftforge.fluids.FluidType;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.client.particles.DigitalParticles;
 import net.modderg.thedigimod.server.projectiles.effects.ProjectileEffect;
 import net.modderg.thedigimod.server.sound.DigiSounds;
@@ -69,7 +69,7 @@ public class ProjectileDefault extends AbstractArrow implements GeoEntity {
         return this;
     }
 
-    public void performRangedAttack(@NotNull CustomDigimon mob, @NotNull LivingEntity target){
+    public void performRangedAttack(@NotNull DigimonEntity mob, @NotNull LivingEntity target){
 
         this.setBaseDamage(mob.getCurrentLevel());
 
@@ -90,7 +90,7 @@ public class ProjectileDefault extends AbstractArrow implements GeoEntity {
         playShootSound();
     }
 
-    protected void shootAtTargetWithSpeed(CustomDigimon mob, float speed) {
+    protected void shootAtTargetWithSpeed(DigimonEntity mob, float speed) {
         double d0 = target.getX() - mob.getX();
         double d1 = target.getY(0.3333333333333333D) - mob.getEyeY();
         double d2 = target.getZ() - mob.getZ();
@@ -120,7 +120,7 @@ public class ProjectileDefault extends AbstractArrow implements GeoEntity {
     protected void onHitEntity(EntityHitResult hitted) {
 
         if(hurtNotDigimonTarget(hitted.getEntity())){
-            if(this.getOwner() instanceof CustomDigimon cd && hitted.getEntity() instanceof LivingEntity lv && !cd.isOwnedBy(lv)){
+            if(this.getOwner() instanceof DigimonEntity cd && hitted.getEntity() instanceof LivingEntity lv && !cd.isOwnedBy(lv)){
                 onHitEffects.forEach(pe -> pe.applyEffects(hitted.getEntity()));
                 super.onHitEntity(hitted);
             }
@@ -134,8 +134,8 @@ public class ProjectileDefault extends AbstractArrow implements GeoEntity {
     }
 
     protected boolean hurtNotDigimonTarget(Entity hitted){
-        if(this.getOwner() instanceof CustomDigimon cd){
-            if(hitted instanceof CustomDigimon hcd){
+        if(this.getOwner() instanceof DigimonEntity cd){
+            if(hitted instanceof DigimonEntity hcd){
                 if(!(hcd.getOwner() != null && cd.getOwner() != null && cd.getOwner().is(hcd.getOwner()))){
 
                     onHitEffects.forEach(pe -> pe.applyEffects(hitted));
@@ -149,7 +149,7 @@ public class ProjectileDefault extends AbstractArrow implements GeoEntity {
         return false;
     }
 
-    protected float hurtAndCalculateDigimonDamage(CustomDigimon cd, CustomDigimon hcd) {
+    protected float hurtAndCalculateDigimonDamage(DigimonEntity cd, DigimonEntity hcd) {
         int dmgPlusEffects = getDmgPlusEffects(cd, hcd);
 
         return cd.calculateDamage(
@@ -157,7 +157,7 @@ public class ProjectileDefault extends AbstractArrow implements GeoEntity {
                 hcd.getSpDefenceStat() + hcd.getCurrentLevel());
     }
 
-    protected int getDmgPlusEffects(CustomDigimon cd, CustomDigimon hcd) {
+    protected int getDmgPlusEffects(DigimonEntity cd, DigimonEntity hcd) {
         int actualStatDmg = (isPhysical ? cd.getAttackStat()/2 : cd.getSpAttackStat());
 
         int dmgPlusLevel = actualStatDmg + cd.getCurrentLevel();

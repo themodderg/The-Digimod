@@ -56,5 +56,19 @@
   "xps": [
     0
   ],
-  "evo_stage": 2
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.0,
+    "height": 1.5
+  },
+  "default_sp_move": "pepper_breath",
+  "anims": [
+    "idle10",
+    "sit3",
+    "walk7",
+    "fly",
+    "attack12",
+    "attack13"
+  ],
+  "movement_type": "ground"
 }

@@ -12,7 +12,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 import software.bernie.geckolib.cache.object.GeoBone;
@@ -20,17 +20,17 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 
-public class CustomDigimonRender extends GeoEntityRenderer<CustomDigimon> {
+public class CustomDigimonRender extends GeoEntityRenderer<DigimonEntity> {
     protected Style XpStyle = Style.EMPTY;
 
     public CustomDigimonRender(EntityRendererProvider.Context renderManager) {
         super(renderManager, new CustomDigimonModel<>());
     }
 
-    private final AutoGlowingGeoLayer<CustomDigimon> glowingLayer = new AutoGlowingGeoLayer<>(this);
+    private final AutoGlowingGeoLayer<DigimonEntity> glowingLayer = new AutoGlowingGeoLayer<>(this);
 
     @Override
-    public void render(@NotNull CustomDigimon entity, float entityYaw, float partialTicks, @NotNull PoseStack stack, @NotNull MultiBufferSource bufferIn, int packedLightIn) {
+    public void render(@NotNull DigimonEntity entity, float entityYaw, float partialTicks, @NotNull PoseStack stack, @NotNull MultiBufferSource bufferIn, int packedLightIn) {
 
         if (entity.isEmissive && !this.renderLayers.getRenderLayers().contains(glowingLayer))
             this.addRenderLayer(glowingLayer);
@@ -49,14 +49,14 @@ public class CustomDigimonRender extends GeoEntityRenderer<CustomDigimon> {
     }
 
     @Override
-    public void renderRecursively(PoseStack poseStack, CustomDigimon animatable, GeoBone bone, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
+    public void renderRecursively(PoseStack poseStack, DigimonEntity animatable, GeoBone bone, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
         if (animatable.getDirtyCounter() > 0)
             super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, 0.949f, 0.675f, 0.812f, 0.05f);
         else
             super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);
     }
 
-    protected void renderDigimonInfo(CustomDigimon entity, float partialTicks, PoseStack stack, MultiBufferSource bufferIn, int packedLightIn){
+    protected void renderDigimonInfo(DigimonEntity entity, float partialTicks, PoseStack stack, MultiBufferSource bufferIn, int packedLightIn){
         var renderNameTagEvent = new net.minecraftforge.client.event.RenderNameTagEvent(entity, entity.getDisplayName(), this, stack, bufferIn, packedLightIn, partialTicks);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(renderNameTagEvent);
 
@@ -94,7 +94,7 @@ public class CustomDigimonRender extends GeoEntityRenderer<CustomDigimon> {
         return sb.toString();
     }
 
-    protected void renderHover(CustomDigimon p_114498_, Component p_114499_, PoseStack stack, MultiBufferSource p_114501_, int p_114502_ , float heightAdd) {
+    protected void renderHover(DigimonEntity p_114498_, Component p_114499_, PoseStack stack, MultiBufferSource p_114501_, int p_114502_ , float heightAdd) {
         double d0 = this.entityRenderDispatcher.distanceToSqr(p_114498_);
         if (net.minecraftforge.client.ForgeHooksClient.isNameplateInRenderDistance(p_114498_, d0)) {
             boolean flag = !p_114498_.isDiscrete();

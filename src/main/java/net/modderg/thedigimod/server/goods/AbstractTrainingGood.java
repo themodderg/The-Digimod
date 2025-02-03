@@ -16,7 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -73,7 +73,7 @@ public class AbstractTrainingGood extends Animal implements GeoEntity {
 
     @Override
     public boolean hurt(DamageSource source, float p_27568_) {
-        if(source.getDirectEntity() instanceof CustomDigimon digimon && this.random.nextInt(6) == 2){
+        if(source.getDirectEntity() instanceof DigimonEntity digimon && this.random.nextInt(6) == 2){
 
             int add = random.nextInt(digimon.minStatGain(), digimon.maxStatGain());
             add = (int) (add * statMultiplier);

@@ -18,8 +18,8 @@ import software.bernie.geckolib.core.object.PlayState;
 
 import static net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED;
 
-public class CustomSwimmerDigimon extends CustomDigimon {
-    protected CustomSwimmerDigimon(EntityType<? extends TamableAnimal> p_21803_, Level p_21804_) {
+public class SwimmerDigimonEntity extends DigimonEntity {
+    protected SwimmerDigimonEntity(EntityType<? extends TamableAnimal> p_21803_, Level p_21804_) {
         super(p_21803_, p_21804_);
     }
 
@@ -80,11 +80,11 @@ public class CustomSwimmerDigimon extends CustomDigimon {
 
     //Animations
 
-    protected AnimationController<CustomDigimon> getMovementController(){
+    protected AnimationController<DigimonEntity> getMovementController(){
         return waterAnimController(this);
     }
 
-    public static <T extends CustomDigimon & GeoEntity> AnimationController<T> waterAnimController(T digimon) {
+    public static <T extends DigimonEntity & GeoEntity> AnimationController<T> waterAnimController(T digimon) {
         return new AnimationController<>(digimon, "movement", 10, event -> {
 
             long time = digimon.level().getDayTime() % 24000;

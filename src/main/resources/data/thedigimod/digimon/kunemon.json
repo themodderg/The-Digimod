@@ -33,5 +33,19 @@
   "xps": [
     2
   ],
-  "evo_stage": 2
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.5,
+    "height": 1.55
+  },
+  "default_sp_move": "petit_thunder",
+  "anims": [
+    "idle3",
+    "sit2",
+    "walk8",
+    "fly",
+    "attack3",
+    "shoot"
+  ],
+  "movement_type": "ground"
 }

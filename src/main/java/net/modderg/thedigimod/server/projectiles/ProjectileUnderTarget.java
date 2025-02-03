@@ -6,7 +6,7 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
@@ -25,7 +25,7 @@ public class ProjectileUnderTarget extends ProjectileDefault {
     protected void onHitEntity(EntityHitResult hitted) {}
 
     @Override
-    public void performRangedAttack(@NotNull CustomDigimon mob, @NotNull LivingEntity target){
+    public void performRangedAttack(@NotNull DigimonEntity mob, @NotNull LivingEntity target){
 
         this.setBaseDamage(mob.getCurrentLevel());
 
@@ -53,7 +53,7 @@ public class ProjectileUnderTarget extends ProjectileDefault {
     }
 
     @Override
-    protected float hurtAndCalculateDigimonDamage(CustomDigimon cd, CustomDigimon hcd) {
+    protected float hurtAndCalculateDigimonDamage(DigimonEntity cd, DigimonEntity hcd) {
         return super.hurtAndCalculateDigimonDamage(cd, hcd) * 0.8f;
     }
 

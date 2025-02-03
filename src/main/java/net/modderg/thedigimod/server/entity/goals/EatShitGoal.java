@@ -5,7 +5,7 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.item.TDItems;
 
 import java.util.Collections;
@@ -15,11 +15,11 @@ import java.util.Random;
 
 public class EatShitGoal extends Goal {
     ItemEntity itemTarget = null;
-    CustomDigimon digimon;
+    DigimonEntity digimon;
 
     int hungryAgain = 10;
 
-    public EatShitGoal(CustomDigimon cd) {
+    public EatShitGoal(DigimonEntity cd) {
         this.digimon = cd;
         this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
     }

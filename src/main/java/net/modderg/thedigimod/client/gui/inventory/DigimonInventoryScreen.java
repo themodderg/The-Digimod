@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.modderg.thedigimod.TheDigiMod;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import org.jetbrains.annotations.NotNull;
 
 @OnlyIn(Dist.CLIENT)
@@ -32,7 +32,7 @@ public class DigimonInventoryScreen extends AbstractContainerScreen<DigimonMenu>
         renderBackground(guiGraphics);
         final ResourceLocation TEXTURE;
 
-        CustomDigimon digimon = menu.getDigimon();
+        DigimonEntity digimon = menu.getDigimon();
         boolean transporter = digimon.profession != null && digimon.profession.equals("transporter");
         int stage = digimon.getEvoStage() + (transporter ? 1:0);
 

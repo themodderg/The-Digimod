@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 
 import java.util.Collections;
 import java.util.List;
@@ -22,7 +22,7 @@ public class ProfessionTransporterGoal extends ProfessionAbstractGoal {
     ItemEntity itemTarget = null;
     ChestBlockEntity foundChest = null;
 
-    public ProfessionTransporterGoal(CustomDigimon cd) {
+    public ProfessionTransporterGoal(DigimonEntity cd) {
         super(cd);
     }
 

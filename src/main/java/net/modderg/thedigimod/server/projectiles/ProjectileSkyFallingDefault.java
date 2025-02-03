@@ -5,7 +5,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import org.jetbrains.annotations.NotNull;
 
 public class ProjectileSkyFallingDefault extends ProjectileDefault {
@@ -15,7 +15,7 @@ public class ProjectileSkyFallingDefault extends ProjectileDefault {
     }
 
     @Override
-    public void performRangedAttack(@NotNull CustomDigimon mob, @NotNull LivingEntity target) {
+    public void performRangedAttack(@NotNull DigimonEntity mob, @NotNull LivingEntity target) {
 
         this.setBaseDamage(mob.getCurrentLevel());
 

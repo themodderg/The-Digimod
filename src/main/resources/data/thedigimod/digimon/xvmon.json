@@ -33,5 +33,19 @@
   "xps": [
     0
   ],
-  "evo_stage": 3
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.0,
+    "height": 2.5
+  },
+  "default_sp_move": "x_attack",
+  "anims": [
+    "idle8",
+    "sit5",
+    "walk9",
+    "fly",
+    "attack13",
+    "shoot"
+  ],
+  "movement_type": "ground"
 }

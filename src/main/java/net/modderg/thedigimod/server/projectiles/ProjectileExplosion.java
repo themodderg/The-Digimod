@@ -8,7 +8,7 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import org.jetbrains.annotations.NotNull;
 
 public class ProjectileExplosion extends ProjectileDefault {
@@ -43,16 +43,16 @@ public class ProjectileExplosion extends ProjectileDefault {
 
     private void findEntitiesCaughtInExplosion(){
         AABB searchArea = new AABB(this.blockPosition()).inflate(radius);
-        this.level().getEntitiesOfClass(CustomDigimon.class, searchArea)
+        this.level().getEntitiesOfClass(DigimonEntity.class, searchArea)
                 .forEach(this::hurtEntityByExplosion);
     }
 
     private void hurtEntityByExplosion(Entity hitted){
 
-        if(this.getOwner() instanceof CustomDigimon cd){
+        if(this.getOwner() instanceof DigimonEntity cd){
             if(this.getOwner().is(hitted)) return;
 
-            if(hitted instanceof CustomDigimon hcd){
+            if(hitted instanceof DigimonEntity hcd){
                 if(!(hcd.getOwner() != null && cd.getOwner() != null)){
                     hcd.hurt(this.damageSources().mobAttack(cd), cd.calculateDamage(
                             (isPhysical ? cd.getAttackStat()/2 : cd.getSpAttackStat())/ timesRepeat + cd.getCurrentLevel(),

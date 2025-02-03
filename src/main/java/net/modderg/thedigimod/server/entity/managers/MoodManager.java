@@ -6,20 +6,20 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.network.syncher.EntityDataSerializers;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.modderg.thedigimod.client.particles.DigitalParticles;
 
 public class MoodManager {
 
-    private CustomDigimon digimon;
+    private DigimonEntity digimon;
 
-    public MoodManager (CustomDigimon cd){
+    public MoodManager (DigimonEntity cd){
         this.digimon = cd;
     }
 
-    public static final EntityDataAccessor<Integer> MOODPOINTS = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT);
+    public static final EntityDataAccessor<Integer> MOODPOINTS = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT);
 
     public void setMoodPoints(int i){
         digimon.getEntityData().set(MOODPOINTS, i);

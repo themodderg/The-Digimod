@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.modderg.thedigimod.TheDigiMod;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.item.TDItems;
 
 import java.util.HashMap;
@@ -44,7 +44,7 @@ public class TagLootableStuff {
         keyToItemMap.put(snowBallKey, Items.SNOWBALL);
     }
 
-    public static void TryToAddDropToDigimon(LivingDropsEvent event, CustomDigimon digimon){
+    public static void TryToAddDropToDigimon(LivingDropsEvent event, DigimonEntity digimon){
         for(TagKey<EntityType<?>> key : keyToItemMap.keySet())
             if(digimon.getType().is(key))
                 IntStream.range(0, digimon.getRandom().nextInt(1, 4))

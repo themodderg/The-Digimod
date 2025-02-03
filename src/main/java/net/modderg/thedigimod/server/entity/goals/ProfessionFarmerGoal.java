@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.item.TDItems;
 
 import java.util.stream.IntStream;
@@ -23,7 +23,7 @@ public class ProfessionFarmerGoal extends ProfessionAbstractGoal{
     BlockPos foundCrop = null;
     BlockPos farmland = null;
 
-    public ProfessionFarmerGoal(CustomDigimon cd) {super(cd);}
+    public ProfessionFarmerGoal(DigimonEntity cd) {super(cd);}
 
     @Override
     public boolean canUse() {

@@ -21,7 +21,7 @@ import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.server.block.BlocksInit;
 import net.modderg.thedigimod.client.ModClientConfigs;
 import net.modderg.thedigimod.server.ModCommonConfigs;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.entity.TDEntities;
 import net.modderg.thedigimod.client.gui.inventory.InitMenu;
 import net.modderg.thedigimod.server.events.EventsBus;
@@ -97,7 +97,7 @@ public class TheDigiMod {
 
         TDEntities.DIGIMONS.getEntries()
                 .forEach(digimon -> event.put((EntityType<? extends LivingEntity>) digimon.get(),
-                        CustomDigimon.setCustomAttributes().build()));
+                        DigimonEntity.setCustomAttributes().build()));
 
         InitGoods.GOODS.getEntries()
                 .forEach(good -> event.put((EntityType<? extends LivingEntity>) good.get(),

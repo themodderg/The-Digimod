@@ -69,5 +69,19 @@
   "xps": [
     6
   ],
-  "evo_stage": 2
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.5,
+    "height": 0.75
+  },
+  "default_sp_move": "sand_blast",
+  "anims": [
+    "idle3",
+    "sit12",
+    "walk7",
+    "fly",
+    "attack3",
+    "shoot6"
+  ],
+  "movement_type": "ground"
 }

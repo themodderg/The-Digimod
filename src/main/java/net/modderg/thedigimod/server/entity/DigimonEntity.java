@@ -84,7 +84,7 @@ import java.util.stream.IntStream;
 import static net.minecraft.world.entity.ai.attributes.Attributes.*;
 import static net.modderg.thedigimod.server.ModCommonConfigs.*;
 
-public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteerable, RangedAttackMob, MenuProvider {
+public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteerable, RangedAttackMob, MenuProvider {
 
     public boolean isEmissive = false;
 
@@ -94,13 +94,13 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
     public DigimonJsonDataManager jsonManager = new DigimonJsonDataManager();
 
-    protected static final EntityDataAccessor<String> RANK = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.STRING);
+    protected static final EntityDataAccessor<String> RANK = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.STRING);
 
     public String getRank() {
         return this.getEntityData().get(RANK);
     }
 
-    public CustomDigimon setRank(String rank) {
+    public DigimonEntity setRank(String rank) {
         this.getEntityData().set(RANK, rank);
         return this;
     }
@@ -119,11 +119,11 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return this.getType().getDescriptionId().replace("entity.thedigimod.", "");
     }
 
-    protected double riderOffSet = 0;
+    public double riderOffSet = 0;
     protected boolean isMountDigimon = false;
     public boolean isMountDigimon() {return isMountDigimon;}
 
-    protected CustomDigimon setMountDigimon(double riderOff) {
+    public DigimonEntity setMountDigimon(double riderOff) {
         isMountDigimon = true;
         this.riderOffSet = riderOff;
         return this;
@@ -135,7 +135,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return reincarnateTo;
     }
 
-    public CustomDigimon setBabyDrops(RegistryObject<?>... babies) {
+    public DigimonEntity setBabyDrops(RegistryObject<?>... babies) {
         reincarnateTo = babies;
         return this;
     }
@@ -161,7 +161,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return evoStage;
     }
 
-    public CustomDigimon setEvoStage(int evoStage) {
+    public DigimonEntity setEvoStage(int evoStage) {
         this.evoStage = evoStage;
         return this;
     }
@@ -208,12 +208,12 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
     public String digitronEvo;
 
-    public CustomDigimon setDigitronEvo(String evo) {
+    public DigimonEntity setDigitronEvo(String evo) {
         digitronEvo = evo;
         return this;
     }
 
-    protected static final EntityDataAccessor<String> PREEVO = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.STRING);
+    protected static final EntityDataAccessor<String> PREEVO = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.STRING);
 
     public void setPreEvo(String i) {
         this.getEntityData().set(PREEVO, i);
@@ -227,7 +227,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return Arrays.stream(getPreEvo().split("-")).filter(s -> !s.equals("a")).toArray(String[]::new);
     }
 
-    protected static final EntityDataAccessor<String> NICKNAME = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.STRING);
+    protected static final EntityDataAccessor<String> NICKNAME = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.STRING);
 
     public void setNickName(String i) {
         this.getEntityData().set(NICKNAME, i);
@@ -237,26 +237,17 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return this.getEntityData().get(NICKNAME);
     }
 
-    protected static final EntityDataAccessor<String> SPMOVENAME = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.STRING);
-    String defaultSpMove;
+    protected static final EntityDataAccessor<String> SPMOVENAME = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.STRING);
 
     public void setSpMoveName(String i) {
         this.getEntityData().set(SPMOVENAME, i);
     }
 
     public String getSpMoveName() {
-        if(this.getEntityData().get(SPMOVENAME).equals("unnamed")){
-            setSpMoveName(defaultSpMove);
-        }
         return this.getEntityData().get(SPMOVENAME);
     }
 
-    public CustomDigimon setDefaultSpMove(String move) {
-        defaultSpMove = move;
-        return this;
-    }
-
-    protected static final EntityDataAccessor<Integer> MOVEMENTID = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Integer> MOVEMENTID = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT);
 
     public void setMovementID(int i) {
         this.getEntityData().set(MOVEMENTID, i);
@@ -299,7 +290,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     //dragon-0 beast-1 insectplant-2 aquan-3 wind-4 machine-5 earth-6 nightmare-7 holy-8 poop-9
-    protected static final EntityDataAccessor<String> SPECIFICXPS = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.STRING);
+    protected static final EntityDataAccessor<String> SPECIFICXPS = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.STRING);
 
     public void saveGainedXp(int s) {
 
@@ -330,7 +321,8 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         if(ss.length <= 9){
             setGainedXps(getGainedXps() + "-0");
             ss = this.getGainedXps().split("-");
-        } else if (ss[i].equals("")){
+        }
+        if (ss[i].equals("")){
             ss[i] = "0";
             setGainedXps(String.join("-", ss));
         }
@@ -338,7 +330,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return Integer.parseInt(ss[i]);
     }
 
-    protected static final EntityDataAccessor<Integer> LIVES = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Integer> LIVES = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT);
 
     public void setLives(int i) {
         this.getEntityData().set(LIVES, Math.min(Math.min(3, ModCommonConfigs.MAX_DIGIMON_LIVES.get()),i));
@@ -359,12 +351,12 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         this.setHealth(MAXMEGASTAT);
     }
 
-    protected static final EntityDataAccessor<Integer> ATTACK_STAT = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT),
-            DEFENCE_STAT = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT),
-            SPATTACK_STAT = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT),
-            SPDEFENCE_STAT = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT),
-            BATTLES_STAT = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT),
-            CARE_MISTAKES_STAT = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Integer> ATTACK_STAT = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT),
+            DEFENCE_STAT = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT),
+            SPATTACK_STAT = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT),
+            SPDEFENCE_STAT = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT),
+            BATTLES_STAT = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT),
+            CARE_MISTAKES_STAT = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT);
 
     public void setAttackStat(int i) {
         this.getEntityData().set(ATTACK_STAT, Math.min(i, getMaxStat()));
@@ -420,7 +412,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return (int) Objects.requireNonNull(getAttribute(Attributes.MAX_HEALTH)).getValue();
     }
 
-    protected static final EntityDataAccessor<Integer> EXPERIENCETOTAL = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Integer> EXPERIENCETOTAL = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT);
 
     public void addExperienceTotal() {
         this.getEntityData().set(EXPERIENCETOTAL, getExperienceTotal() + 1);
@@ -434,7 +426,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return this.getEntityData().get(EXPERIENCETOTAL);
     }
 
-    protected static final EntityDataAccessor<Integer> LEVELXP = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Integer> LEVELXP = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT);
 
     public void addLevelXp() {
         this.getEntityData().set(LEVELXP, getLevelXp() + 1);
@@ -448,7 +440,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return this.getEntityData().get(LEVELXP);
     }
 
-    protected static final EntityDataAccessor<Integer> CURRENTLEVEL = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Integer> CURRENTLEVEL = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT);
 
     public void levelUp() {
         this.playSound(DigiSounds.LEVEL_UP_SOUND.get(), 0.05F, 1.0F);
@@ -473,14 +465,14 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
     public int ticksToShootAnim = this.random.nextInt(150, 250);
 
-    DigitalRangedAttackGoal<CustomDigimon> rangedGoal = new DigitalRangedAttackGoal<>(this, 1.3D, 65, 10f);
+    DigitalRangedAttackGoal<DigimonEntity> rangedGoal = new DigitalRangedAttackGoal<>(this, 1.3D, 65, 10f);
     DigitalMeleeAttackGoal meleeGoal = new DigitalMeleeAttackGoal(this, 1.0D, true);
 
     DigimonDiet diet;
     public DigimonDiet getDiet() {return diet;}
     public void setDiet(DigimonDiet diet) {this.diet = diet;}
 
-    protected CustomDigimon(EntityType<? extends TamableAnimal> p_21803_, Level p_21804_) {
+    protected DigimonEntity(EntityType<? extends TamableAnimal> p_21803_, Level p_21804_) {
         super(p_21803_, p_21804_);
 
         resetAttackGoals();
@@ -519,7 +511,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public void evolveDigimon() {
-        CustomDigimon evoD = getNextEvolution();
+        DigimonEntity evoD = getNextEvolution();
 
         evoD.copyOtherDigi(this);
 
@@ -531,7 +523,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         this.remove(RemovalReason.UNLOADED_TO_CHUNK);
     }
 
-    public CustomDigimon getNextEvolution() {
+    public DigimonEntity getNextEvolution() {
 
         EvolutionCondition condition = Arrays.stream(evolutionConditions)
                 .filter(EvolutionCondition::checkConditions)
@@ -545,7 +537,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
             return null;
 
         RegistryObject<EntityType<?>> evoName = TDEntities.digimonMap.get(condition.getEvolution());
-        return ((CustomDigimon) Objects.requireNonNull(evoName.get().create(this.level()))).setRank(condition.getRank());
+        return ((DigimonEntity) Objects.requireNonNull(evoName.get().create(this.level()))).setRank(condition.getRank());
     }
 
     public void deEvolveDigimon() {
@@ -554,7 +546,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         if (preEvos.length == 0)
             return;
 
-        CustomDigimon preEvo = (CustomDigimon) TDEntities.digimonMap.get(preEvos[preEvos.length-1]).get().create(this.level());
+        DigimonEntity preEvo = (DigimonEntity) TDEntities.digimonMap.get(preEvos[preEvos.length-1]).get().create(this.level());
 
         assert preEvo != null;
         preEvo.copyOtherDigi(this);
@@ -570,12 +562,12 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         this.remove(RemovalReason.UNLOADED_TO_CHUNK);
     }
 
-    public void copyOtherDigiAndData(CustomDigimon d) {
+    public void copyOtherDigiAndData(DigimonEntity d) {
         this.setGainedXps(d.getGainedXps());
         this.copyOtherDigi(d);
     }
 
-    public void copyOtherDigi(CustomDigimon d) {
+    public void copyOtherDigi(DigimonEntity d) {
         if (d.getOwner() != null)
             this.tame((Player) d.getOwner());
 
@@ -694,7 +686,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(this.getDisplayName(), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS);
 
-    protected static final EntityDataAccessor<Boolean> BOSS = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.BOOLEAN);
+    protected static final EntityDataAccessor<Boolean> BOSS = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.BOOLEAN);
 
     public boolean isBoss(){
         return entityData.get(BOSS);
@@ -733,7 +725,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
                 this.setSpMoveName(InitProjectiles.projectileMap.keySet().toArray()[random.nextInt(InitProjectiles.projectileMap.size())].toString());
             }
 
-            CustomDigimon rider = null;
+            DigimonEntity rider = null;
 
             if(chanceOverHundred(5))
                 if(this.isMountDigimon)
@@ -798,11 +790,11 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return retrievedItemStack;
     }
 
-    protected static final EntityDataAccessor<Integer> ROLL_EVO_FIRST = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Integer> ROLL_EVO_FIRST = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT);
     public void setRollFirstEvo(int evoIdx) {this.getEntityData().set(ROLL_EVO_FIRST, evoIdx);}
     public int getRollFirstEvo() {return this.getEntityData().get(ROLL_EVO_FIRST);}
 
-    protected static final EntityDataAccessor<Integer> DIRTY_COUNTER = SynchedEntityData.defineId(CustomDigimon.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Integer> DIRTY_COUNTER = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT);
     public void setDirtyCounter(int count) {this.getEntityData().set(DIRTY_COUNTER, count);}
     public int getDirtyCounter() {return this.getEntityData().get(DIRTY_COUNTER);}
 
@@ -998,7 +990,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
             if ((this.getMovementID() != 0) && itemStack.isEmpty() && otherItemStack.isEmpty()) {
 
-                if (this.isMountDigimon && (RIDE_ALLOWED.get() && !(this instanceof CustomFlyingDigimon)) || (FLIGHT_ALLOWED.get() && this instanceof CustomFlyingDigimon)) {
+                if (this.isMountDigimon && (RIDE_ALLOWED.get() && !(this instanceof FlyingDigimonEntity)) || (FLIGHT_ALLOWED.get() && this instanceof FlyingDigimonEntity)) {
 
                     player.startRiding(this);
                     if (this.getMovementID() != 2) this.setMovementID(1);
@@ -1036,7 +1028,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         if(this.getVehicle() != null)
             this.getVehicle().ejectPassengers();
 
-        if(!this.getPassengers().isEmpty() && this.getPassengers().get(0) instanceof CustomDigimon cd)
+        if(!this.getPassengers().isEmpty() && this.getPassengers().get(0) instanceof DigimonEntity cd)
             cd.getOffPlayerHead();
     }
 
@@ -1210,7 +1202,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
                 dropItem((Item) getReincarnateTo()[random.nextInt(getReincarnateTo().length)].get(), 101);
 
-            } else if (this.getLastHurtByMob() instanceof CustomDigimon killer) {
+            } else if (this.getLastHurtByMob() instanceof DigimonEntity killer) {
 
                     int bossMultiplier = (this.isBoss() && killer.getEvoStage() == this.getEvoStage()) ? 3 : 1;
 
@@ -1220,7 +1212,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         super.die(source);
     }
 
-    public void dropDigiLoot(CustomDigimon killer, int repeat, int multiplier){
+    public void dropDigiLoot(DigimonEntity killer, int repeat, int multiplier){
 
         if (this.isBaby1())
             return;
@@ -1272,7 +1264,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
 
         DamageSource source = this.damageSources().mobAttack(this);
 
-        if(target instanceof CustomDigimon cd)
+        if(target instanceof DigimonEntity cd)
             cd.hurt(source, calculateDamage(
                     this.getAttackStat() + this.getCurrentLevel(),
                     cd.getDefenceStat() + cd.getCurrentLevel()));
@@ -1341,7 +1333,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     @Override
     public double getPassengersRidingOffset() {
         return super.getPassengersRidingOffset() + riderOffSet
-                + (!this.getPassengers().isEmpty() && this.getPassengers().get(0) instanceof CustomDigimon ? -0.55 : 0);
+                + (!this.getPassengers().isEmpty() && this.getPassengers().get(0) instanceof DigimonEntity ? -0.55 : 0);
     }
 
     @Override
@@ -1373,7 +1365,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
     public String animFileName = this.getLowerCaseSpecies() + "_anims";
     boolean sleeps = true;
 
-    public CustomDigimon setAnimations(String ia, String sa, String wa, String fa, String ata, String sha) {
+    public DigimonEntity setAnimations(String ia, String sa, String wa, String fa, String ata, String sha) {
         if (ia != null) idleAnim = ia;
         if (sa != null) sitAnim = sa;
         if (wa != null) walkAnim = wa;
@@ -1387,19 +1379,19 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         return this;
     }
 
-    protected String idleAnim = "idle";
-    protected String sitAnim = "sit";
-    protected String walkAnim = "walk";
-    protected String flyAnim = "fly";
-    protected String attackAnim = "attack";
-    protected String shootAnim = "shoot";
+    public String idleAnim = "idle";
+    public String sitAnim = "sit";
+    public String walkAnim = "walk";
+    public String flyAnim = "fly";
+    public String attackAnim = "attack";
+    public String shootAnim = "shoot";
 
-    protected AnimationController<CustomDigimon> getMovementController(){
+    protected AnimationController<DigimonEntity> getMovementController(){
         return animController(this);
     }
 
 
-    public static <T extends CustomDigimon & GeoEntity> AnimationController<T> animController(T digimon) {
+    public static <T extends DigimonEntity & GeoEntity> AnimationController<T> animController(T digimon) {
         return new AnimationController<>(digimon, "movement", 7, event -> {
 
             long time = digimon.level().getDayTime() % 24000;
@@ -1424,7 +1416,7 @@ public class CustomDigimon extends TamableAnimal implements GeoEntity, ItemSteer
         });
     }
 
-    <T extends CustomDigimon & GeoEntity> boolean  isMoving(AnimationState<T> event){
+    <T extends DigimonEntity & GeoEntity> boolean  isMoving(AnimationState<T> event){
         if(this.isVehicle()){
             event.setControllerSpeed(2.25f);
             return moving;

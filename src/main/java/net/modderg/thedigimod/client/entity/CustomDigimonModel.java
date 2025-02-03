@@ -1,40 +1,38 @@
 package net.modderg.thedigimod.client.entity;
 
-import ca.weblite.objc.Client;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.modderg.thedigimod.TheDigiMod;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.model.data.EntityModelData;
 
-public class CustomDigimonModel<D extends CustomDigimon> extends GeoModel<CustomDigimon> {
+public class CustomDigimonModel<D extends DigimonEntity> extends GeoModel<DigimonEntity> {
 
     @Override
-    public ResourceLocation getModelResource(CustomDigimon digimon) {
+    public ResourceLocation getModelResource(DigimonEntity digimon) {
         return new ResourceLocation(TheDigiMod.MOD_ID, "geo/digimon/" +
                 digimon.getLowerCaseSpecies()
                 + ".geo.json");
     }
 
     @Override
-    public ResourceLocation getTextureResource(CustomDigimon digimon) {
+    public ResourceLocation getTextureResource(DigimonEntity digimon) {
         return new ResourceLocation(TheDigiMod.MOD_ID, "textures/entities/" +
                 digimon.getLowerCaseSpecies()
                 + ".png");
     }
 
     @Override
-    public ResourceLocation getAnimationResource(CustomDigimon digimon) {
+    public ResourceLocation getAnimationResource(DigimonEntity digimon) {
         return new ResourceLocation(TheDigiMod.MOD_ID, "animations/" + digimon.animFileName + ".json");
     }
 
-    public ResourceLocation getEmissiveTexture(CustomDigimon digimon) {
+    public ResourceLocation getEmissiveTexture(DigimonEntity digimon) {
         if(digimon.isEmissive)
             return new ResourceLocation(TheDigiMod.MOD_ID,
                     "textures/entities/" + digimon.getLowerCaseSpecies() + "_emissive.png");
@@ -43,7 +41,7 @@ public class CustomDigimonModel<D extends CustomDigimon> extends GeoModel<Custom
 
 
     @Override
-    public void setCustomAnimations(CustomDigimon animatable, long instanceId, AnimationState<CustomDigimon> animationState) {
+    public void setCustomAnimations(DigimonEntity animatable, long instanceId, AnimationState<DigimonEntity> animationState) {
         CoreGeoBone head = getAnimationProcessor().getBone("head");
 
         if (head != null && !animatable.isControlledByLocalInstance()) {
@@ -63,7 +61,7 @@ public class CustomDigimonModel<D extends CustomDigimon> extends GeoModel<Custom
 
 
     @Override
-    public RenderType getRenderType(CustomDigimon animatable, ResourceLocation texture) {
+    public RenderType getRenderType(DigimonEntity animatable, ResourceLocation texture) {
         if(animatable.isEvolving())
             return CustomRenderType.getEvolvingBlend(texture);
         return super.getRenderType(animatable, texture);

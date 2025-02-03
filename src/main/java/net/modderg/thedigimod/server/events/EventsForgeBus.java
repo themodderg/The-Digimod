@@ -11,7 +11,7 @@ import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.modderg.thedigimod.server.commands.DigimodCommandSummonAll;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.client.packet.CToSEntityJoinedClientPacket;
 import net.modderg.thedigimod.server.packet.PacketInit;
 
@@ -32,7 +32,7 @@ public class EventsForgeBus {
 
     @SubscribeEvent
     public static void onEntityJoinServerWorld(EntityJoinLevelEvent event) {
-        if(event.getEntity() instanceof CustomDigimon cd){
+        if(event.getEntity() instanceof DigimonEntity cd){
             if(cd.level().isClientSide())
                 PacketInit.sendToServer(new CToSEntityJoinedClientPacket(cd.getId()));
             cd.initInventory();
@@ -49,7 +49,7 @@ public class EventsForgeBus {
     @SubscribeEvent
     public static void onLivingDrops(LivingDropsEvent event) {
 
-        if(!(event.getEntity() instanceof CustomDigimon cd)) return;
+        if(!(event.getEntity() instanceof DigimonEntity cd)) return;
 
         if(TagLootableStuff.keyToItemMap.keySet().isEmpty())
             TagLootableStuff.init();

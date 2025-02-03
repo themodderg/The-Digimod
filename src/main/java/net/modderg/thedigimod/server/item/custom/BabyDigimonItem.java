@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.server.ModCommonConfigs;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
@@ -31,7 +31,7 @@ public class BabyDigimonItem extends DigimonItem {
     public @NotNull InteractionResult useOn(UseOnContext context) {
         ItemStack itemstack = context.getItemInHand();
         itemstack.shrink(1);
-        CustomDigimon digi = (CustomDigimon) DimDigi.get().create(context.getLevel());
+        DigimonEntity digi = (DigimonEntity) DimDigi.get().create(context.getLevel());
         digi.tame(Objects.requireNonNull(context.getPlayer()));
         digi.setPos(context.getPlayer().position());
         digi.setLives(ModCommonConfigs.MAX_DIGIMON_LIVES.get());

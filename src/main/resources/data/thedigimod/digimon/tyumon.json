@@ -101,11 +101,34 @@
         ],
         "rank": "super"
       }
+    },
+    "doggymon": {
+      "conditions": {
+        "always_can": "false",
+        "mood": "Meh",
+        "max_mistakes": "",
+        "min_wins": "",
+        "xp": [
+          "9:50",
+          "1:50"
+        ],
+        "rank": "super"
+      }
     }
   },
   "evo_stage": 2,
   "hitbox": {
     "width": 0.75,
     "height": 1.5
-  }
+  },
+  "default_sp_move": "poop_throw",
+  "anims": [
+    "idle10",
+    "sit",
+    "walk12",
+    "fly",
+    "attack8",
+    "shoot5"
+  ],
+  "movement_type": "ground"
 }

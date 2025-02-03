@@ -5,5 +5,20 @@
     5,
     4
   ],
-  "evo_stage": 3
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.0,
+    "height": 2.5
+  },
+  "default_sp_move": "thunderbolt",
+  "anims": [
+    "idle8",
+    "sit5",
+    "walk13",
+    "fly",
+    "attack6",
+    "shoot8"
+  ],
+  "rider_offset": -0.6,
+  "movement_type": "flyer"
 }

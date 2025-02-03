@@ -16,7 +16,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.client.particles.custom.*;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.client.entity.CustomDigimonRender;
 import net.modderg.thedigimod.server.entity.TDEntities;
 import net.modderg.thedigimod.client.goods.AbstractGoodRender;
@@ -51,7 +51,7 @@ public class ClientEvents {
         public static void registerEntityRenders(EntityRenderersEvent.RegisterRenderers event) {
 
             for (String s: TDEntities.digimonMap.keySet()){
-                EntityType<CustomDigimon> digimon = (EntityType<CustomDigimon>) TDEntities.digimonMap.get(s).get();
+                EntityType<DigimonEntity> digimon = (EntityType<DigimonEntity>) TDEntities.digimonMap.get(s).get();
                 event.registerEntityRenderer(digimon, CustomDigimonRender::new);
             }
 
@@ -115,7 +115,7 @@ public class ClientEvents {
 
             @SubscribeEvent
             public static void registerParticleFactories(final RenderNameTagEvent event){
-                if(event.getEntity() instanceof CustomDigimon cd){
+                if(event.getEntity() instanceof DigimonEntity cd){
                     event.setContent(Component.literal(
                             event.getContent().getString().replace("Digimon",I18n.get("entity.thedigimod." + cd.getLowerCaseSpecies()))
                     ));

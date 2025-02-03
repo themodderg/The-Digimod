@@ -6,9 +6,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.network.NetworkEvent;
 import net.modderg.thedigimod.TheDigiMod;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
+import net.modderg.thedigimod.server.entity.FlyingDigimonEntity;
+import net.modderg.thedigimod.server.entity.SwimmerDigimonEntity;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import net.modderg.thedigimod.server.packet.SToCLoadJsonDataPacket;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
 import net.modderg.thedigimod.server.events.EventsForgeBus;
 
 import java.io.FileWriter;
@@ -38,19 +40,16 @@ public class CToSEntityJoinedClientPacket {
     public void handle(Supplier<NetworkEvent.Context> context) {
 
         Entity entity = context.get().getSender().level().getEntity(id);
-        if(entity instanceof CustomDigimon cd){
+        if(entity instanceof DigimonEntity cd){
             JsonElement json = EventsForgeBus.THE_DIGIMON_RELOAD_LISTENER.jsonMap.get(new ResourceLocation(TheDigiMod.MOD_ID, cd.getLowerCaseSpecies()));
 
             if(json != null){
-                cd.jsonManager.applyJsonData(json, cd);
-
-                JsonElement hitbox = new JsonObject();
-                hitbox.getAsJsonObject().add("width", new JsonPrimitive(cd.getBbWidth()));
-                hitbox.getAsJsonObject().add("height", new JsonPrimitive(cd.getBbHeight()));
-
-                json.getAsJsonObject().add("hitbox", hitbox);
-
-                saveJsonMapToFile(cd.getLowerCaseSpecies(), json);
+//                cd.jsonManager.applyJsonData(json, cd);
+//
+//                JsonPrimitive array = new JsonPrimitive("swimmer");
+//                json.getAsJsonObject().add("movement_type", array);
+//
+//                saveJsonMapToFile(cd.getLowerCaseSpecies(), json);
 
                 PacketInit.sendToAll(new SToCLoadJsonDataPacket(cd.getId(), json.toString()));
             }

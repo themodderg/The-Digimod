@@ -8,7 +8,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.client.packet.*;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import net.modderg.thedigimod.server.sound.DigiSounds;
 
@@ -28,7 +28,7 @@ public class DigiviceScreenCommands {
         renderCommandWanderButton(screen, target);
         renderCommandWorkButton(screen, target);
         renderCommandInventoryButton(screen, target);
-        if(target instanceof CustomDigimon){
+        if(target instanceof DigimonEntity){
             renderCommandMemoryButton(screen, target);
             renderCommandLineButton(screen, target);
         }
@@ -171,7 +171,7 @@ public class DigiviceScreenCommands {
     public static void renderCommandLineButton(DigiviceScreen screen, Entity cd) {
 
         ImageButton attButton = new CommandImageButton(24, 46, 20, 20, 0, 0, 0, LINEBUTTON, 20, 20,
-                (button) -> Minecraft.getInstance().setScreen(new EvoTreeScreen(Component.empty(), (CustomDigimon) cd)));
+                (button) -> Minecraft.getInstance().setScreen(new EvoTreeScreen(Component.empty(), (DigimonEntity) cd)));
 
         screen.addRenderableWidget(attButton);
     }

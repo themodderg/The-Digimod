@@ -5,7 +5,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 
 public class CustomXpItem extends DigimonItem {
     public int xpId;
@@ -19,8 +19,8 @@ public class CustomXpItem extends DigimonItem {
 
     @Override
     public InteractionResult interactLivingEntity(ItemStack item, Player player, LivingEntity entity, InteractionHand hand) {
-        if(entity instanceof CustomDigimon){
-            CustomDigimon digimon = (CustomDigimon) entity;
+        if(entity instanceof DigimonEntity){
+            DigimonEntity digimon = (DigimonEntity) entity;
             if(!digimon.isEvolving()){
                 for(int i = 0; i < charges; i++)
                     if(!digimon.level().isClientSide())

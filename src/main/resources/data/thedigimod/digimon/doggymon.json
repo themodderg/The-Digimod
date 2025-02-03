@@ -22,5 +22,16 @@
   "hitbox": {
     "width": 1.0,
     "height": 1.7
-  }
+  },
+  "default_sp_move": "poop_throw",
+  "anims": [
+    "idle9",
+    "sit3",
+    "walk13",
+    "fly",
+    "attack6",
+    "shoot"
+  ],
+  "rider_offset": -0.30000001192092896,
+  "movement_type": "ground"
 }

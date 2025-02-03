@@ -2,20 +2,20 @@ package net.modderg.thedigimod.server.entity.goals;
 
 
 import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
-import net.modderg.thedigimod.server.entity.CustomSwimmerDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
+import net.modderg.thedigimod.server.entity.SwimmerDigimonEntity;
 
 public class DigimonFloatGoal extends FloatGoal {
 
-    CustomDigimon digimon;
+    DigimonEntity digimon;
 
-    public DigimonFloatGoal(CustomDigimon mob ) {
+    public DigimonFloatGoal(DigimonEntity mob ) {
         super(mob);
         digimon = mob;
     }
 
     @Override
     public boolean canUse() {
-        return super.canUse() && !(digimon instanceof CustomSwimmerDigimon);
+        return super.canUse() && !(digimon instanceof SwimmerDigimonEntity);
     }
 }

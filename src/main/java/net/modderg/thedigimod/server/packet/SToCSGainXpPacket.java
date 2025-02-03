@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.network.NetworkEvent;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 
 import java.util.function.Supplier;
 
@@ -32,7 +32,7 @@ public class SToCSGainXpPacket {
 
             Entity entity = Minecraft.getInstance().player.level().getEntity(id);
 
-            if(entity instanceof CustomDigimon cd)
+            if(entity instanceof DigimonEntity cd)
                 cd.gainSpecificXp(xp);
         });
     }

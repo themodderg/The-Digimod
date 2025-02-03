@@ -4,7 +4,7 @@ import com.google.gson.JsonParser;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.network.NetworkEvent;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import software.bernie.geckolib.util.ClientUtils;
 
 import java.util.function.Supplier;
@@ -30,7 +30,7 @@ public class SToCLoadJsonDataPacket {
     public void handle(Supplier<NetworkEvent.Context> context) {
         context.get().enqueueWork(()->{
             Entity entity = ClientUtils.getLevel().getEntity(id);
-            if(entity instanceof CustomDigimon cd)
+            if(entity instanceof DigimonEntity cd)
                 cd.jsonManager.applyJsonData(JsonParser.parseString(json), cd);
         });
     }

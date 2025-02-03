@@ -22,5 +22,15 @@
   "hitbox": {
     "width": 1.0,
     "height": 2.5
-  }
+  },
+  "default_sp_move": "poop_throw",
+  "anims": [
+    "idle8",
+    "sit",
+    "walk7",
+    "fly",
+    "attack5",
+    "shoot5"
+  ],
+  "movement_type": "ground"
 }

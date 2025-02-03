@@ -4,7 +4,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.network.NetworkEvent;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 
 import java.util.function.Supplier;
 
@@ -27,7 +27,7 @@ public class CToSOpenDigiInventoryPacket {
         ServerPlayer player = context.get().getSender();
         Entity entity = player.level().getEntity(id);
 
-        if (entity instanceof CustomDigimon digimon && digimon.isOwnedBy(player)) {
+        if (entity instanceof DigimonEntity digimon && digimon.isOwnedBy(player)) {
             digimon.openMenu(player);
         }
     }

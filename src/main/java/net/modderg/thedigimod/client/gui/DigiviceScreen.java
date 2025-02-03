@@ -1,6 +1,5 @@
 package net.modderg.thedigimod.client.gui;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Renderable;
@@ -12,7 +11,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.sound.DigiSounds;
 import org.jetbrains.annotations.NotNull;
 
@@ -76,7 +75,7 @@ public class DigiviceScreen extends Screen {
         int height = minecraft.getWindow().getGuiScaledHeight();
         int width = minecraft.getWindow().getGuiScaledWidth();
 
-        if (targetDigimon instanceof CustomDigimon cd)
+        if (targetDigimon instanceof DigimonEntity cd)
             renderAnalysisGui(this, guiGraphics, width, height, cd);
 
         super.render(guiGraphics, mouseX, mouseY, partialTicks);

@@ -7,7 +7,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import net.modderg.thedigimod.server.packet.StoCLaserScalePacket;
 import org.jetbrains.annotations.NotNull;
@@ -31,7 +31,7 @@ public class ProjectileLaserDefault extends ProjectileDefault {
     protected void onHitEntity(EntityHitResult hitted) {}
 
     @Override
-    public void performRangedAttack(@NotNull CustomDigimon mob, @NotNull LivingEntity target){
+    public void performRangedAttack(@NotNull DigimonEntity mob, @NotNull LivingEntity target){
 
         this.setBaseDamage(mob.getCurrentLevel());
 
@@ -71,7 +71,7 @@ public class ProjectileLaserDefault extends ProjectileDefault {
     }
 
     @Override
-    protected float hurtAndCalculateDigimonDamage(CustomDigimon cd, CustomDigimon hcd) {
+    protected float hurtAndCalculateDigimonDamage(DigimonEntity cd, DigimonEntity hcd) {
         return super.hurtAndCalculateDigimonDamage(cd, hcd) * 0.8f;
     }
 }

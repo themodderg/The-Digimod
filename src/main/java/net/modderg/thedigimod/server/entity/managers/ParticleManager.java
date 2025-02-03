@@ -10,7 +10,7 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.RegistryObject;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.client.particles.DigitalParticles;
 
 import java.util.Random;
@@ -40,7 +40,7 @@ public class ParticleManager {
         }
     }
 
-    public void spawnEvoParticles(CustomDigimon digimon) {
+    public void spawnEvoParticles(DigimonEntity digimon) {
         for(int i = 0; i < 360; i++) {
             if(random.nextInt(0,20) == 5) {
                 digimon.level().addParticle(DigitalParticles.EVO_PARTICLES.get(),
@@ -69,7 +69,7 @@ public class ParticleManager {
         }
     }
 
-    public void finishEvoParticles(CustomDigimon digimon){
+    public void finishEvoParticles(DigimonEntity digimon){
 
         ParticleOptions particle = DigitalParticles.EVO_PARTICLES.get();
         double multiplier = 0.2d;

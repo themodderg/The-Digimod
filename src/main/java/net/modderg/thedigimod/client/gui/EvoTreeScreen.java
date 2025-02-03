@@ -15,8 +15,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.client.packet.CToSGetTreeStringsPacket;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
-import net.modderg.thedigimod.server.entity.managers.EvolutionCondition;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import org.jetbrains.annotations.NotNull;
 
@@ -36,11 +35,11 @@ public class EvoTreeScreen extends Screen {
     }
 
     public String treeString;
-    public CustomDigimon targetDigimon;
+    public DigimonEntity targetDigimon;
     int guiOffset = 0;
     int treeHeight = 0;
 
-    public EvoTreeScreen(Component p_96550_, CustomDigimon targetDigimon) {
+    public EvoTreeScreen(Component p_96550_, DigimonEntity targetDigimon) {
         super(p_96550_);
         this.targetDigimon = targetDigimon;
     }

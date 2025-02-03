@@ -44,5 +44,19 @@
   "xps": [
     4
   ],
-  "evo_stage": 2
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.0,
+    "height": 1.75
+  },
+  "default_sp_move": "petit_twister",
+  "anims": [
+    "idle3",
+    "sit",
+    "walk7",
+    "fly4",
+    "attack",
+    "shoot5"
+  ],
+  "movement_type": "flyer"
 }

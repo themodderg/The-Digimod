@@ -6,7 +6,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.network.NetworkEvent;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 
 import java.util.function.Supplier;
 
@@ -34,7 +34,7 @@ public class CToSAttackCommandPacket {
 
         if (entity instanceof LivingEntity lvEntity) {
             AABB searchArea = new AABB(player.blockPosition()).inflate(15d);
-            player.level().getEntitiesOfClass(CustomDigimon.class, searchArea).stream().filter(d -> d.isOwnedBy(player))
+            player.level().getEntitiesOfClass(DigimonEntity.class, searchArea).stream().filter(d -> d.isOwnedBy(player))
                     .forEach(d -> d.setTarget(lvEntity));
         }
     }

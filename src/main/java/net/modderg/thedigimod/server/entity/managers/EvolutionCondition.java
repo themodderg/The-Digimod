@@ -4,21 +4,21 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.CommonColors;
 import net.modderg.thedigimod.TheDigiMod;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.client.gui.DigiviceScreenStats;
 
 import java.util.LinkedList;
 
 public class EvolutionCondition {
 
-    private CustomDigimon digimon = null;
+    private DigimonEntity digimon = null;
     private boolean alwaysTrue = false;
 
     private String evolution;
 
     private String rank = "zero";
 
-    public EvolutionCondition(CustomDigimon cd){
+    public EvolutionCondition(DigimonEntity cd){
         this.digimon = cd;
     }
 
@@ -26,7 +26,7 @@ public class EvolutionCondition {
         this.evolution = cd;
     }
 
-    public EvolutionCondition setDigimon(CustomDigimon cd){
+    public EvolutionCondition setDigimon(DigimonEntity cd){
         this.digimon = cd;
         return this;
     }
@@ -85,7 +85,7 @@ public class EvolutionCondition {
     class SpecificXpOverCondition extends EvolutionCondition {
         private final int xpId;
         private final int min;
-        public SpecificXpOverCondition(CustomDigimon cd, int xpId, int min) {super(cd);this.xpId = xpId;this.min = min;}
+        public SpecificXpOverCondition(DigimonEntity cd, int xpId, int min) {super(cd);this.xpId = xpId;this.min = min;}
 
         @Override
         public boolean checkConditions(){return digimon.getSpecificGainedXps(xpId) >= min;}
@@ -106,7 +106,7 @@ public class EvolutionCondition {
 
     class MoodEvolutionCondition extends EvolutionCondition {
         private final String mood;
-        public MoodEvolutionCondition(CustomDigimon cd, String mood) {super(cd);this.mood = mood;}
+        public MoodEvolutionCondition(DigimonEntity cd, String mood) {super(cd);this.mood = mood;}
 
         @Override
         public boolean checkConditions(){return digimon.moodManager.getMood().equals(mood);}
@@ -123,7 +123,7 @@ public class EvolutionCondition {
 
     class MaxCareMistakesCondition extends EvolutionCondition {
         private final int max;
-        public MaxCareMistakesCondition(CustomDigimon cd, int max) {super(cd);this.max = max;}
+        public MaxCareMistakesCondition(DigimonEntity cd, int max) {super(cd);this.max = max;}
 
         @Override
         public boolean checkConditions(){return digimon.getCareMistakesStat() <= max;}
@@ -140,7 +140,7 @@ public class EvolutionCondition {
 
     class MinWinsCondition extends EvolutionCondition {
         private final int min;
-        public MinWinsCondition(CustomDigimon cd, int min) {super(cd);this.min = min;}
+        public MinWinsCondition(DigimonEntity cd, int min) {super(cd);this.min = min;}
 
         @Override
         public boolean checkConditions(){return digimon.getBattlesStat() >= min;}

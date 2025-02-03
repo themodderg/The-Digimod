@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 
 import java.util.stream.IntStream;
 
@@ -24,7 +24,7 @@ public class ProfessionTreeGrower extends ProfessionAbstractGoal{
     ChestBlockEntity foundChest = null;
     BlockPos dirt = null;
 
-    public ProfessionTreeGrower(CustomDigimon cd) {
+    public ProfessionTreeGrower(DigimonEntity cd) {
         super(cd);
     }
 

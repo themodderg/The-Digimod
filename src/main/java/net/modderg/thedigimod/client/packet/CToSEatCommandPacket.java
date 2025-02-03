@@ -6,7 +6,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.network.NetworkEvent;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import oshi.util.tuples.Pair;
 
 import java.util.function.Supplier;
@@ -30,18 +30,18 @@ public class CToSEatCommandPacket {
             ServerPlayer player = context.get().getSender();
 
             if(id != -1) {
-                if(player.level().getEntity(id) instanceof CustomDigimon cd)
+                if(player.level().getEntity(id) instanceof DigimonEntity cd)
                     giveFoodToDigimon(cd, player);
             } else {
                 AABB searchArea = new AABB(player.blockPosition()).inflate(15d);
 
-                player.level().getEntitiesOfClass(CustomDigimon.class, searchArea).stream().filter(d -> d.isOwnedBy(player))
+                player.level().getEntitiesOfClass(DigimonEntity.class, searchArea).stream().filter(d -> d.isOwnedBy(player))
                         .forEach(d-> giveFoodToDigimon(d, player));
             }
         });
     }
 
-    public void giveFoodToDigimon(CustomDigimon cd, Player player){
+    public void giveFoodToDigimon(DigimonEntity cd, Player player){
         ItemStack foodItem = player.getInventory().items.stream()
                 .filter(item -> cd.getDiet().isPartOfDiet(item))
                 .findFirst().orElse(ItemStack.EMPTY);

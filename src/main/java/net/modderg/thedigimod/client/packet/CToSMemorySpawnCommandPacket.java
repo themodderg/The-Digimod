@@ -5,7 +5,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.network.NetworkEvent;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.item.TDItems;
 import net.modderg.thedigimod.server.item.custom.DigiMemory;
 
@@ -33,7 +33,7 @@ public class CToSMemorySpawnCommandPacket {
         context.get().enqueueWork(()->{
             Entity entity = context.get().getSender().level().getEntity(uuid);
 
-            if (entity instanceof CustomDigimon cd) {
+            if (entity instanceof DigimonEntity cd) {
 
                 if(cd.isEvolving())
                     return;

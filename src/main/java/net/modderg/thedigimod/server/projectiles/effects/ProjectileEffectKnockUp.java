@@ -2,7 +2,7 @@ package net.modderg.thedigimod.server.projectiles.effects;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import net.modderg.thedigimod.server.entity.CustomFlyingDigimon;
+import net.modderg.thedigimod.server.entity.FlyingDigimonEntity;
 
 public class ProjectileEffectKnockUp extends ProjectileEffect {
     @Override
@@ -12,7 +12,7 @@ public class ProjectileEffectKnockUp extends ProjectileEffect {
 
         Vec3 newMotion;
 
-        if(target instanceof CustomFlyingDigimon cd && cd.getMovementID() == 2)
+        if(target instanceof FlyingDigimonEntity cd && cd.getMovementID() == 2)
             newMotion = new Vec3(currentMotion.x, 0.15f, currentMotion.z);
         else newMotion = new Vec3(currentMotion.x, 1.0f, currentMotion.z);
 

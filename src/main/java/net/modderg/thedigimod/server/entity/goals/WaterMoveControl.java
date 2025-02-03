@@ -3,12 +3,12 @@ package net.modderg.thedigimod.server.entity.goals;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 
 public class WaterMoveControl extends MoveControl {
-    private final CustomDigimon digimon;
+    private final DigimonEntity digimon;
 
-    public WaterMoveControl(CustomDigimon p_27501_) {
+    public WaterMoveControl(DigimonEntity p_27501_) {
         super(p_27501_);
         this.digimon = p_27501_;
     }

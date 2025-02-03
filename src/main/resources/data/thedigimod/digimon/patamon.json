@@ -68,5 +68,19 @@
   "xps": [
     8
   ],
-  "evo_stage": 2
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.5,
+    "height": 1.5
+  },
+  "default_sp_move": "bullet",
+  "anims": [
+    "idle5",
+    "sit2",
+    "walk",
+    "fly4",
+    "attack10",
+    "attack10"
+  ],
+  "movement_type": "flyer"
 }

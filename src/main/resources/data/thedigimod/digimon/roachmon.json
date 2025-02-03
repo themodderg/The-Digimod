@@ -17,5 +17,19 @@
   "xps": [
     2
   ],
-  "evo_stage": 3
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.0,
+    "height": 2.0
+  },
+  "default_sp_move": "poop_throw",
+  "anims": [
+    "idle8",
+    "sit3",
+    "walk9",
+    "fly",
+    "attack5",
+    "attack"
+  ],
+  "movement_type": "ground"
 }

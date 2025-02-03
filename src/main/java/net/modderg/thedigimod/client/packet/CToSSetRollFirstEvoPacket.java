@@ -1,10 +1,8 @@
 package net.modderg.thedigimod.client.packet;
 
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.phys.AABB;
 import net.minecraftforge.network.NetworkEvent;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 
 import java.util.function.Supplier;
 
@@ -29,7 +27,7 @@ public class CToSSetRollFirstEvoPacket {
     public void handle(Supplier<NetworkEvent.Context> context) {
         context.get().enqueueWork(
                 () -> {
-                    if(context.get().getSender().level().getEntity(id) instanceof CustomDigimon cd)
+                    if(context.get().getSender().level().getEntity(id) instanceof DigimonEntity cd)
                         cd.setRollFirstEvo(idx);
                 }
         );

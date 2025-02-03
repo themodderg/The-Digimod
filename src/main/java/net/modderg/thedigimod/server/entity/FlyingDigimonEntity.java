@@ -24,8 +24,8 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 import static net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED;
 
-public class CustomFlyingDigimon extends CustomDigimon implements PlayerRideableJumping {
-    protected CustomFlyingDigimon(EntityType<? extends TamableAnimal> p_21803_, Level p_21804_) {
+public class FlyingDigimonEntity extends DigimonEntity implements PlayerRideableJumping {
+    protected FlyingDigimonEntity(EntityType<? extends TamableAnimal> p_21803_, Level p_21804_) {
         super(p_21803_, p_21804_);
     }
 
@@ -147,11 +147,11 @@ public class CustomFlyingDigimon extends CustomDigimon implements PlayerRideable
 
     //Animations
 
-    protected AnimationController<CustomDigimon> getMovementController(){
+    protected AnimationController<DigimonEntity> getMovementController(){
         return flyingAnimController(this);
     }
 
-    public static <T extends CustomDigimon & GeoEntity> AnimationController<T> flyingAnimController(T digimon) {
+    public static <T extends DigimonEntity & GeoEntity> AnimationController<T> flyingAnimController(T digimon) {
         return new AnimationController<>(digimon, "movement", 10, event -> {
 
             long time = digimon.level().getDayTime() % 24000;

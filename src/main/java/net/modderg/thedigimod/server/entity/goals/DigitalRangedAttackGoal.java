@@ -5,10 +5,10 @@ import java.util.EnumSet;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 
 public class DigitalRangedAttackGoal<T extends net.minecraft.world.entity.Mob & RangedAttackMob> extends Goal {
-    private final CustomDigimon mob;
+    private final DigimonEntity mob;
     private int attackIntervalMin;
     private int attackTime = 1;
     private final double speedTowardsTarget;
@@ -18,7 +18,7 @@ public class DigitalRangedAttackGoal<T extends net.minecraft.world.entity.Mob & 
     private int changeDirectionTicks = 0;
     private boolean strafeLeft = false;
 
-    public DigitalRangedAttackGoal(CustomDigimon mob, double speedTowardsTarget, int attackIntervalMin, float maxAttackDistance) {
+    public DigitalRangedAttackGoal(DigimonEntity mob, double speedTowardsTarget, int attackIntervalMin, float maxAttackDistance) {
         this.mob = mob;
         this.speedTowardsTarget = speedTowardsTarget;
         this.attackIntervalMin = attackIntervalMin;

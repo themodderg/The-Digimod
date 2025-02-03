@@ -17,5 +17,20 @@
   "xps": [
     0
   ],
-  "evo_stage": 3
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.0,
+    "height": 2.35
+  },
+  "default_sp_move": "mega_flame",
+  "anims": [
+    "idle3",
+    "sit6",
+    "walk9",
+    "fly",
+    "attack6",
+    "shoot"
+  ],
+  "rider_offset": 0.15,
+  "movement_type": "ground"
 }

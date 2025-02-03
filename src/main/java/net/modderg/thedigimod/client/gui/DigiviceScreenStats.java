@@ -15,7 +15,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.client.packet.CToSSetRollFirstEvoPacket;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.entity.managers.EvolutionCondition;
 import net.modderg.thedigimod.server.item.TDItems;
 import net.modderg.thedigimod.server.packet.PacketInit;
@@ -33,7 +33,7 @@ public class DigiviceScreenStats {
     private static final ResourceLocation DATA_GUI = new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/left_gui.png");
     private static final ResourceLocation EVO_GUI = new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/digimon_gui2.png");
 
-    public static void renderAnalysisGui(DigiviceScreen screen, GuiGraphics guiGraphics, int screenWidth, int screenHeight, CustomDigimon cd) {
+    public static void renderAnalysisGui(DigiviceScreen screen, GuiGraphics guiGraphics, int screenWidth, int screenHeight, DigimonEntity cd) {
         if (guiId == 0)
             renderDigimonStatInfo(guiGraphics, cd);
         else if (guiId == 1)
@@ -43,7 +43,7 @@ public class DigiviceScreenStats {
     }
 
 
-    private static void renderDigimonDataInfo(GuiGraphics guiGraphics, CustomDigimon cd){
+    private static void renderDigimonDataInfo(GuiGraphics guiGraphics, DigimonEntity cd){
         guiGraphics.blit(DATA_GUI,guiGraphics.guiWidth()-95,guiGraphics.guiHeight()-115,0,0,95,115,
                 95,115);
 
@@ -61,7 +61,7 @@ public class DigiviceScreenStats {
         );
     }
 
-    private static void renderDigimonStatInfo(GuiGraphics guiGraphics, CustomDigimon cd){
+    private static void renderDigimonStatInfo(GuiGraphics guiGraphics, DigimonEntity cd){
 
         int lvl = cd.getCurrentLevel();
 
@@ -90,7 +90,7 @@ public class DigiviceScreenStats {
         graphics.blit(EVO_GUI, x, y, 0, startX, startY, width, height, 160, 176);
     }
 
-    private static void renderDigimonEvolutionInfo(DigiviceScreen screen, GuiGraphics graphics, int screenWidth, int screenHeight, CustomDigimon cd){
+    private static void renderDigimonEvolutionInfo(DigiviceScreen screen, GuiGraphics graphics, int screenWidth, int screenHeight, DigimonEntity cd){
 
         Minecraft minecraft = Minecraft.getInstance();
         Window window = minecraft.getWindow();
@@ -194,7 +194,7 @@ public class DigiviceScreenStats {
         }
     }
 
-    private static void renderProfessionIcons(GuiGraphics graphics, int screenWidth, int screenHeight, CustomDigimon cd){
+    private static void renderProfessionIcons(GuiGraphics graphics, int screenWidth, int screenHeight, DigimonEntity cd){
 
         if(cd.profession != null)
             switch (cd.profession) {
@@ -291,7 +291,7 @@ public class DigiviceScreenStats {
 
     static final ResourceLocation EMPTYPIC = new ResourceLocation(TheDigiMod.MOD_ID,"textures/icons/empty.png");
 
-    public static void renderEvoRouteButton(DigiviceScreen screen, CustomDigimon cd, int index, int x, int y) {
+    public static void renderEvoRouteButton(DigiviceScreen screen, DigimonEntity cd, int index, int x, int y) {
         ImageButton attButton = new ImageButton(x, y, 20, 20, 19, 19, 0, EMPTYPIC, 20, 20,
                 (button) -> {
                     cd.setRollFirstEvo(index);

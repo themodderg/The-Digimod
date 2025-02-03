@@ -5,14 +5,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.level.pathfinder.SwimNodeEvaluator;
 import net.minecraft.world.phys.Vec3;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import org.jetbrains.annotations.NotNull;
 
 public class DigitalWaterPathNavigation extends WaterBoundPathNavigation {
 
-    CustomDigimon digimon;
+    DigimonEntity digimon;
 
-    public DigitalWaterPathNavigation(CustomDigimon p_26594_, Level p_26595_) {
+    public DigitalWaterPathNavigation(DigimonEntity p_26594_, Level p_26595_) {
         super(p_26594_, p_26595_);
         this.digimon = p_26594_;
     }

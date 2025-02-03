@@ -56,5 +56,19 @@
   "xps": [
     7
   ],
-  "evo_stage": 2
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 0.75,
+    "height": 1.5
+  },
+  "default_sp_move": "night_of_fire",
+  "anims": [
+    "idle3",
+    "sit3",
+    "walk5",
+    "fly",
+    "attack7",
+    "shoot2"
+  ],
+  "movement_type": "ground"
 }

@@ -21,5 +21,15 @@
   "hitbox": {
     "width": 1.0,
     "height": 1.75
-  }
+  },
+  "default_sp_move": "poison_breath",
+  "anims": [
+    "idle8",
+    "sit7",
+    "fly4",
+    "fly4",
+    "attack7",
+    "shoot"
+  ],
+  "movement_type": "ground"
 }

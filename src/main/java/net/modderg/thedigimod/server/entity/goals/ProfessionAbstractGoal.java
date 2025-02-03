@@ -3,7 +3,7 @@ package net.modderg.thedigimod.server.entity.goals;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.phys.Vec3;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 
 import java.util.Collections;
 import java.util.List;
@@ -13,7 +13,7 @@ import java.util.stream.IntStream;
 
 public class ProfessionAbstractGoal extends Goal {
 
-    protected CustomDigimon digimon;
+    protected DigimonEntity digimon;
 
     int workCount = 80;
 
@@ -21,7 +21,7 @@ public class ProfessionAbstractGoal extends Goal {
 
     int resetCount = resetValue;
 
-    public ProfessionAbstractGoal(CustomDigimon cd){
+    public ProfessionAbstractGoal(DigimonEntity cd){
         digimon = cd;
     }
 

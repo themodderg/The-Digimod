@@ -60,5 +60,19 @@
     1,
     7
   ],
-  "evo_stage": 2
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.0,
+    "height": 1.5
+  },
+  "default_sp_move": "bear_punch",
+  "anims": [
+    "idle10",
+    "sit3",
+    "walk9",
+    "fly",
+    "attack13",
+    "shoot8"
+  ],
+  "movement_type": "ground"
 }

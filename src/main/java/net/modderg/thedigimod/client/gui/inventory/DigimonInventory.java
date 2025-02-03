@@ -7,7 +7,7 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.common.util.INBTSerializable;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.ItemStackHandler;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 
 public class DigimonInventory implements INBTSerializable<CompoundTag> {
 
@@ -15,9 +15,9 @@ public class DigimonInventory implements INBTSerializable<CompoundTag> {
 
     private final LazyOptional<ItemStackHandler> inventoryCapability;
 
-    private final CustomDigimon digimon;
+    private final DigimonEntity digimon;
 
-    public DigimonInventory(CustomDigimon digimon, int sum) {
+    public DigimonInventory(DigimonEntity digimon, int sum) {
 
         this.digimon = digimon;
 

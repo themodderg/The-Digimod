@@ -9,17 +9,17 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.SlotItemHandler;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 
 public class DigimonMenu extends AbstractContainerMenu {
-    private final CustomDigimon digimon;
+    private final DigimonEntity digimon;
 
     public DigimonMenu(int container_id, Inventory playerInventory, Entity digimon) {
         super(InitMenu.DIGIMON_CONTAINER.get(), container_id);
-        this.digimon = (CustomDigimon) digimon;
+        this.digimon = (DigimonEntity) digimon;
 
         createPlayerHotbar(playerInventory);
         createPlayerInventory(playerInventory);
@@ -30,7 +30,7 @@ public class DigimonMenu extends AbstractContainerMenu {
         this(container_id, playerInventory, Objects.requireNonNull(playerInventory.player.level().getEntity(extraData.readInt())));
     }
 
-    public CustomDigimon getDigimon() {
+    public DigimonEntity getDigimon() {
         return digimon;
     }
 
@@ -45,7 +45,7 @@ public class DigimonMenu extends AbstractContainerMenu {
                 addSlot(new Slot(playerInventory, 9 + column + row * 9, 8 + column * 18, 84 + row*18));
     }
 
-    private void createDigimonInventory(CustomDigimon digimon){
+    private void createDigimonInventory(DigimonEntity digimon){
         digimon.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(inventory -> {
 
             int maxColumn = !digimon.isBaby() ? inventory.getSlots()/3 : 3;

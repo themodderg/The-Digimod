@@ -3,11 +3,11 @@ package net.modderg.thedigimod.server.entity.managers;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.entity.goals.*;
 import net.modderg.thedigimod.server.item.diets.DietInit;
 
-import java.util.Objects;
+import java.util.Arrays;
 import java.util.stream.IntStream;
 
 public class DigimonJsonDataManager {
@@ -18,7 +18,7 @@ public class DigimonJsonDataManager {
         return profession;
     }
 
-    public void applyJsonData(JsonElement jsonElement, CustomDigimon digimon) {
+    public void applyJsonData(JsonElement jsonElement, DigimonEntity digimon) {
         if (jsonElement != null) {
 
             JsonObject json = jsonElement.getAsJsonObject();
@@ -29,6 +29,9 @@ public class DigimonJsonDataManager {
             if(json.has("evo_stage"))
                 digimon.setEvoStage(json.getAsJsonPrimitive("evo_stage").getAsInt());
 
+            if(json.has("rider_offset"))
+                digimon.setMountDigimon(json.getAsJsonPrimitive("rider_offset").getAsFloat());
+
             if(json.has("xps")){
 
                 JsonArray array = json.getAsJsonArray("xps");
@@ -38,19 +41,29 @@ public class DigimonJsonDataManager {
                 digimon.setXpDrop(xps);
             }
 
+            if(json.has("anims")){
+
+                JsonArray anims = json.getAsJsonArray("anims");
+
+                digimon.setAnimations(
+                        anims.get(0).getAsString(),
+                        anims.get(1).getAsString(),
+                        anims.get(2).getAsString(),
+                        anims.get(3).getAsString(),
+                        anims.get(4).getAsString(),
+                        anims.get(5).getAsString()
+                );
+            }
+
             if(json.has("evolutions")){
 
                 JsonObject evolutions = json.getAsJsonObject("evolutions");
 
-                EvolutionCondition[] conds = evolutions.keySet().stream().map(name -> getEvoConditionFronJson(
+                EvolutionCondition[] conds = evolutions.keySet().stream().map(name -> getEvConditionFromJson(
                                 evolutions.getAsJsonObject(name).getAsJsonObject("conditions"), name, digimon))
                         .toList().toArray(new EvolutionCondition[0]);
 
-                digimon.evolutionConditions = IntStream.range(0, conds.length)
-                        .mapToObj(i -> {
-                            conds[i].setDigimon(digimon);
-                            return conds[i];
-                        })
+                digimon.evolutionConditions = Arrays.stream(conds).peek(cond -> cond.setDigimon(digimon))
                         .toArray(EvolutionCondition[]::new);
             }
 
@@ -70,12 +83,15 @@ public class DigimonJsonDataManager {
             if(json.has("diet"))
                 digimon.setDiet(DietInit.getDiet(json.getAsJsonPrimitive("diet").getAsString()));
 
+            if(json.has("default_sp_move") && digimon.getSpMoveName().equals("unnamed"))
+                digimon.setSpMoveName(json.getAsJsonPrimitive("default_sp_move").getAsString());
+
             if(digimon.getDiet()==DietInit.CRAP_DIET)
                 digimon.goalSelector.addGoal(8, new EatShitGoal(digimon));
         }
     }
 
-    public EvolutionCondition getEvoConditionFronJson(JsonObject json, String name, CustomDigimon digimon) {
+    public EvolutionCondition getEvConditionFromJson(JsonObject json, String name, DigimonEntity digimon) {
         EvolutionCondition evo = new EvolutionCondition(name).setDigimon(digimon);
 
         if(json.has("rank"))

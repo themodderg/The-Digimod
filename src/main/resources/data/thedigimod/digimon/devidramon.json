@@ -22,5 +22,19 @@
     7,
     0
   ],
-  "evo_stage": 3
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.0,
+    "height": 2.2
+  },
+  "default_sp_move": "death_claw",
+  "anims": [
+    "idle8",
+    "sit6",
+    "walk9",
+    "fly6",
+    "attack13",
+    "shoot7"
+  ],
+  "movement_type": "flyer"
 }

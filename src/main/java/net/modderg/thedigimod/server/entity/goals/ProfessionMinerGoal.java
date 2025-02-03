@@ -5,13 +5,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 
 public class ProfessionMinerGoal extends ProfessionAbstractGoal{
 
     BlockPos targetBlock = null;
 
-    public ProfessionMinerGoal(CustomDigimon cd) {
+    public ProfessionMinerGoal(DigimonEntity cd) {
         super(cd);
     }
 

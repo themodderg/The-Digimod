@@ -10,5 +10,19 @@
   "xps": [
     0
   ],
-  "evo_stage": 1
+  "evo_stage": 1,
+  "hitbox": {
+    "width": 0.9,
+    "height": 1.2
+  },
+  "default_sp_move": "bullet",
+  "anims": [
+    "idle5",
+    "sit7",
+    "walk7",
+    "fly",
+    "attack8",
+    "shoot"
+  ],
+  "movement_type": "ground"
 }

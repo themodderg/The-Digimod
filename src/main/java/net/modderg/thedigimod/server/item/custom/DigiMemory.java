@@ -13,7 +13,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.sound.DigiSounds;
 import org.jetbrains.annotations.NotNull;
 
@@ -37,7 +37,7 @@ public class DigiMemory extends DigimonItem {
         return super.useOn(context);
     }
 
-    public void storeEntityInItem(CustomDigimon entity, ItemStack stack) {
+    public void storeEntityInItem(DigimonEntity entity, ItemStack stack) {
         entity.playSound(DigiSounds.MEMORY_SAVE_SOUND.get(), 0.25F, 1.2F);
         CompoundTag nbt = new CompoundTag();
         CompoundTag entityNbt = entity.serializeNBT();
@@ -50,7 +50,7 @@ public class DigiMemory extends DigimonItem {
     public void recreateEntityFromItem(Level level, ItemStack stack, Vec3 pos) {
         if (stack.hasTag() && stack.getTag().contains("StoredDigimon")) {
             CompoundTag entityNbt = stack.getTag().getCompound("StoredDigimon");
-            CustomDigimon entity = (CustomDigimon) EntityType.create(entityNbt, level).get();
+            DigimonEntity entity = (DigimonEntity) EntityType.create(entityNbt, level).get();
             entity.setPos(pos);
             level.addFreshEntity(entity);
         }

@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.modderg.thedigimod.server.entity.CustomDigimon;
+import net.modderg.thedigimod.server.entity.DigimonEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -28,7 +28,7 @@ public class StatUpItem extends DigimonItem {
 
     @Override
     public @NotNull InteractionResult interactLivingEntity(ItemStack item, Player player, LivingEntity entity, InteractionHand hand) {
-        if(entity instanceof CustomDigimon cd && (player.isCreative() || cd.isTame())){
+        if(entity instanceof DigimonEntity cd && (player.isCreative() || cd.isTame())){
             if(stat == "attack"){
                 cd.setAttackStat(cd.getAttackStat() + addition);
             } else if(stat == "spattack"){
