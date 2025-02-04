@@ -18,6 +18,6 @@
     "attack7",
     "shoot8"
   ],
-  "rider_offset": -0.20000000298023224,
+  "rider_offset": -0.2,
   "movement_type": "ground"
 }

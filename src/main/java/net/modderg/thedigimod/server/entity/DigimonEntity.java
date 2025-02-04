@@ -727,13 +727,8 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
             DigimonEntity rider = null;
 
-            if(chanceOverHundred(5))
-                if(this.isMountDigimon)
-                    rider = GroupsDigimon.riderDigimon.get(random.nextInt(GroupsDigimon.riderDigimon.size())).get()
-                            .create(this.level());
-                else if(this.isBaby2())
-                    rider = GroupsDigimon.baby2Digimon.get(random.nextInt(GroupsDigimon.baby2Digimon.size())).get()
-                            .create(this.level());
+//            if(chanceOverHundred(5))
+
 
             if(rider != null){
                 rider.setPos(this.position());

@@ -31,6 +31,6 @@
     "attack3",
     "shoot6"
   ],
-  "rider_offset": -0.15000000596046448,
+  "rider_offset": -0.15,
   "movement_type": "ground"
 }
