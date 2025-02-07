@@ -12,8 +12,10 @@ import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.server.TDEntitiesJsonLoad;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -26,24 +28,12 @@ public class TDEntities {
 
     public static void register(IEventBus bus) {
         DIGIMONS.register(bus);
-        init();
+        registerEntitesFromJsonData();
     }
+
+    public static Set<RegistryObject<EntityType<DigimonEntity>>> AQUATIC_DIGIMON = new HashSet<>();
 
     public static DeferredRegister<EntityType<?>> DIGIMONS = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, TheDigiMod.MOD_ID);
-
-    public static Map<String, RegistryObject<EntityType<?>>> digimonMap;
-
-    public static void init() {
-
-        registerEntitesFromJsonData();
-
-        List<RegistryObject<EntityType<?>>> digimonList = DIGIMONS.getEntries().stream().toList();
-        List<String> digimonNameList = DIGIMONS.getEntries().stream().map(e -> e.getId().getPath()).toList();
-
-        digimonMap = IntStream.range(0, digimonNameList.size())
-                .boxed()
-                .collect(Collectors.toMap(digimonNameList::get, digimonList::get));
-    }
 
     public static void registerEntitesFromJsonData(){
         for(String digimonName: TDEntitiesJsonLoad.getDigimonData().keySet()){
@@ -56,12 +46,15 @@ public class TDEntities {
             float width = dimensions.get("width").getAsJsonPrimitive().getAsFloat();
             float height = dimensions.get("height").getAsJsonPrimitive().getAsFloat();
 
-            DIGIMONS.register(digimonName,
+            RegistryObject<EntityType<DigimonEntity>> registeredDigimon = DIGIMONS.register(digimonName,
                     () -> EntityType.Builder.<DigimonEntity>of((type, world) ->
                             createDigimonWithJsonData(type, world, movType, data)
                             , MobCategory.CREATURE)
                     .sized(width, height)
-                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "botamon").toString()));
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, digimonName).toString()));
+
+            if (movType.equals("swimmer"))
+                AQUATIC_DIGIMON.add(registeredDigimon);
         }
     }
 

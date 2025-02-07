@@ -19,20 +19,9 @@ public class InitGoods {
 
     public static void register(IEventBus bus) {
         GOODS.register(bus);
-        init();
     }
 
     public static DeferredRegister<EntityType<?>> GOODS = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, TheDigiMod.MOD_ID);
-
-    public static Map<String, RegistryObject<EntityType<?>>> goodMap;
-    public static void init() {
-        List<RegistryObject<EntityType<?>>> digimonList = GOODS.getEntries().stream().toList();
-        List<String> digimonNameList = GOODS.getEntries().stream().map(e -> e.getId().getPath()).toList();
-
-        goodMap = IntStream.range(0, digimonNameList.size())
-                .boxed()
-                .collect(Collectors.toMap(digimonNameList::get, digimonList::get));
-    }
 
     //training goods
     public static final RegistryObject<EntityType<AbstractTrainingGood>> PUNCHING_BAG = GOODS.register("punching_bag",

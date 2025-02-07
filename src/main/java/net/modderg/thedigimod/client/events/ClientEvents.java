@@ -50,19 +50,16 @@ public class ClientEvents {
         @SubscribeEvent
         public static void registerEntityRenders(EntityRenderersEvent.RegisterRenderers event) {
 
-            for (String s: TDEntities.digimonMap.keySet()){
-                EntityType<DigimonEntity> digimon = (EntityType<DigimonEntity>) TDEntities.digimonMap.get(s).get();
-                event.registerEntityRenderer(digimon, CustomDigimonRender::new);
+            for (RegistryObject<EntityType<?>> digimon: TDEntities.DIGIMONS.getEntries()){
+                event.registerEntityRenderer((EntityType<? extends DigimonEntity>) digimon.get(), CustomDigimonRender::new);
             }
 
-            for (String s: InitGoods.goodMap.keySet()){
-                EntityType<AbstractTrainingGood> digimon = (EntityType<AbstractTrainingGood>) InitGoods.goodMap.get(s).get();
-                event.registerEntityRenderer(digimon, AbstractGoodRender::new);
+            for (RegistryObject<EntityType<?>> digimon: InitGoods.GOODS.getEntries()){
+                event.registerEntityRenderer((EntityType<? extends AbstractTrainingGood>) digimon.get(), AbstractGoodRender::new);
             }
 
-            for (String s: InitProjectiles.projectileMap.keySet()){
-                EntityType<ProjectileDefault> projectile = (EntityType<ProjectileDefault>) InitProjectiles.projectileMap.get(s).get();
-                event.registerEntityRenderer(projectile, CustomProjectileRender::new);
+            for (RegistryObject<EntityType<?>> digimon: InitProjectiles.PROJECTILES.getEntries()){
+                event.registerEntityRenderer((EntityType<? extends ProjectileDefault>) digimon.get(), CustomProjectileRender::new);
             }
         }
 

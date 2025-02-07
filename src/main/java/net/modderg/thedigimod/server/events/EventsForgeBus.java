@@ -33,8 +33,6 @@ public class EventsForgeBus {
     @SubscribeEvent
     public static void onEntityJoinServerWorld(EntityJoinLevelEvent event) {
         if(event.getEntity() instanceof DigimonEntity cd){
-            if(cd.level().isClientSide())
-                PacketInit.sendToServer(new CToSEntityJoinedClientPacket(cd.getId()));
             cd.initInventory();
         }
     }

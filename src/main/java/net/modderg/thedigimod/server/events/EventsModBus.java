@@ -26,16 +26,9 @@ public class EventsModBus {
 
             EntityType<DigimonEntity> digimon = (EntityType<DigimonEntity>) dig.get();
 
-//            boolean wuter = digimon.equals(TDEntities.OCTOMON.get())||
-//                    digimon.equals(TDEntities.PUYOMON.get())||
-//                    digimon.equals(TDEntities.PUYOYOMON.get())||
-//                    digimon.equals(TDEntities.GESOMON.get())||
-//                    digimon.equals(TDEntities.KARATUKINUMEMON.get())||
-//                    digimon.equals(TDEntities.ARCHELOMON.get());
+            boolean wuter = TDEntities.AQUATIC_DIGIMON.stream().anyMatch(r -> r.get().equals(digimon));
 
-//            SpawnPlacements.Type placement = wuter? SpawnPlacements.Type.NO_RESTRICTIONS : SpawnPlacements.Type.ON_GROUND;
-
-            SpawnPlacements.Type placement = SpawnPlacements.Type.ON_GROUND;
+            SpawnPlacements.Type placement = wuter? SpawnPlacements.Type.NO_RESTRICTIONS : SpawnPlacements.Type.ON_GROUND;
 
             event.register(digimon, placement, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     (a,b,c,d,e) -> DigimonEntity.checkDigimonSpawnRules(), SpawnPlacementRegisterEvent.Operation.AND);

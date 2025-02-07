@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -43,6 +44,7 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.server.ModCommonConfigs;
@@ -536,8 +538,8 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         if(condition == null)
             return null;
 
-        RegistryObject<EntityType<?>> evoName = TDEntities.digimonMap.get(condition.getEvolution());
-        return ((DigimonEntity) Objects.requireNonNull(evoName.get().create(this.level()))).setRank(condition.getRank());
+        EntityType<?> evo = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(TheDigiMod.MOD_ID, condition.getEvolution()));
+        return ((DigimonEntity) Objects.requireNonNull(evo.create(this.level()))).setRank(condition.getRank());
     }
 
     public void deEvolveDigimon() {
@@ -546,7 +548,8 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         if (preEvos.length == 0)
             return;
 
-        DigimonEntity preEvo = (DigimonEntity) TDEntities.digimonMap.get(preEvos[preEvos.length-1]).get().create(this.level());
+        EntityType<?> pEvo = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(TheDigiMod.MOD_ID, preEvos[preEvos.length-1]));
+        DigimonEntity preEvo = (DigimonEntity) pEvo.create(this.level());
 
         assert preEvo != null;
         preEvo.copyOtherDigi(this);

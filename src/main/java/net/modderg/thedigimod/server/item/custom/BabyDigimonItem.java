@@ -8,7 +8,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.server.ModCommonConfigs;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
@@ -18,15 +17,13 @@ import java.util.Objects;
 
 public class BabyDigimonItem extends DigimonItem {
 
-    private final EntityType<?> DimDigi;
 
     public BabyDigimonItem(Properties p_41383_) {
         super(p_41383_);
-        DimDigi = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(TheDigiMod.MOD_ID,  ForgeRegistries.ITEMS.getKey(this).getPath()));
     }
 
     @Override
-    public boolean canBeHurtBy(DamageSource source) {
+    public boolean canBeHurtBy(@NotNull DamageSource source) {
         return super.canBeHurtBy(source) && !source.is(DamageTypeTags.IS_EXPLOSION) ;
     }
 
@@ -34,7 +31,7 @@ public class BabyDigimonItem extends DigimonItem {
     public @NotNull InteractionResult useOn(UseOnContext context) {
         ItemStack itemstack = context.getItemInHand();
         itemstack.shrink(1);
-        DigimonEntity digi = (DigimonEntity) DimDigi.create(context.getLevel());
+        DigimonEntity digi = (DigimonEntity) ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(TheDigiMod.MOD_ID,  ForgeRegistries.ITEMS.getKey(this).getPath())).create(context.getLevel());
         digi.tame(Objects.requireNonNull(context.getPlayer()));
         digi.setPos(context.getPlayer().position());
         digi.setLives(ModCommonConfigs.MAX_DIGIMON_LIVES.get());
