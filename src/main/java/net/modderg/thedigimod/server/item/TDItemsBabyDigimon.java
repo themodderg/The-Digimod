@@ -6,7 +6,6 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.TheDigiMod;
-import net.modderg.thedigimod.server.entity.TDEntities;
 import net.modderg.thedigimod.server.item.custom.BabyDigimonItem;
 
 import java.util.List;
@@ -14,7 +13,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-public class BabyDigimonItems {
+public class TDItemsBabyDigimon {
 
     public static void register(IEventBus bus) {
         BABIES.register(bus);

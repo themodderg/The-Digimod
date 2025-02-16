@@ -1,14 +1,14 @@
 {
   "diet": "baby",
   "evolutions": {
-    "chocomon": {
+    "chapmon": {
       "conditions": {
         "always_can": "true"
       }
     }
   },
   "xps": [
-    8
+    3
   ],
   "evo_stage": 0,
   "hitbox": {
@@ -20,7 +20,7 @@
     "idle6",
     "sit7",
     "walk4",
-    "fly",
+    "swim",
     "attack2",
     "shoot4"
   ],

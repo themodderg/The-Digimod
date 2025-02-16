@@ -112,10 +112,10 @@ public class PacketInit {
                 .consumerMainThread(SToCLoadJsonDataPacket::handle)
                 .add();
 
-        INSTANCE.messageBuilder(CToSEntityJoinedClientPacket.class, id++)
-                .encoder(CToSEntityJoinedClientPacket::encode)
-                .decoder(CToSEntityJoinedClientPacket::new)
-                .consumerMainThread(CToSEntityJoinedClientPacket::handle)
+        INSTANCE.messageBuilder(CToSWriteDataToDigimonJsons.class, id++)
+                .encoder(CToSWriteDataToDigimonJsons::encode)
+                .decoder(CToSWriteDataToDigimonJsons::new)
+                .consumerMainThread(CToSWriteDataToDigimonJsons::handle)
                 .add();
 
         INSTANCE.messageBuilder(StoCGetTreeStringsPacket.class, id++)

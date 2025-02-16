@@ -7,8 +7,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraftforge.network.NetworkEvent;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
-import net.modderg.thedigimod.server.entity.FlyingDigimonEntity;
-import net.modderg.thedigimod.server.entity.SwimmerDigimonEntity;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import net.modderg.thedigimod.server.packet.SToCLoadJsonDataPacket;
 import net.modderg.thedigimod.server.events.EventsForgeBus;
@@ -19,21 +17,23 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.function.Supplier;
 
-public class CToSEntityJoinedClientPacket {
+public class CToSWriteDataToDigimonJsons {
 
     private final int id;
+    private final String babyName;
 
-
-    public CToSEntityJoinedClientPacket(int id) {
+    public CToSWriteDataToDigimonJsons(int id, String babyName) {
         this.id = id;
+        this.babyName = babyName;
     }
 
-    public CToSEntityJoinedClientPacket(FriendlyByteBuf buffer) {
-        this(buffer.readInt());
+    public CToSWriteDataToDigimonJsons(FriendlyByteBuf buffer) {
+        this(buffer.readInt(), buffer.readUtf());
     }
 
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeInt(id);
+        buffer.writeUtf(babyName);
     }
 
 
@@ -41,17 +41,23 @@ public class CToSEntityJoinedClientPacket {
 
         Entity entity = context.get().getSender().level().getEntity(id);
         if(entity instanceof DigimonEntity cd){
-            JsonElement json = EventsForgeBus.THE_DIGIMON_RELOAD_LISTENER.jsonMap.get(new ResourceLocation(TheDigiMod.MOD_ID, cd.getLowerCaseSpecies()));
+            JsonObject json = EventsForgeBus.THE_DIGIMON_RELOAD_LISTENER.jsonMap.get(new ResourceLocation(TheDigiMod.MOD_ID, cd.getLowerCaseSpecies())).getAsJsonObject();
 
             if(json != null){
-//                cd.jsonManager.applyJsonData(json, cd);
-//
-//                JsonPrimitive array = new JsonPrimitive("swimmer");
-//                json.getAsJsonObject().add("movement_type", array);
-//
-//                saveJsonMapToFile(cd.getLowerCaseSpecies(), json);
 
-                PacketInit.sendToAll(new SToCLoadJsonDataPacket(cd.getId(), json.toString()));
+                if(json.has("baby_digimon")){
+                    if (json.getAsJsonArray("baby_digimon").asList().stream().anyMatch(d -> d.equals(babyName)))
+                        return;
+                    JsonArray jsonArray = json.getAsJsonArray("baby_digimon");
+                    jsonArray.add(new JsonPrimitive(babyName));
+                    json.add("baby_digimon", jsonArray);
+                } else {
+                    JsonArray jsonArray = new JsonArray();
+                    jsonArray.add(new JsonPrimitive(babyName));
+                    json.add("baby_digimon", jsonArray);
+                }
+
+                saveJsonMapToFile(cd.getLowerCaseSpecies(), json);
             }
         }
     }

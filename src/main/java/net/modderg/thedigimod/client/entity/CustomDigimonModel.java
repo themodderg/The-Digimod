@@ -32,14 +32,6 @@ public class CustomDigimonModel<D extends DigimonEntity> extends GeoModel<Digimo
         return new ResourceLocation(TheDigiMod.MOD_ID, "animations/" + digimon.animFileName + ".json");
     }
 
-    public ResourceLocation getEmissiveTexture(DigimonEntity digimon) {
-        if(digimon.isEmissive)
-            return new ResourceLocation(TheDigiMod.MOD_ID,
-                    "textures/entities/" + digimon.getLowerCaseSpecies() + "_emissive.png");
-        return null;
-    }
-
-
     @Override
     public void setCustomAnimations(DigimonEntity animatable, long instanceId, AnimationState<DigimonEntity> animationState) {
         CoreGeoBone head = getAnimationProcessor().getBone("head");

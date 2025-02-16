@@ -37,7 +37,7 @@ public class SpMoveItem extends DigimonItem {
         return this;
     }
 
-    public SpMoveItem addEffect(String effect) {
+    public SpMoveItem addDescriptionEffect(String effect) {
         this.effects.add(effect);
         return this;
     }

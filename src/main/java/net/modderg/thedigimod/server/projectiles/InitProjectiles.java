@@ -472,6 +472,7 @@ public class InitProjectiles {
                     EntityType.Builder.<ProjectileDefault>of(
                             (type, level) -> new ProjectileDefault(type,level)
                                     .setParticle(DigitalParticles.POOP_PARTICLE.get())
+                                    .addOnHitEffects(new ProjectileEffectDirty())
                             , MobCategory.MISC)
                     .sized(0.5f,0.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "poop_throw").toString()));

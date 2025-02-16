@@ -30,7 +30,7 @@ import net.modderg.thedigimod.server.projectiles.ProjectileDefault;
 import net.modderg.thedigimod.client.projectile.CustomProjectileRender;
 import net.modderg.thedigimod.server.projectiles.InitProjectiles;
 
-import static net.modderg.thedigimod.server.item.DigivicesItems.vicesMap;
+import static net.modderg.thedigimod.server.item.TDItemsDigivices.vicesMap;
 
 public class ClientEvents {
     @Mod.EventBusSubscriber(modid = TheDigiMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)

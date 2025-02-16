@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-public class AdminItems {
+public class TDItemsAdmin {
 
     public static void register(IEventBus bus) {
         CREATIVE_ITEMS.register(bus);
@@ -60,11 +60,11 @@ public class AdminItems {
 
     //admin stuff
     public static final RegistryObject<Item> ADMIN_LOGO = CREATIVE_ITEMS.register("admin_logo", () -> new DigimonItem(new Item.Properties().stacksTo(1)));
-    public static final RegistryObject<Item> ATTACK_GB = CREATIVE_ITEMS.register("gbattack", () -> new StatUpItem(new Item.Properties().stacksTo(1), "attack", DigimonEntity.MAXMEGASTAT));
-    public static final RegistryObject<Item> DEFENCE_GB = CREATIVE_ITEMS.register("gbdefence", () -> new StatUpItem(new Item.Properties().stacksTo(1), "defence", DigimonEntity.MAXMEGASTAT));
-    public static final RegistryObject<Item> SPATTACK_GB = CREATIVE_ITEMS.register("gbspattack", () -> new StatUpItem(new Item.Properties().stacksTo(1), "spattack", DigimonEntity.MAXMEGASTAT));
-    public static final RegistryObject<Item> SPDEFENCE_GB = CREATIVE_ITEMS.register("gbspdefence", () -> new StatUpItem(new Item.Properties().stacksTo(1), "spdefence", DigimonEntity.MAXMEGASTAT));
-    public static final RegistryObject<Item> HEALTH_DRIVES = CREATIVE_ITEMS.register("health_drives", () -> new StatUpItem(new Item.Properties().stacksTo(1), "health", DigimonEntity.MAXMEGASTAT));
+    public static final RegistryObject<Item> ATTACK_GB = CREATIVE_ITEMS.register("gbattack", () -> new StatUpItem(new Item.Properties().stacksTo(1), "attack", DigimonEntity.MAX_MEGA));
+    public static final RegistryObject<Item> DEFENCE_GB = CREATIVE_ITEMS.register("gbdefence", () -> new StatUpItem(new Item.Properties().stacksTo(1), "defence", DigimonEntity.MAX_MEGA));
+    public static final RegistryObject<Item> SPATTACK_GB = CREATIVE_ITEMS.register("gbspattack", () -> new StatUpItem(new Item.Properties().stacksTo(1), "spattack", DigimonEntity.MAX_MEGA));
+    public static final RegistryObject<Item> SPDEFENCE_GB = CREATIVE_ITEMS.register("gbspdefence", () -> new StatUpItem(new Item.Properties().stacksTo(1), "spdefence", DigimonEntity.MAX_MEGA));
+    public static final RegistryObject<Item> HEALTH_DRIVES = CREATIVE_ITEMS.register("health_drives", () -> new StatUpItem(new Item.Properties().stacksTo(1), "health", DigimonEntity.MAX_MEGA));
     public static final RegistryObject<Item> BATTLE_CHIP = CREATIVE_ITEMS.register("battles_chip", () -> new StatUpItem(new Item.Properties().stacksTo(1), "battle",0));
     public static final RegistryObject<Item> GOBLIMON_BAT = CREATIVE_ITEMS.register("goblimon_bat", () -> new StatUpItem(new Item.Properties().stacksTo(1), "mistakes",0));
     public static final RegistryObject<Item> TAMER_LEASH = CREATIVE_ITEMS.register("tamer_leash", () -> new TameItem(new Item.Properties()));

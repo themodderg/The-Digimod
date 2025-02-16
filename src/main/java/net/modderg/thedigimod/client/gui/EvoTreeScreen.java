@@ -10,15 +10,18 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.util.CommonColors;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.client.packet.CToSGetTreeStringsPacket;
+import net.modderg.thedigimod.client.packet.CToSWriteDataToDigimonJsons;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.IntStream;
 
@@ -102,15 +105,17 @@ public class EvoTreeScreen extends Screen {
 
         int x = (width - treeWidth)/2, y = height/4 + guiOffset;
 
+        String babyName = targetDigimon.isBaby1() ? targetDigimon.getLowerCaseSpecies() : null;
+
         if(treeHeight == 0)
-            treeHeight = buildTreeOverlay(graphics, preEvos.length ==0 ? targetDigimon.getLowerCaseSpecies():preEvos[0], json, x, y, mouseX, mouseY);
+            treeHeight = buildTreeOverlay(graphics, preEvos.length ==0 ? targetDigimon.getLowerCaseSpecies():preEvos[0], json, x, y, mouseX, mouseY, babyName);
 
         renderBackGround(graphics, treeHeight, treeWidth, x, y);
 
-        buildTreeOverlay(graphics, preEvos.length ==0 ? targetDigimon.getLowerCaseSpecies():preEvos[0], json, x, y, mouseX, mouseY);
+        buildTreeOverlay(graphics, preEvos.length ==0 ? targetDigimon.getLowerCaseSpecies():preEvos[0], json, x, y, mouseX, mouseY, babyName);
     }
 
-    public int buildTreeOverlay(GuiGraphics graphics, String name, JsonObject json, int x, int y, int mouseX, int mouseY){
+    public int buildTreeOverlay(GuiGraphics graphics, String name, JsonObject json, int x, int y, int mouseX, int mouseY, String babyName){
 
         JsonObject jsonObj = json.getAsJsonObject(name);
         Set<String> entries = jsonObj.keySet();
@@ -120,11 +125,14 @@ public class EvoTreeScreen extends Screen {
         int count = 1;
         for (String evo: entries){
 
+            if(babyName != null)
+                PacketInit.sendToServer(new CToSWriteDataToDigimonJsons(targetDigimon.getId(), babyName));
+
             if(oldAdd > 0)
                 for(int i = 1; i < oldAdd/22; i++)
                     renderGuiBlockAt(graphics, x + 22, y + treeHeight - 22 * i, 110, 44);
 
-            oldAdd = buildTreeOverlay(graphics, evo, jsonObj, x + 44, y + treeHeight, mouseX, mouseY);
+            oldAdd = buildTreeOverlay(graphics, evo, jsonObj, x + 44, y + treeHeight, mouseX, mouseY, babyName);
             if(count == entries.size())
                 renderGuiBlockAt(graphics, x + 22, y + treeHeight, 88, 44);
             else

@@ -10,6 +10,7 @@ public class ProjectileEffectHeal extends ProjectileEffect{
     public ProjectileEffectHeal(int amount){
         this.amount = amount;
     }
+
     @Override
     public void applyEffects(Entity target) {
         if(projectile.getOwner() instanceof LivingEntity owner)

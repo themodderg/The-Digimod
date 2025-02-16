@@ -10,7 +10,7 @@ import net.modderg.thedigimod.server.item.custom.DigiviceItem;
 
 import java.util.List;
 
-public class DigivicesItems {
+public class TDItemsDigivices {
 
     public static void register(IEventBus bus) {
         DIGIVICES.register(bus);

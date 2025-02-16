@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -57,8 +56,8 @@ import net.modderg.thedigimod.server.entity.managers.MoodManager;
 import net.modderg.thedigimod.server.entity.managers.ParticleManager;
 import net.modderg.thedigimod.server.goods.AbstractTrainingGood;
 import net.modderg.thedigimod.client.gui.DigiviceScreenStats;
-import net.modderg.thedigimod.server.item.AdminItems;
-import net.modderg.thedigimod.server.item.BabyDigimonItems;
+import net.modderg.thedigimod.server.item.TDItemsAdmin;
+import net.modderg.thedigimod.server.item.TDItemsBabyDigimon;
 import net.modderg.thedigimod.server.item.TDItems;
 import net.modderg.thedigimod.server.item.diets.DietInit;
 import net.modderg.thedigimod.server.item.diets.DigimonDiet;
@@ -87,6 +86,16 @@ import static net.minecraft.world.entity.ai.attributes.Attributes.*;
 import static net.modderg.thedigimod.server.ModCommonConfigs.*;
 
 public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteerable, RangedAttackMob, MenuProvider {
+
+    private static final TagKey<EntityType<?>> riderEntityType = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "riding/rider"));
+    private static final TagKey<EntityType<?>> bbyRiderEntityType = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "riding/baby_rider"));
+    private static final TagKey<EntityType<?>> bbyVehicleEntityType = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "riding/baby_vehicle"));
+
+    private final DigimonInventory inventory = new DigimonInventory(this, 5);
+    private final ServerBossEvent bossEvent = new ServerBossEvent(this.getDisplayName(), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS);
+
+    private int repeatMove = 0;
+    private int poopTicks = -1;
 
     public boolean isEmissive = false;
 
@@ -131,7 +140,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         return this;
     }
 
-    protected RegistryObject<?>[] reincarnateTo = new RegistryObject[]{BabyDigimonItems.BOTAMON};
+    protected RegistryObject<?>[] reincarnateTo = new RegistryObject[]{TDItemsBabyDigimon.BOTAMON};
 
     public RegistryObject<?>[] getReincarnateTo() {
         return reincarnateTo;
@@ -152,10 +161,10 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         xpDrop = xp;
     }
 
-    protected static final int MAXLEVEL = 65;
-    protected static final int MAXADULT = 250;
-    protected static final int MAXULTIMATE = 500;
-    public static final int MAXMEGASTAT = 999;
+    protected static final int MAX_LEVEL = 65;
+    protected static final int MAX_ADULT = 250;
+    protected static final int MAX_ULTIMATE = 500;
+    public static final int MAX_MEGA = 999;
 
     protected int evoStage = 1;
 
@@ -163,10 +172,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         return evoStage;
     }
 
-    public DigimonEntity setEvoStage(int evoStage) {
-        this.evoStage = evoStage;
-        return this;
-    }
+    public void setEvoStage(int evoStage) {this.evoStage = evoStage;}
 
     public boolean isBaby() {return isBaby1() || isBaby2();}
 
@@ -187,7 +193,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public int getMaxStat() {
-        return this.isBaby1() ? 2 : (this.isBaby2() ? 25 : (this.isRookie() ? 100 : (this.isChampion() ? MAXADULT : (this.isUltimate() ? MAXULTIMATE : MAXMEGASTAT))));
+        return this.isBaby1() ? 2 : (this.isBaby2() ? 25 : (this.isRookie() ? 100 : (this.isChampion() ? MAX_ADULT : (this.isUltimate() ? MAX_ULTIMATE : MAX_MEGA))));
     }
 
     public int getMaxLevel() {
@@ -247,6 +253,16 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     public String getSpMoveName() {
         return this.getEntityData().get(SPMOVENAME);
+    }
+
+    protected static final EntityDataAccessor<Boolean> SPAWN_RIDER_FLAG = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.BOOLEAN);
+
+    public void setSpawnRiderFlag(boolean i) {
+        this.getEntityData().set(SPAWN_RIDER_FLAG, i);
+    }
+
+    public boolean getSpawnRiderFlag() {
+        return this.getEntityData().get(SPAWN_RIDER_FLAG);
     }
 
     protected static final EntityDataAccessor<Integer> MOVEMENTID = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT);
@@ -344,13 +360,13 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     public void addLife() {
         this.getEntityData().set(LIVES, Math.min(Math.min(3, ModCommonConfigs.MAX_DIGIMON_LIVES.get()), this.getLives() + 1));
-        this.setHealth(MAXMEGASTAT);
+        this.setHealth(MAX_MEGA);
     }
 
     public void restLife() {
         this.setCareMistakesStat(this.getCareMistakesStat() + 1);
         this.getEntityData().set(LIVES, Math.max(0, this.getLives() - 1));
-        this.setHealth(MAXMEGASTAT);
+        this.setHealth(MAX_MEGA);
     }
 
     protected static final EntityDataAccessor<Integer> ATTACK_STAT = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT),
@@ -446,7 +462,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     public void levelUp() {
         this.playSound(DigiSounds.LEVEL_UP_SOUND.get(), 0.05F, 1.0F);
-        this.setCurrentLevel(Math.min(getCurrentLevel() + 1, MAXLEVEL));
+        this.setCurrentLevel(Math.min(getCurrentLevel() + 1, MAX_LEVEL));
         if (this.evolutionLevelAchieved() && getNextEvolution() != null) {
             this.evoCount = 200;
             this.setPos(this.blockPosition().getCenter());
@@ -609,7 +625,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
             saveGainedXp(id);
             if(level().isClientSide())
                 particleManager.eatData(
-                        new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(AdminItems.adminmMap.get(DigiviceScreenStats.getXpItem(id)).get())), this);
+                        new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(TDItemsAdmin.adminmMap.get(DigiviceScreenStats.getXpItem(id)).get())), this);
             else
                 PacketInit.sendToAll(new SToCSGainXpPacket(this.getId(), id));
         }
@@ -631,8 +647,6 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     public int calculateDamage(int attack, int defense) {
         return Math.max(1, attack / Math.max(1, defense/10));
     }
-
-    private int poopTicks = -1;
 
     public void eatItem(ItemStack itemStack, int moodAdd, int heal) {
 
@@ -687,8 +701,6 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     public boolean canHeal() {return !this.isAggressive() || this.getTarget() instanceof AbstractTrainingGood;}
 
-    private final ServerBossEvent bossEvent = new ServerBossEvent(this.getDisplayName(), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS);
-
     protected static final EntityDataAccessor<Boolean> BOSS = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.BOOLEAN);
 
     public boolean isBoss(){
@@ -703,44 +715,69 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     @Override
     public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor p_146746_, @NotNull DifficultyInstance p_146747_, @NotNull MobSpawnType p_146748_, @Nullable SpawnGroupData p_146749_, @Nullable CompoundTag p_146750_) {
-        if (!this.isTame()) {
+        if (this.isTame())
+            return super.finalizeSpawn(p_146746_, p_146747_, p_146748_, p_146749_, p_146750_);
 
-            this.setHealthStat(Math.min(getMaxStat(),
-                    random.nextInt(this.isBaby() ? 1 : (this.isRookie() ? 25 : (this.isChampion() ? 100 : (this.isUltimate() ? MAXADULT : MAXULTIMATE))), getMaxStat())));
+        this.setHealthStat(Math.min(getMaxStat(),
+                random.nextInt(this.isBaby() ? 1 : (this.isRookie() ? 25 : (this.isChampion() ? 100 : (this.isUltimate() ? MAX_ADULT : MAX_ULTIMATE))), getMaxStat())));
 
-            this.setHealth((float) this.getHealthStat());
-            this.setCurrentLevel((int) Math.max(getMinLevel(), getMaxLevel() * getHealth() / getMaxStat()));
-            this.setAttackStat((int) getHealth());
-            this.setDefenceStat((int) getHealth());
-            this.setSpAttackStat((int) getHealth());
-            this.setSpDefenceStat((int) getHealth());
+        this.setHealth((float) this.getHealthStat());
+        this.setCurrentLevel((int) Math.max(getMinLevel(), getMaxLevel() * getHealth() / getMaxStat()));
+        this.setAttackStat((int) getHealth());
+        this.setDefenceStat((int) getHealth());
+        this.setSpAttackStat((int) getHealth());
+        this.setSpDefenceStat((int) getHealth());
 
-            if(chanceOverHundred(1) && chanceOverHundred(50)){
-                this.setBoss(true);
-                this.setCurrentLevel(this.getMaxLevel());
-                this.setAttackStat(MAXMEGASTAT);
-                this.setDefenceStat(MAXMEGASTAT);
-                this.setSpDefenceStat(MAXMEGASTAT);
-                this.setSpAttackStat(MAXMEGASTAT);
-                this.setHealthStat(MAXMEGASTAT);
+        if(chanceOverHundred(1) && chanceOverHundred(50)){
+            this.setBoss(true);
+            this.setCurrentLevel(this.getMaxLevel());
+            this.setAttackStat(MAX_MEGA);
+            this.setDefenceStat(MAX_MEGA);
+            this.setSpDefenceStat(MAX_MEGA);
+            this.setSpAttackStat(MAX_MEGA);
+            this.setHealthStat(MAX_MEGA);
 
-                this.setHealth(this.getMaxHealth());
-                this.setSpMoveName(InitProjectiles.projectileMap.keySet().toArray()[random.nextInt(InitProjectiles.projectileMap.size())].toString());
-            }
-
-            DigimonEntity rider = null;
-
-//            if(chanceOverHundred(5))
-
-
-            if(rider != null){
-                rider.setPos(this.position());
-                rider.startRiding(this);
-            }
-
+            this.setHealth(this.getMaxHealth());
+            this.setSpMoveName(InitProjectiles.projectileMap.keySet().toArray()[random.nextInt(InitProjectiles.projectileMap.size())].toString());
         }
+
+        setSpawnRiderFlag(true);
+
         return super.finalizeSpawn(p_146746_, p_146747_, p_146748_, p_146749_, p_146750_);
     }
+
+    public void trySpawnDigimonRider(){
+
+        this.setSpawnRiderFlag(false);
+
+        if(chanceOverHundred(50)) return;
+
+        EntityType<?> riderType = null;
+
+        if (this.getType().is(bbyVehicleEntityType))
+            riderType = getRandomDigimonFromTag(bbyRiderEntityType);
+        else if (this.isMountDigimon)
+            riderType = getRandomDigimonFromTag(riderEntityType);
+
+        if (riderType != null){
+            DigimonEntity rider = (DigimonEntity) riderType.create(this.level());
+            level().addFreshEntity(rider);
+            rider.setPos(this.position());
+            rider.startRiding(this);
+            rider.trySpawnDigimonRider();
+        }
+    }
+
+    public EntityType<?> getRandomDigimonFromTag(TagKey<EntityType<?>> tagKey) {
+        Object[] matchingDigis = TDEntities.DIGIMONS.getEntries().stream()
+                .filter(e -> e.get().is(tagKey)).toArray();
+
+        if(matchingDigis.length == 0)
+            return null;
+
+        return ((RegistryObject<EntityType<?>>) matchingDigis[random.nextInt(matchingDigis.length)]).get();
+    }
+
 
     public static boolean checkDigimonSpawnRules() {
         return ModCommonConfigs.CAN_SPAWN_DIGIMON.get();
@@ -819,6 +856,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         this.entityData.define(RANK, "zero");
         this.entityData.define(ROLL_EVO_FIRST, -1);
         this.entityData.define(DIRTY_COUNTER, 0);
+        this.entityData.define(SPAWN_RIDER_FLAG, false);
     }
 
     @Override
@@ -888,6 +926,9 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         if (compound.contains("DIRTY_COUNTER"))
             this.setDirtyCounter(compound.getInt("DIRTY_COUNTER"));
 
+        if (compound.contains("SPAWN_RIDER_FLAG"))
+            this.setSpawnRiderFlag(compound.getBoolean("SPAWN_RIDER_FLAG"));
+
         inventory.deserializeNBT(compound);
     }
 
@@ -915,9 +956,8 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         compound.put("Inventory", inventory.serializeNBT());
         compound.putInt("ROLL_EVO_FIRST", this.getRollFirstEvo());
         compound.putInt("DIRTY_COUNTER", this.getDirtyCounter());
+        compound.putBoolean("SPAWN_RIDER_FLAG", this.getSpawnRiderFlag());
     }
-
-    private final DigimonInventory inventory = new DigimonInventory(this, 5);
 
     public void initInventory(){
         inventory.genSlots(0);
@@ -1077,6 +1117,9 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     @Override
     public void tick() {
         checkChangeStats();
+
+        if(getSpawnRiderFlag())
+            trySpawnDigimonRider();
 
         if(poopTicks-- == 0){
             this.spawnAtLocation(TDItems.POOP.get());
@@ -1287,20 +1330,18 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         return null;
     }
 
-    private int repeat = 0;
-
     @Override
     public void performRangedAttack(@NotNull LivingEntity mob, float p_33318_) {
         ProjectileDefault bullet = (ProjectileDefault) InitProjectiles.projectileMap.get(this.getSpMoveName()).get().create(this.level());
         if (bullet != null) {
-            if (repeat <= 0) repeat = bullet.getRepeatTimes();
+            if (repeatMove <= 0) repeatMove = bullet.getRepeatTimes();
 
             if (mob.level() instanceof ServerLevel)
                 triggerAnim("movement", "shoot");
             bullet.performRangedAttack(this, mob);
 
-            if (repeat > 1 && !this.wasMelee) this.rangedGoal.setAttackTime(5);
-            --repeat;
+            if (repeatMove > 1 && !this.wasMelee) this.rangedGoal.setAttackTime(5);
+            --repeatMove;
         }
     }
 

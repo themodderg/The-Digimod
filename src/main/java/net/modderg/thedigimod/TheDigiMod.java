@@ -59,9 +59,9 @@ public class TheDigiMod {
         BlocksInit.BLOCKS.register(bus);
 
         TDItems.register(bus);
-        BabyDigimonItems.register(bus);
-        DigivicesItems.register(bus);
-        AdminItems.register(bus);
+        TDItemsBabyDigimon.register(bus);
+        TDItemsDigivices.register(bus);
+        TDItemsAdmin.register(bus);
 
         InitProjectiles.register(bus);
 
@@ -107,7 +107,7 @@ public class TheDigiMod {
     private void addCreativeTab(BuildCreativeModeTabContentsEvent event){
         if(event.getTab() == DigitalCreativeTab.DIGITAL_TAB.get()){
 
-            for(RegistryObject<DigiviceItem> item : DigivicesItems.vicesMap)
+            for(RegistryObject<DigiviceItem> item : TDItemsDigivices.vicesMap)
                 event.accept(item.get());
 
             event.accept(BlocksInit.CARD_ORE_ITEM);
@@ -115,21 +115,21 @@ public class TheDigiMod {
             event.accept(TDItems.DIGIMON_CARD);
             event.accept(TDItems.DIGIMON_BLUE_CARD);
 
-            event.accept(BabyDigimonItems.BOTAMON);
-            event.accept(BabyDigimonItems.CHICOMON);
-            event.accept(BabyDigimonItems.JYARIMON);
-            event.accept(BabyDigimonItems.PETITMON);
-            event.accept(BabyDigimonItems.DATIRIMON);
-            event.accept(BabyDigimonItems.PUYOMON);
-            event.accept(BabyDigimonItems.CONOMON);
-            event.accept(BabyDigimonItems.POYOMON);
-            event.accept(BabyDigimonItems.BUBBMON);
-            event.accept(BabyDigimonItems.PUNIMON);
-            event.accept(BabyDigimonItems.DOKIMON);
-            event.accept(BabyDigimonItems.NYOKIMON);
-            event.accept(BabyDigimonItems.KIIMON);
-            event.accept(BabyDigimonItems.ZURUMON);
-            event.accept(BabyDigimonItems.SUNAMON);
+            event.accept(TDItemsBabyDigimon.BOTAMON);
+            event.accept(TDItemsBabyDigimon.CHICOMON);
+            event.accept(TDItemsBabyDigimon.JYARIMON);
+            event.accept(TDItemsBabyDigimon.PETITMON);
+            event.accept(TDItemsBabyDigimon.DATIRIMON);
+            event.accept(TDItemsBabyDigimon.PUYOMON);
+            event.accept(TDItemsBabyDigimon.CONOMON);
+            event.accept(TDItemsBabyDigimon.POYOMON);
+            event.accept(TDItemsBabyDigimon.BUBBMON);
+            event.accept(TDItemsBabyDigimon.PUNIMON);
+            event.accept(TDItemsBabyDigimon.DOKIMON);
+            event.accept(TDItemsBabyDigimon.NYOKIMON);
+            event.accept(TDItemsBabyDigimon.KIIMON);
+            event.accept(TDItemsBabyDigimon.ZURUMON);
+            event.accept(TDItemsBabyDigimon.SUNAMON);
 
             event.accept(TDItems.DIGI_MEAT_ROTTEN);
             event.accept(TDItems.DIGI_MEAT);
@@ -221,36 +221,36 @@ public class TheDigiMod {
             event.accept(BlocksInit.DIGITAMA_MACHINE_ITEM);
         }
         if(event.getTab() == DigitalCreativeTab.ADMIN_TAB.get()){
-            event.accept(AdminItems.ATTACK_GB);
-            event.accept(AdminItems.SPATTACK_GB);
-            event.accept(AdminItems.DEFENCE_GB);
-            event.accept(AdminItems.SPDEFENCE_GB);
-            event.accept(AdminItems.HEALTH_DRIVES);
-            event.accept(AdminItems.BATTLE_CHIP);
-            event.accept(AdminItems.TAMER_LEASH);
-            event.accept(AdminItems.GOBLIMON_BAT);
-            event.accept(AdminItems.BOSS_CUBE);
+            event.accept(TDItemsAdmin.ATTACK_GB);
+            event.accept(TDItemsAdmin.SPATTACK_GB);
+            event.accept(TDItemsAdmin.DEFENCE_GB);
+            event.accept(TDItemsAdmin.SPDEFENCE_GB);
+            event.accept(TDItemsAdmin.HEALTH_DRIVES);
+            event.accept(TDItemsAdmin.BATTLE_CHIP);
+            event.accept(TDItemsAdmin.TAMER_LEASH);
+            event.accept(TDItemsAdmin.GOBLIMON_BAT);
+            event.accept(TDItemsAdmin.BOSS_CUBE);
 
-            event.accept(AdminItems.DRAGON_DATA);
-            event.accept(AdminItems.BEAST_DATA);
-            event.accept(AdminItems.PLANTINSECT_DATA);
-            event.accept(AdminItems.AQUAN_DATA);
-            event.accept(AdminItems.WIND_DATA);
-            event.accept(AdminItems.MACHINE_DATA);
-            event.accept(AdminItems.EARTH_DATA);
-            event.accept(AdminItems.NIGHTMARE_DATA);
-            event.accept(AdminItems.HOLY_DATA);
-            event.accept(AdminItems.POOP_DATA);
-            event.accept(AdminItems.DRAGON_PACK);
-            event.accept(AdminItems.BEAST_PACK);
-            event.accept(AdminItems.PLANTINSECT_PACK);
-            event.accept(AdminItems.AQUAN_PACK);
-            event.accept(AdminItems.WIND_PACK);
-            event.accept(AdminItems.MACHINE_PACK);
-            event.accept(AdminItems.EARTH_PACK);
-            event.accept(AdminItems.NIGHTMARE_PACK);
-            event.accept(AdminItems.HOLY_PACK);
-            event.accept(AdminItems.POOP_PACK);
+            event.accept(TDItemsAdmin.DRAGON_DATA);
+            event.accept(TDItemsAdmin.BEAST_DATA);
+            event.accept(TDItemsAdmin.PLANTINSECT_DATA);
+            event.accept(TDItemsAdmin.AQUAN_DATA);
+            event.accept(TDItemsAdmin.WIND_DATA);
+            event.accept(TDItemsAdmin.MACHINE_DATA);
+            event.accept(TDItemsAdmin.EARTH_DATA);
+            event.accept(TDItemsAdmin.NIGHTMARE_DATA);
+            event.accept(TDItemsAdmin.HOLY_DATA);
+            event.accept(TDItemsAdmin.POOP_DATA);
+            event.accept(TDItemsAdmin.DRAGON_PACK);
+            event.accept(TDItemsAdmin.BEAST_PACK);
+            event.accept(TDItemsAdmin.PLANTINSECT_PACK);
+            event.accept(TDItemsAdmin.AQUAN_PACK);
+            event.accept(TDItemsAdmin.WIND_PACK);
+            event.accept(TDItemsAdmin.MACHINE_PACK);
+            event.accept(TDItemsAdmin.EARTH_PACK);
+            event.accept(TDItemsAdmin.NIGHTMARE_PACK);
+            event.accept(TDItemsAdmin.HOLY_PACK);
+            event.accept(TDItemsAdmin.POOP_PACK);
         }
     }
 
