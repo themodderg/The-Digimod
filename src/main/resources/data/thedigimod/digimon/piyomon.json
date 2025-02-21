@@ -58,5 +58,7 @@
     "attack",
     "shoot5"
   ],
+  "movement_type": "flyer",
+  "baby_digimon": [],
   "movement_type": "flyer"
 }

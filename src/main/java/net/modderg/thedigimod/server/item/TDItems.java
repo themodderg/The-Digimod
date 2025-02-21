@@ -39,7 +39,12 @@ public class TDItems {
                 .collect(Collectors.toMap(itemNameList::get, itemList::get));
     }
 
-    public static final RegistryObject<Item> DIGI_MEMORY = ITEMS.register("digi_memory", () -> new DigiMemory(new Item.Properties().stacksTo(1)));
+    //Ores
+    public static final RegistryObject<Item> HUANGLONG_ORE = ITEMS.register("huanglong_ore", () -> new DigimonItem(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> CHROME_DIGIZOID = ITEMS.register("chrome_digizoid", () -> new DigimonItem(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> CHRON_DIGIZOIT = ITEMS.register("chrondigizoit", () -> new DigimonItem(new Item.Properties().stacksTo(16)));
+
+
     public static final RegistryObject<Item> DIGIMON_CARD = ITEMS.register("digimon_card", () -> new DigimonItem(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> DIGIMON_BLUE_CARD = ITEMS.register("blue_card", () -> new DigimonItem(new Item.Properties().stacksTo(16)));
 
@@ -57,10 +62,12 @@ public class TDItems {
     public static final RegistryObject<Item> GOLD_POOP = ITEMS.register("gold_poop", () -> new Item(new Item.Properties().food(Foods.SPIDER_EYE)));
 
     //Misc Items
+    public static final RegistryObject<Item> DIGI_MEMORY = ITEMS.register("digi_memory", () -> new DigiMemory(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> BLACK_DIGITRON = ITEMS.register("black_digitron", () -> new DigitronItem(new Item.Properties(), DigitalParticles.DIGITRON_PARTICLES));
     public static final RegistryObject<Item> DIGI_CORE = ITEMS.register("digi_core", () -> new StatUpItem(new Item.Properties().stacksTo(1), "lifes",0));
     public static final RegistryObject<Item> DARK_TOWER_SHARD = ITEMS.register("dark_tower_shard", () -> new DarkTowerShardItem(new Item.Properties()));
 
+    //Stat Stuff
     public static final RegistryObject<Item> TRAINING_BAG = ITEMS.register("training_bag", () -> new ContainerItem(new Item.Properties(), new RegistryObject[]{TDItems.TABLE_ITEM, TDItems.BAG_ITEM, TDItems.SHIELD_ITEM, TDItems.TARGET_ITEM, TDItems.UPDATE_ITEM}));
     public static final RegistryObject<Item> ATTACK_BYTE = ITEMS.register("byteattack", () -> new StatUpItem(new Item.Properties(), "attack", 5));
     public static final RegistryObject<Item> DEFENSE_BYTE = ITEMS.register("bytedefense", () -> new StatUpItem(new Item.Properties(), "defence",5));

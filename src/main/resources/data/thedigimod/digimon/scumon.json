@@ -1,14 +1,28 @@
 {
   "diet": "poop",
   "evolutions": {
-    "monzaemon": {
+    "kingscumon": {
       "conditions": {
         "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "10",
         "min_wins": "40",
         "xp": [
-          "7:400"
+          "9:350"
+        ],
+        "rank": "super"
+      }
+    },
+    "etemon": {
+      "conditions": {
+        "always_can": "false",
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "40",
+        "xp": [
+          "9:200",
+          "7:100",
+          "1:100"
         ],
         "rank": "super"
       }
@@ -29,8 +43,8 @@
     "walk14",
     "fly",
     "attack12",
-    "shoot12"
+    "attack12"
   ],
-  "rider_offset": -0.3,
+  "profession": "farmer",
   "movement_type": "ground"
 }

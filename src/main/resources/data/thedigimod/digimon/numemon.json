@@ -32,5 +32,7 @@
     "shoot4"
   ],
   "rider_offset": -0.3,
-  "movement_type": "ground"
+  "movement_type": "ground",
+  "baby_digimon": []
+}: "ground"
 }

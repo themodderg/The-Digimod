@@ -1026,12 +1026,12 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
                 return InteractionResult.SUCCESS;
             }
 
-            if ((this.getMovementID() != 0) && itemStack.isEmpty() && otherItemStack.isEmpty()) {
+            if (itemStack.isEmpty() && otherItemStack.isEmpty()) {
 
                 if (this.isMountDigimon && (RIDE_ALLOWED.get() && !(this instanceof FlyingDigimonEntity)) || (FLIGHT_ALLOWED.get() && this instanceof FlyingDigimonEntity)) {
 
                     player.startRiding(this);
-                    if (this.getMovementID() != 2) this.setMovementID(1);
+                    this.setMovementID(1);
 
                 } else if (this.isBaby())
                     getInPlayerHead(player);
@@ -1404,7 +1404,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     public String animFileName = this.getLowerCaseSpecies() + "_anims";
     boolean sleeps = true;
 
-    public DigimonEntity setAnimations(String ia, String sa, String wa, String fa, String ata, String sha) {
+    public void setAnimations(String ia, String sa, String wa, String fa, String ata, String sha) {
         if (ia != null) idleAnim = ia;
         if (sa != null) sitAnim = sa;
         if (wa != null) walkAnim = wa;
@@ -1415,7 +1415,6 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         sleeps = false;
         animFileName = "digimons_anims";
 
-        return this;
     }
 
     public String idleAnim = "idle";

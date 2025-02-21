@@ -1,7 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
   "biomes": [
-    "minecraft:taiga",
     "minecraft:jungle",
     "minecraft:flower_forest",
     "minecraft:sparse_jungle",

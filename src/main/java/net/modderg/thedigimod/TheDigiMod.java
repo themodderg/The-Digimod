@@ -112,6 +112,10 @@ public class TheDigiMod {
 
             event.accept(BlocksInit.CARD_ORE_ITEM);
             event.accept(BlocksInit.CARD_DEEPSLATE_ORE_ITEM);
+            event.accept(BlocksInit.HUANGLONG_DEEPSLATE_ORE_ITEM);
+            event.accept(TDItems.HUANGLONG_ORE);
+            event.accept(TDItems.CHRON_DIGIZOIT);
+            event.accept(TDItems.CHROME_DIGIZOID);
             event.accept(TDItems.DIGIMON_CARD);
             event.accept(TDItems.DIGIMON_BLUE_CARD);
 

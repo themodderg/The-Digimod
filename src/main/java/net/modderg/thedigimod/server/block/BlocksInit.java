@@ -36,6 +36,12 @@ public class BlocksInit {
     public static final RegistryObject<Item> CARD_DEEPSLATE_ORE_ITEM = ITEMS.register("digi_card_deepslate_ore",
             () -> new BlockItem(CARD_DEEPSLATE_ORE.get(), new Item.Properties()));
 
+    public static final RegistryObject<Block> HUANGLONG_DEEPSLATE_ORE = BLOCKS.register("huanglong_deepslate_ore",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
+
+    public static final RegistryObject<Item> HUANGLONG_DEEPSLATE_ORE_ITEM = ITEMS.register("huanglong_deepslate_ore",
+            () -> new BlockItem(HUANGLONG_DEEPSLATE_ORE.get(), new Item.Properties()));
+
     public static final RegistryObject<Block> MEAT_CROP = BLOCKS.register("digimeat_crop",
             () -> new MeatCropBlock(BlockBehaviour.Properties.copy(Blocks.WHEAT)));
 

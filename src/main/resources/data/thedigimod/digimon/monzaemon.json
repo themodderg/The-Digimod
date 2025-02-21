@@ -18,5 +18,6 @@
     "attack",
     "attack5"
   ],
-  "movement_type": "ground"
+  "movement_type": "ground",
+  "baby_digimon": []
 }

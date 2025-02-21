@@ -40,7 +40,7 @@ public class DietInit {
             TDItems.DIGI_MEAT.get(), TDItems.DIGI_MEAT_ROTTEN.get(), TDItems.POOP.get(), TDItems.GOLD_POOP.get());
 
     public final static DigimonDiet SCRAP_DIET = new DigimonDiet(
-            TDItems.DIGI_MEAT.get(), Items.IRON_NUGGET, Items.COPPER_INGOT, Items.IRON_INGOT);
+            TDItems.DIGI_MEAT.get(), Items.COPPER_INGOT, TDItems.HUANGLONG_ORE.get(), TDItems.CHROME_DIGIZOID.get());
 
     public final static DigimonDiet BOTANIC_DIET = new DigimonDiet(
             TDItems.DIGI_MEAT.get(), Items.BONE_MEAL, TDItems.DIGI_MEAT_BIG.get(), Items.WATER_BUCKET);

@@ -114,6 +114,19 @@
         ],
         "rank": "super"
       }
+    },
+    "nanimon": {
+      "conditions": {
+        "always_can": "false",
+        "mood": "Meh",
+        "max_mistakes": "",
+        "min_wins": "",
+        "xp": [
+          "9:50",
+          "7:50"
+        ],
+        "rank": "super"
+      }
     }
   },
   "evo_stage": 2,

@@ -12,6 +12,19 @@
         ],
         "rank": "super"
       }
+    },
+    "rareraremon": {
+      "conditions": {
+        "always_can": "false",
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "40",
+        "xp": [
+          "9:200",
+          "5:150"
+        ],
+        "rank": "super"
+      }
     }
   },
   "xps": [
