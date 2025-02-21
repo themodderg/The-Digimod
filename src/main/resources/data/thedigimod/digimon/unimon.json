@@ -19,5 +19,8 @@
     "shoot6"
   ],
   "rider_offset": 0.0,
-  "movement_type": "flyer"
+  "movement_type": "flyer",
+  "baby_digimon": [
+    "poyomon"
+  ]
 }

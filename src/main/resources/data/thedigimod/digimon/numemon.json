@@ -32,5 +32,16 @@
     "shoot4"
   ],
   "rider_offset": -0.3,
-  "movement_type": "ground"
+  "movement_type": "ground",
+  "baby_digimon": [
+    "botamon",
+    "chicomon",
+    "jyarimon",
+    "petitmon",
+    "conomon",
+    "poyomon",
+    "punimon",
+    "zurumon",
+    "sunamon"
+  ]
 }

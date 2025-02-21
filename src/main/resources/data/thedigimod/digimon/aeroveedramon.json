@@ -19,5 +19,11 @@
     "attack6"
   ],
   "rider_offset": 0.25,
-  "movement_type": "flyer"
+  "movement_type": "flyer",
+  "baby_digimon": [
+    "botamon",
+    "chicomon",
+    "jyarimon",
+    "petitmon"
+  ]
 }

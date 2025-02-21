@@ -24,5 +24,8 @@
     "attack8",
     "shoot"
   ],
-  "movement_type": "ground"
+  "movement_type": "ground",
+  "baby_digimon": [
+    "chicomon"
+  ]
 }

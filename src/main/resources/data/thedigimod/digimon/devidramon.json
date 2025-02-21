@@ -36,5 +36,9 @@
     "attack13",
     "shoot7"
   ],
-  "movement_type": "flyer"
+  "movement_type": "flyer",
+  "baby_digimon": [
+    "jyarimon",
+    "kiimon"
+  ]
 }

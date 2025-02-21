@@ -20,5 +20,8 @@
     "shoot5"
   ],
   "rider_offset": -0.2,
-  "movement_type": "ground"
+  "movement_type": "ground",
+  "baby_digimon": [
+    "jyarimon"
+  ]
 }

@@ -33,5 +33,8 @@
     "shoot"
   ],
   "rider_offset": 0.0,
-  "movement_type": "ground"
+  "movement_type": "ground",
+  "baby_digimon": [
+    "sunamon"
+  ]
 }

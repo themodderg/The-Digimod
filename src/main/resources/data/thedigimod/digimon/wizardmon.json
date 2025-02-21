@@ -17,5 +17,8 @@
     "attack5",
     "shoot2"
   ],
-  "movement_type": "ground"
+  "movement_type": "ground",
+  "baby_digimon": [
+    "kiimon"
+  ]
 }

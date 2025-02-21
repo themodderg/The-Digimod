@@ -46,5 +46,8 @@
     "attack12"
   ],
   "profession": "farmer",
-  "movement_type": "ground"
+  "movement_type": "ground",
+  "baby_digimon": [
+    "zurumon"
+  ]
 }

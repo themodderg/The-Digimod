@@ -18,5 +18,8 @@
     "attack11"
   ],
   "profession": "tree_lover",
-  "movement_type": "ground"
+  "movement_type": "ground",
+  "baby_digimon": [
+    "zurumon"
+  ]
 }

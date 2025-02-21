@@ -33,5 +33,8 @@
     "attack12",
     "shoot"
   ],
-  "movement_type": "ground"
+  "movement_type": "ground",
+  "baby_digimon": [
+    "bubbmon"
+  ]
 }

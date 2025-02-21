@@ -59,5 +59,7 @@
     "shoot5"
   ],
   "movement_type": "flyer",
-  "baby_digimon": []
+  "baby_digimon": [
+    "nyokimon"
+  ]
 }

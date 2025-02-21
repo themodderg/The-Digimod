@@ -35,5 +35,8 @@
     "attack6"
   ],
   "rider_offset": 0.25,
-  "movement_type": "ground"
+  "movement_type": "ground",
+  "baby_digimon": [
+    "botamon"
+  ]
 }

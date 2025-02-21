@@ -20,5 +20,8 @@
     "shoot"
   ],
   "rider_offset": 0.35,
-  "movement_type": "flyer"
+  "movement_type": "flyer",
+  "baby_digimon": [
+    "botamon"
+  ]
 }

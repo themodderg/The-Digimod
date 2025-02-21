@@ -20,5 +20,8 @@
     "attack6"
   ],
   "movement_type": "ground",
-  "baby_digimon": []
+  "baby_digimon": [
+    "botamon",
+    "chicomon"
+  ]
 }

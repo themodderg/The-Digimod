@@ -20,5 +20,9 @@
   ],
   "rider_offset": 0.0,
   "movement_type": "ground",
-  "baby_digimon": []
+  "baby_digimon": [
+    "botamon",
+    "punimon",
+    "sunamon"
+  ]
 }

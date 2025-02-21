@@ -18,5 +18,8 @@
     "shoot3"
   ],
   "rider_offset": -0.2,
-  "movement_type": "swimmer"
+  "movement_type": "swimmer",
+  "baby_digimon": [
+    "puyomon"
+  ]
 }

@@ -45,5 +45,8 @@
     "attack8",
     "attack8"
   ],
-  "movement_type": "flyer"
+  "movement_type": "flyer",
+  "baby_digimon": [
+    "poyomon"
+  ]
 }

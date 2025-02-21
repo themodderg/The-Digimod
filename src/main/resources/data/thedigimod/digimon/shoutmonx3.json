@@ -19,5 +19,10 @@
     "attack12",
     "attack6"
   ],
-  "movement_type": "ground"
+  "movement_type": "ground",
+  "baby_digimon": [
+    "jyarimon",
+    "bubbmon",
+    "punimon"
+  ]
 }

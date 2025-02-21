@@ -18,5 +18,8 @@
     "shoot7"
   ],
   "rider_offset": 1.0,
-  "movement_type": "flyer"
+  "movement_type": "flyer",
+  "baby_digimon": [
+    "nyokimon"
+  ]
 }
