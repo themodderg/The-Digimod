@@ -125,9 +125,6 @@ public class EvoTreeScreen extends Screen {
         int count = 1;
         for (String evo: entries){
 
-            if(babyName != null)
-                PacketInit.sendToServer(new CToSWriteDataToDigimonJsons(targetDigimon.getId(), babyName));
-
             if(oldAdd > 0)
                 for(int i = 1; i < oldAdd/22; i++)
                     renderGuiBlockAt(graphics, x + 22, y + treeHeight - 22 * i, 110, 44);

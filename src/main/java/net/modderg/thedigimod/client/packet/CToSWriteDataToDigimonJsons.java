@@ -45,19 +45,19 @@ public class CToSWriteDataToDigimonJsons {
 
             if(json != null){
 
-                if(json.has("baby_digimon")){
-                    if (json.getAsJsonArray("baby_digimon").asList().stream().anyMatch(d -> d.equals(babyName)))
-                        return;
-                    JsonArray jsonArray = json.getAsJsonArray("baby_digimon");
-                    jsonArray.add(new JsonPrimitive(babyName));
-                    json.add("baby_digimon", jsonArray);
-                } else {
-                    JsonArray jsonArray = new JsonArray();
-                    jsonArray.add(new JsonPrimitive(babyName));
-                    json.add("baby_digimon", jsonArray);
-                }
-
-                saveJsonMapToFile(cd.getLowerCaseSpecies(), json);
+//                if(json.has("baby_digimon")){
+//                    if (json.getAsJsonArray("baby_digimon").asList().stream().anyMatch(d -> d.equals(babyName)))
+//                        return;
+//                    JsonArray jsonArray = json.getAsJsonArray("baby_digimon");
+//                    jsonArray.add(new JsonPrimitive(babyName));
+//                    json.add("baby_digimon", jsonArray);
+//                } else {
+//                    JsonArray jsonArray = new JsonArray();
+//                    jsonArray.add(new JsonPrimitive(babyName));
+//                    json.add("baby_digimon", jsonArray);
+//                }
+//
+//                saveJsonMapToFile(cd.getLowerCaseSpecies(), json);
             }
         }
     }
