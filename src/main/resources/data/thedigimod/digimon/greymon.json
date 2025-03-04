@@ -14,6 +14,19 @@
         "rank": "super"
       }
     },
+    "skullgreymon": {
+      "conditions": {
+        "always_can": "false",
+        "mood": "Sad",
+        "max_mistakes": "20",
+        "min_wins": "45",
+        "xp": [
+          "0:250",
+          "7:250"
+        ],
+        "rank": "super"
+      }
+    },
     "brachimon": {
       "conditions": {
         "always_can": "false",
