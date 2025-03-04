@@ -30,7 +30,7 @@
             }
           ],
           "name": "thedigimod:digi_meat_rotten",
-          "weight": 3
+          "weight": 2
         },
         {
           "type": "minecraft:item",

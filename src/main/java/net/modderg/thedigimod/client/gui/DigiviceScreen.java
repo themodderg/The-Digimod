@@ -33,6 +33,7 @@ public class DigiviceScreen extends Screen {
 
     public DigiviceScreen(Component p_96550_, Entity targetDigimon) {
         super(p_96550_);
+        DigiviceScreenStats.buttonsRendered = false;
         this.targetDigimon = targetDigimon;
     }
 
@@ -50,8 +51,6 @@ public class DigiviceScreen extends Screen {
         renderCommands(this, targetDigimon);
         super.init();
     }
-
-
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {

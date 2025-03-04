@@ -19,7 +19,7 @@
     "attack6",
     "shoot"
   ],
-  "profession": "miner",
+  "rider_offset": 0,
   "movement_type": "ground",
   "baby_digimon": [
     "botamon"

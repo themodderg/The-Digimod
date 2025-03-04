@@ -1028,7 +1028,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
             if (itemStack.isEmpty() && otherItemStack.isEmpty()) {
 
-                if (this.isMountDigimon && (RIDE_ALLOWED.get() && !(this instanceof FlyingDigimonEntity)) || (FLIGHT_ALLOWED.get() && this instanceof FlyingDigimonEntity)) {
+                if (this.isMountDigimon && ((RIDE_ALLOWED.get() && !(this instanceof FlyingDigimonEntity)) || (FLIGHT_ALLOWED.get() && this instanceof FlyingDigimonEntity))    ) {
 
                     player.startRiding(this);
                     this.setMovementID(1);

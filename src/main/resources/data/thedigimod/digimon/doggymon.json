@@ -45,7 +45,6 @@
     "attack6",
     "shoot"
   ],
-  "rider_offset": -0.3,
   "movement_type": "ground",
   "baby_digimon": [
     "punimon",

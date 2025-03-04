@@ -40,9 +40,9 @@ public class TDItems {
     }
 
     //Ores
-    public static final RegistryObject<Item> HUANGLONG_ORE = ITEMS.register("huanglong_ore", () -> new DigimonItem(new Item.Properties().stacksTo(16)));
-    public static final RegistryObject<Item> CHROME_DIGIZOID = ITEMS.register("chrome_digizoid", () -> new DigimonItem(new Item.Properties().stacksTo(16)));
-    public static final RegistryObject<Item> CHRON_DIGIZOIT = ITEMS.register("chrondigizoit", () -> new DigimonItem(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> HUANGLONG_ORE = ITEMS.register("huanglong_ore", () -> new DigimonItem(new Item.Properties()));
+    public static final RegistryObject<Item> CHRONDIGIZOIT = ITEMS.register("chrondigizoit", () -> new DigimonItem(new Item.Properties()));
+    public static final RegistryObject<Item> CHROME_DIGIZOID = ITEMS.register("chrome_digizoid", () -> new DigimonItem(new Item.Properties()));
 
 
     public static final RegistryObject<Item> DIGIMON_CARD = ITEMS.register("digimon_card", () -> new DigimonItem(new Item.Properties().stacksTo(16)));
@@ -51,7 +51,7 @@ public class TDItems {
     //Food(? Items
     public static final RegistryObject<Item> DIGI_MEAT = ITEMS.register("digi_meat", () -> new ItemNameBlockItem(BlocksInit.MEAT_CROP.get(), new Item.Properties().food(Foods.POTATO)));
     public static final RegistryObject<Item> DIGI_MEAT_ROTTEN = ITEMS.register("digi_meat_rotten", () -> new Item(new Item.Properties().food(Foods.POTATO)));
-    public static final RegistryObject<Item> DIGI_MEAT_BIG = ITEMS.register("digi_meat_big", () -> new Item(new Item.Properties().food(Foods.BEEF)));
+    public static final RegistryObject<Item> DIGI_MEAT_BIG = ITEMS.register("digi_meat_big", () -> new ItemNameBlockItem(BlocksInit.MEAT_CROP.get(), new Item.Properties().food(Foods.BAKED_POTATO)));
     public static final RegistryObject<Item> DIGI_RIBS = ITEMS.register("digi_ribs", () -> new Item(new Item.Properties().food(Foods.COOKED_BEEF)));
 
     public static final RegistryObject<Item> DIGI_SUSHI = ITEMS.register("digi_sushi", () -> new Item(new Item.Properties().food(Foods.COOKED_SALMON)));
