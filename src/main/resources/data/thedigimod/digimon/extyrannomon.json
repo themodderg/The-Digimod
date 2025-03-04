@@ -22,6 +22,7 @@
   "profession": "miner",
   "movement_type": "ground",
   "baby_digimon": [
+    "botamon",
     "zurumon"
   ]
 }

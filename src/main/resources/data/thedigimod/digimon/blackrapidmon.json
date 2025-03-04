@@ -22,9 +22,6 @@
   "profession": "miner",
   "movement_type": "flyer",
   "baby_digimon": [
-    "botamon",
-    "chicomon",
-    "jyarimon",
-    "petitmon"
+    "conomon"
   ]
 }
