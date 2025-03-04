@@ -90,6 +90,8 @@ public class DigiviceScreenStats {
         graphics.blit(EVO_GUI, x, y, 0, startX, startY, width, height, 160, 176);
     }
 
+    private static boolean buttonsRendered = false;
+
     private static void renderDigimonEvolutionInfo(DigiviceScreen screen, GuiGraphics graphics, int screenWidth, int screenHeight, DigimonEntity cd){
 
         Minecraft minecraft = Minecraft.getInstance();
@@ -173,7 +175,10 @@ public class DigiviceScreenStats {
                 if(i == cd.getRollFirstEvo())
                     blitEvoPiece(graphics, xPos-2, yPos-2, 136, 152, 160, 176);
 
-                renderEvoRouteButton(screen, cd, i, xPos, yPos);
+                if(!buttonsRendered)
+                    renderEvoRouteButton(screen, cd, i, xPos, yPos);
+                buttonsRendered = true;
+
                 digitalBlit(graphics,"icons/"+ cond.getEvolution() +".png",
                         xPos,yPos,20,20);
 

@@ -10,25 +10,22 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.util.CommonColors;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.client.packet.CToSGetTreeStringsPacket;
-import net.modderg.thedigimod.client.packet.CToSWriteDataToDigimonJsons;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Objects;
 import java.util.Set;
 import java.util.stream.IntStream;
 
 import static net.modderg.thedigimod.TheDigiMod.MAX_DIGIMON_STAGE;
 
 @OnlyIn(Dist.CLIENT)
-public class EvoTreeScreen extends Screen {
+public class DigiviceEvoTreeScreen extends Screen {
 
     //DO NOT DELETE BRO
     public void handleDelayedNarration() {}
@@ -42,7 +39,7 @@ public class EvoTreeScreen extends Screen {
     int guiOffset = 0;
     int treeHeight = 0;
 
-    public EvoTreeScreen(Component p_96550_, DigimonEntity targetDigimon) {
+    public DigiviceEvoTreeScreen(Component p_96550_, DigimonEntity targetDigimon) {
         super(p_96550_);
         this.targetDigimon = targetDigimon;
     }

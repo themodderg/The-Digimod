@@ -157,6 +157,15 @@ public class InitProjectiles {
                     .sized(1f,0.5f)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, "world_slash").toString()));
 
+    public static final RegistryObject<EntityType<ProjectileDefault>> SECRET_IDENTITY =
+            PROJECTILES.register("secret_identity", () ->
+                EntityType.Builder.<ProjectileDefault>of(
+                    (type, level) -> new ProjectileDefault(type, level)
+                                    .setParticle(TDItems.CHIP_SECRET_IDENTITY.get())
+                            , MobCategory.MISC)
+                    .sized(1f,1f)
+                    .build(new ResourceLocation(TheDigiMod.MOD_ID, "secret_identity").toString()));
+
     public static final RegistryObject<EntityType<ProjectileDefault>> BEAR_PUNCH =
             PROJECTILES.register("bear_punch", () ->
                     EntityType.Builder.<ProjectileDefault>of(

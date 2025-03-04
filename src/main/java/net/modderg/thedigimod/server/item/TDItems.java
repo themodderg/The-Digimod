@@ -133,4 +133,5 @@ public class TDItems {
     public static final RegistryObject<Item> CHIP_CRUEL_SISSORS = ITEMS.register("chip_cruel_sissors", () -> new SpMoveItem(new Item.Properties(), "cruel_sissors").addDescriptionEffect(" Sure Hit").addDescriptionEffect(" -20% damage").addDescriptionEffect(" High Up Knockback").addDescriptionEffect(" Withers Target"));
     public static final RegistryObject<Item> CHIP_X_ATTACK = ITEMS.register("chip_x_attack", () -> new SpMoveItem(new Item.Properties(), "x_attack").addDescriptionEffect(" Burns Target"));
     public static final RegistryObject<Item> CHIP_WORLD_SLASH = ITEMS.register("chip_world_slash", () -> new SpMoveItem(new Item.Properties(), "world_slash").setPhysical());
+    public static final RegistryObject<Item> CHIP_SECRET_IDENTITY = ITEMS.register("chip_secret_identity", () -> new SpMoveItem(new Item.Properties(), "secret_identity").addDescriptionEffect(" Blinds Target"));
 }

@@ -3,7 +3,7 @@ package net.modderg.thedigimod.server.packet;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.network.NetworkEvent;
-import net.modderg.thedigimod.client.gui.EvoTreeScreen;
+import net.modderg.thedigimod.client.gui.DigiviceEvoTreeScreen;
 
 import java.util.function.Supplier;
 
@@ -25,7 +25,7 @@ public class StoCGetTreeStringsPacket {
 
     public void handle(Supplier<NetworkEvent.Context> context) {
         context.get().enqueueWork(()->{
-            if(Minecraft.getInstance().screen instanceof EvoTreeScreen screen)
+            if(Minecraft.getInstance().screen instanceof DigiviceEvoTreeScreen screen)
                 screen.treeString = tree;
         });
     }

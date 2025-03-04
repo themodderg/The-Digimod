@@ -1,14 +1,16 @@
 {
   "diet": "poop",
   "evolutions": {
-    "monzaemon": {
+    "extyrannomon": {
       "conditions": {
         "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "10",
         "min_wins": "40",
         "xp": [
-          "7:400"
+          "7:100",
+          "9:100",
+          "0:200"
         ],
         "rank": "super"
       }
@@ -28,7 +30,8 @@
     }
   },
   "xps": [
-    9
+    9,
+    5
   ],
   "evo_stage": 3,
   "hitbox": {

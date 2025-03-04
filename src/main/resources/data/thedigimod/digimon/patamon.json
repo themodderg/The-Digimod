@@ -6,7 +6,7 @@
         "always_can": "true"
       }
     },
-    "numemon": {
+    "goldnumemon": {
       "conditions": {
         "always_can": "false",
         "mood": "Sad",

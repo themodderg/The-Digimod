@@ -213,6 +213,7 @@ public class TheDigiMod {
             event.accept(TDItems.CHIP_CRUEL_SISSORS);
             event.accept(TDItems.CHIP_X_ATTACK);
             event.accept(TDItems.CHIP_WORLD_SLASH);
+            event.accept(TDItems.CHIP_SECRET_IDENTITY);
 
             event.accept(BlocksInit.DIGITAMA_DRAGON_ITEM);
             event.accept(BlocksInit.DIGITAMA_BEAST_ITEM);

@@ -7,7 +7,7 @@
         "rank": "super"
       }
     },
-    "numemon": {
+    "doggymon": {
       "conditions": {
         "always_can": "false",
         "mood": "Sad",
