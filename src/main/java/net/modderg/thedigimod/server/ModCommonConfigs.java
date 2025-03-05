@@ -32,9 +32,17 @@ public class ModCommonConfigs {
     public static final ForgeConfigSpec.ConfigValue<Integer> ULTIMATE_SCALE;
     public static final ForgeConfigSpec.ConfigValue<Integer> BOSS_SCALE;
 
+    public static final ForgeConfigSpec.ConfigValue<Integer> F_RANK_MIN_STAT_GAIN;
+    public static final ForgeConfigSpec.ConfigValue<Integer> Z_RANK_MIN_STAT_GAIN;
+    public static final ForgeConfigSpec.ConfigValue<Integer> S_RANK_MIN_STAT_GAIN;
+
+    public static final ForgeConfigSpec.ConfigValue<Integer> F_RANK_MAX_STAT_GAIN;
+    public static final ForgeConfigSpec.ConfigValue<Integer> Z_RANK_MAX_STAT_GAIN;
+    public static final ForgeConfigSpec.ConfigValue<Integer> S_RANK_MAX_STAT_GAIN;
+
 
     static {
-        BUILDER.push("The Digimod Configs");
+        BUILDER.push("The Digimod Server Configs");
 
         CAN_SPAWN_DIGIMON = BUILDER.comment("side note: disabling digimon professions is not a config, it can be turned off by setting mob griefing to false \n\nallows digimon to spawn in the overworld")
                 .define("digimon spawn enabled:", true);
@@ -87,6 +95,15 @@ public class ModCommonConfigs {
         BOSS_SCALE = BUILDER
                 .define("Boss digimon size %:", 100);
 
+
+        F_RANK_MIN_STAT_GAIN = BUILDER.comment("\nMin and max amount of stat gain per training on each digimon rank").define("Failed rank digimon min stat gain: ", 1);
+        F_RANK_MAX_STAT_GAIN = BUILDER.define("Failed rank digimon max stat gain: ", 4);
+
+        Z_RANK_MIN_STAT_GAIN = BUILDER.define("Zero rank digimon min stat gain: ", 2);
+        Z_RANK_MAX_STAT_GAIN = BUILDER.define("Zero rank digimon max stat gain: ", 6);
+
+        S_RANK_MIN_STAT_GAIN = BUILDER.define("Super rank digimon min stat gain: ", 3);
+        S_RANK_MAX_STAT_GAIN = BUILDER.define("Super rank digimon max stat gain: ", 8);
 
         BUILDER.pop();
         SPEC = BUILDER.build();

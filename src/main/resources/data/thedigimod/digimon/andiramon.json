@@ -1,7 +1,8 @@
 {
   "profession": "lumberjack",
   "xps": [
-    8
+    8,
+    7
   ],
   "evo_stage": 4,
   "hitbox": {

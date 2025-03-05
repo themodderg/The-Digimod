@@ -61,5 +61,6 @@
   "movement_type": "ground",
   "baby_digimon": [
     "botamon"
-  ]
+  ],
+  "digitron" : "greymonvirus"
 }

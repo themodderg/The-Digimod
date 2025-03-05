@@ -36,5 +36,6 @@
   "movement_type": "flyer",
   "baby_digimon": [
     "chicomon"
-  ]
+  ],
+  "digitron" : "devidramon"
 }

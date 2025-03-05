@@ -25,6 +25,8 @@ import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInst
 import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.core.object.PlayState;
 
+import static net.modderg.thedigimod.server.ModCommonConfigs.*;
+
 public class AbstractTrainingGood extends Animal implements GeoEntity {
 
     protected float statMultiplier = 1.0f;
@@ -71,11 +73,21 @@ public class AbstractTrainingGood extends Animal implements GeoEntity {
         return true;
     }
 
+
+
+    protected int minStatGain(DigimonEntity digimon) {
+        return digimon.getRank().equals("zero") ? F_RANK_MIN_STAT_GAIN.get() : (digimon.getRank().equals("super") ? S_RANK_MIN_STAT_GAIN.get() : F_RANK_MIN_STAT_GAIN.get());
+    }
+
+    protected int maxStatGain(DigimonEntity digimon) {
+        return digimon.getRank().equals("zero") ? F_RANK_MAX_STAT_GAIN.get() : (digimon.getRank().equals("super") ? S_RANK_MAX_STAT_GAIN.get() : F_RANK_MAX_STAT_GAIN.get());
+    }
+
     @Override
     public boolean hurt(DamageSource source, float p_27568_) {
         if(source.getDirectEntity() instanceof DigimonEntity digimon && this.random.nextInt(6) == 2){
 
-            int add = random.nextInt(digimon.minStatGain(), digimon.maxStatGain());
+            int add = random.nextInt(minStatGain(digimon), maxStatGain(digimon));
             add = (int) (add * statMultiplier);
 
             digimon.moodManager.restMoodPoints(10);

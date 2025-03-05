@@ -57,7 +57,6 @@ import net.modderg.thedigimod.server.entity.managers.ParticleManager;
 import net.modderg.thedigimod.server.goods.AbstractTrainingGood;
 import net.modderg.thedigimod.client.gui.DigiviceScreenStats;
 import net.modderg.thedigimod.server.item.TDItemsAdmin;
-import net.modderg.thedigimod.server.item.TDItemsBabyDigimon;
 import net.modderg.thedigimod.server.item.TDItems;
 import net.modderg.thedigimod.server.item.diets.DietInit;
 import net.modderg.thedigimod.server.item.diets.DigimonDiet;
@@ -77,6 +76,7 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -118,14 +118,6 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     public String profession;
 
-    public int maxStatGain() {
-        return getRank().equals("zero") ? 6 : (getRank().equals("super") ? 10 : 4);
-    }
-
-    public int minStatGain() {
-        return getRank().equals("zero") ? 2 : (getRank().equals("super") ? 3 : 1);
-    }
-
     public String getLowerCaseSpecies() {
         return this.getType().getDescriptionId().replace("entity.thedigimod.", "");
     }
@@ -140,15 +132,14 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         return this;
     }
 
-    protected RegistryObject<?>[] reincarnateTo = new RegistryObject[]{TDItemsBabyDigimon.BOTAMON};
+    protected String[] reincarnateTo = new String[0];
 
-    public RegistryObject<?>[] getReincarnateTo() {
+    public String[] getReincarnateTo() {
         return reincarnateTo;
     }
 
-    public DigimonEntity setBabyDrops(RegistryObject<?>... babies) {
+    public void setBabyDrops(String[] babies) {
         reincarnateTo = babies;
-        return this;
     }
 
     protected int[] xpDrop = null;
@@ -216,9 +207,8 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     public String digitronEvo;
 
-    public DigimonEntity setDigitronEvo(String evo) {
+    public void setDigitronEvo(String evo) {
         digitronEvo = evo;
-        return this;
     }
 
     protected static final EntityDataAccessor<String> PREEVO = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.STRING);
@@ -650,6 +640,8 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     public void eatItem(ItemStack itemStack, int moodAdd, int heal) {
 
+        Item item = itemStack.getItem();
+
         poopTicks = 1000;
 
         this.playSound(itemStack.getItem().getEatingSound(), 0.15F, 1.0F);
@@ -660,13 +652,13 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
         itemStack.shrink(1);
 
-        eatItemAnim(itemStack);
+        eatItemAnim(item);
     }
 
-    public void eatItemAnim(ItemStack itemStack){
-        particleManager.spawnItemParticles(itemStack, 16, this);
+    public void eatItemAnim(Item item){
+        particleManager.spawnItemParticles(new ItemStack(item), 16, this);
 
-        this.playSound(itemStack.getItem().getEatingSound(), 0.20F, 1.0F);
+        this.playSound(item.getEatingSound(), 0.20F, 1.0F);
 
         if (this.level() instanceof ServerLevel)
             triggerAnim("movement", "feed");
@@ -1241,7 +1233,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
                         this.dropItem(stack, 100);
                 });
 
-                dropItem((Item) getReincarnateTo()[random.nextInt(getReincarnateTo().length)].get(), 101);
+                dropItem(ForgeRegistries.ITEMS.getValue(new ResourceLocation(TheDigiMod.MOD_ID, getReincarnateTo()[random.nextInt(getReincarnateTo().length)])), 101);
 
             } else if (this.getLastHurtByMob() instanceof DigimonEntity killer) {
 
@@ -1263,8 +1255,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
             if (killer.getEvoStage() <= this.getEvoStage())
                 killer.setBattlesStat(killer.getBattlesStat() + 1);
 
-
-            dropItem((Item) getReincarnateTo()[random.nextInt(getReincarnateTo().length)].get(), (CHANCE_DROP_BABY.get() * multiplier));
+            dropItem(ForgeRegistries.ITEMS.getValue(new ResourceLocation(TheDigiMod.MOD_ID, getReincarnateTo()[random.nextInt(getReincarnateTo().length)])), CHANCE_DROP_BABY.get() * multiplier);
 
             dropItem(TDItems.itemMap.get("chip_" + this.getSpMoveName()).get(), (CHANCE_DROP_MOVE_CHIP.get() * multiplier));
 
@@ -1315,13 +1306,21 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         return super.doHurtTarget(target);
     }
 
-
     @Override
     public void setHealth(float value) {
         if (value <= 0 && this.getLives() > 1)
             this.restLife();
         else
             super.setHealth(value);
+    }
+
+    @Override
+    public boolean isInWater() {
+        boolean toReturn = super.isInWater();
+
+        if(toReturn && this.getDirtyCounter() > 0)
+            this.setDirtyCounter(0);
+        return toReturn;
     }
 
     @Nullable

@@ -46,7 +46,8 @@ public class StatUpItem extends DigimonItem {
             } else if(stat == "lifes"){
                 cd.addLife();
             }
-            cd.eatItemAnim(item);
+            cd.eatItemAnim(item.getItem());
+            item.shrink(1);
         }
         return super.interactLivingEntity(item, player, entity, hand);
     }

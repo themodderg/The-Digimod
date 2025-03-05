@@ -22,5 +22,6 @@
   "movement_type": "ground",
   "baby_digimon": [
     "bubbmon"
-  ]
+  ],
+  "digitron" : "alturkabuterimonblue"
 }

@@ -23,5 +23,6 @@
   "movement_type": "ground",
   "baby_digimon": [
     "jyarimon"
-  ]
+  ],
+  "digitron" : "blackmegalogrowlmon"
 }

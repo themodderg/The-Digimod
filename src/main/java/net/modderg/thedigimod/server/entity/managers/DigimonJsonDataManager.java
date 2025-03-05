@@ -3,6 +3,7 @@ package net.modderg.thedigimod.server.entity.managers;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.entity.goals.*;
 import net.modderg.thedigimod.server.item.diets.DietInit;
@@ -55,6 +56,11 @@ public class DigimonJsonDataManager {
                 );
             }
 
+            if(json.has("digitron")){
+                JsonPrimitive digitron = json.getAsJsonPrimitive("digitron");
+                digimon.setDigitronEvo(digitron.getAsString());
+            }
+
             if(json.has("evolutions")){
 
                 JsonObject evolutions = json.getAsJsonObject("evolutions");
@@ -88,6 +94,9 @@ public class DigimonJsonDataManager {
 
             if(digimon.getDiet()==DietInit.CRAP_DIET)
                 digimon.goalSelector.addGoal(8, new EatShitGoal(digimon));
+
+            if(json.has("baby_digimon"))
+                digimon.setBabyDrops(json.getAsJsonArray("baby_digimon").asList().stream().map(JsonElement::getAsString).toArray(String[]::new));
         }
     }
 
