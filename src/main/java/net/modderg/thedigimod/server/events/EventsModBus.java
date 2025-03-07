@@ -32,7 +32,7 @@ public class EventsModBus {
             SpawnPlacements.Type placement = wuter? SpawnPlacements.Type.NO_RESTRICTIONS : SpawnPlacements.Type.ON_GROUND;
 
             event.register(digimon, placement, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    (a,b,c,d,e) -> DigimonEntity.checkDigimonSpawnRules(), SpawnPlacementRegisterEvent.Operation.AND);
+                    (a,b,c,d,e) -> DigimonEntity.checkDigimonSpawnRules(), SpawnPlacementRegisterEvent.Operation.REPLACE);
         }
 
         InitGoods.GOODS.getEntries().forEach(good -> {

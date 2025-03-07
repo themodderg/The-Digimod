@@ -19,8 +19,8 @@ import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
-import static net.modderg.thedigimod.client.ModClientConfigs.SHOULD_RENDER_DIRTY_EFFECT;
-import static net.modderg.thedigimod.client.ModClientConfigs.SHOULD_RENDER_GLOWMASKS;
+import static net.modderg.thedigimod.client.TDClientConfig.SHOULD_RENDER_DIRTY_EFFECT;
+import static net.modderg.thedigimod.client.TDClientConfig.SHOULD_RENDER_GLOWMASKS;
 
 
 public class CustomDigimonRender extends GeoEntityRenderer<DigimonEntity> {

@@ -2,7 +2,7 @@ package net.modderg.thedigimod.server;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
-public class ModCommonConfigs {
+public class TDConfig {
     public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
 
@@ -57,9 +57,9 @@ public class ModCommonConfigs {
         ROOKIE_EVOLUTION_LEVEL = BUILDER.comment("\nlevels at which each stage is achieved (only natural numbers, current max level is 65)")
                 .define("rookie evolution level:", 6);
         CHAMPION_EVOLUTION_LEVEL = BUILDER
-                .define("champion evolution level:", 16);
+                .define("champion evolution level:", 20);
         ULTIMATE_EVOLUTION_LEVEL = BUILDER
-                .define("ultimate evolution level:", 36);
+                .define("ultimate evolution level:", 40);
 
 
         CHANCE_DROP_BABY = BUILDER.comment("\nchance over a hundred of each item a digimon drops (only natural numbers until 100)")

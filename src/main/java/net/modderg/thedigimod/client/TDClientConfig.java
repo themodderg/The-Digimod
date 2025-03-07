@@ -2,7 +2,7 @@ package net.modderg.thedigimod.client;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
-public class ModClientConfigs {
+public class TDClientConfig {
     public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
 

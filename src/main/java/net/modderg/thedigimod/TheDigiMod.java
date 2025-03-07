@@ -19,8 +19,8 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.server.block.BlocksInit;
-import net.modderg.thedigimod.client.ModClientConfigs;
-import net.modderg.thedigimod.server.ModCommonConfigs;
+import net.modderg.thedigimod.client.TDClientConfig;
+import net.modderg.thedigimod.server.TDConfig;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.entity.TDEntities;
 import net.modderg.thedigimod.client.gui.inventory.InitMenu;
@@ -79,8 +79,8 @@ public class TheDigiMod {
 
         InitMenu.register(bus);
 
-        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, ModClientConfigs.SPEC, "the-digimod-client.toml");
-        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ModCommonConfigs.SPEC, "the-digimod-common.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, TDClientConfig.SPEC, "the-digimod-client.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, TDConfig.SPEC, "the-digimod-common.toml");
 
         bus.addListener(this::addCreativeTab);
     }

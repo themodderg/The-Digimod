@@ -2,8 +2,7 @@
   "type": "thedigimod:add_tag_spawns",
   "biomes": [
     "minecraft:plains",
-    "minecraft:sunflower_plains",
-    "minecraft:warped_forest"
+    "minecraft:sunflower_plains"
   ],
   "weight": 16,
   "minCount": 1,

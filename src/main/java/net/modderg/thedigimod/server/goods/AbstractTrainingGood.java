@@ -25,7 +25,7 @@ import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInst
 import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.core.object.PlayState;
 
-import static net.modderg.thedigimod.server.ModCommonConfigs.*;
+import static net.modderg.thedigimod.server.TDConfig.*;
 
 public class AbstractTrainingGood extends Animal implements GeoEntity {
 
