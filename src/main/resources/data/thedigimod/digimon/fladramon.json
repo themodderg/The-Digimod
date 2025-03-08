@@ -36,5 +36,7 @@
   "movement_type": "ground",
   "baby_digimon": [
     "chicomon"
-  ]
+  ],
+  "passive" : "fire_immune"
+
 }

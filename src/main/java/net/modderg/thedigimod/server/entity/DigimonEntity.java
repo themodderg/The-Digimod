@@ -26,6 +26,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -85,7 +86,7 @@ import java.util.stream.IntStream;
 import static net.minecraft.world.entity.ai.attributes.Attributes.*;
 import static net.modderg.thedigimod.server.TDConfig.*;
 
-public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteerable, RangedAttackMob, MenuProvider {
+public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteerable, RangedAttackMob, MenuProvider, Enemy {
 
     private static final TagKey<EntityType<?>> riderEntityType = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "riding/rider"));
     private static final TagKey<EntityType<?>> bbyRiderEntityType = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "riding/baby_rider"));
@@ -734,11 +735,6 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         return super.finalizeSpawn(p_146746_, p_146747_, p_146748_, p_146749_, p_146750_);
     }
 
-    @Override
-    public boolean checkSpawnObstruction(@NotNull LevelReader p_21433_) {
-        return super.checkSpawnObstruction(p_21433_);
-    }
-
     private void setRandomStats(){
         this.setHealth((float) this.getHealthStat());
         this.setCurrentLevel((int) Math.max(getMinLevel(), getMaxLevel() * getHealth() / getMaxStat()));
@@ -777,11 +773,6 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
             return null;
 
         return ((RegistryObject<EntityType<?>>) matchingDigis[random.nextInt(matchingDigis.length)]).get();
-    }
-
-
-    public static boolean checkDigimonSpawnRules() {
-        return TDConfig.CAN_SPAWN_DIGIMON.get();
     }
 
     @Override

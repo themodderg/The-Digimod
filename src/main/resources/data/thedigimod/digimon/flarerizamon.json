@@ -38,5 +38,6 @@
     "botamon",
     "sunamon"
   ],
-  "digitron" : "darklizardmon"
+  "digitron" : "darklizardmon",
+  "passive" : "fire_immune"
 }

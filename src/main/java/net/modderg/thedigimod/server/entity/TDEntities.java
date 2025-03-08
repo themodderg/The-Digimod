@@ -36,7 +36,6 @@ public class TDEntities {
 
     public static DeferredRegister<EntityType<?>> DIGIMONS = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, TheDigiMod.MOD_ID);
 
-    public final static MobCategory DIGIMON = MobCategory.create("digimon", "thedigimod:digimon", 10, true, true, 128);
 
     public static void registerEntitesFromJsonData(){
         for(String digimonName: TDEntitiesJsonLoad.getDigimonData().keySet()){
@@ -49,10 +48,13 @@ public class TDEntities {
             float width = dimensions.get("width").getAsJsonPrimitive().getAsFloat();
             float height = dimensions.get("height").getAsJsonPrimitive().getAsFloat();
 
+            EntityType.Builder<DigimonEntity> builder = EntityType.Builder.of((type, world) ->
+                            createDigimonWithJsonData(type, world, movType, data), MobCategory.CREATURE);
+
+            boolean firepassive = data.has("passive") && data.get("passive").getAsJsonPrimitive().getAsString().equals("fire_immune");
+
             RegistryObject<EntityType<DigimonEntity>> registeredDigimon = DIGIMONS.register(digimonName,
-                    () -> EntityType.Builder.<DigimonEntity>of((type, world) ->
-                            createDigimonWithJsonData(type, world, movType, data)
-                            , MobCategory.CREATURE)
+                    () -> (firepassive ? builder.fireImmune() : builder)
                     .sized(width, height)
                     .build(new ResourceLocation(TheDigiMod.MOD_ID, digimonName).toString()));
 

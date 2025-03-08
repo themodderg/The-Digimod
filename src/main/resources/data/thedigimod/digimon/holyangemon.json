@@ -9,14 +9,6 @@
     "height": 3.3
   },
   "default_sp_move": "divine_axe",
-  "anims": [
-    "idle8",
-    "sit9",
-    "walk6",
-    "fly6",
-    "attack11",
-    "shoot5"
-  ],
   "movement_type": "flyer",
   "baby_digimon": [
     "poyomon"

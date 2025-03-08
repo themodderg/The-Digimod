@@ -92,12 +92,12 @@
   },
   "default_sp_move": "pepper_breath",
   "anims": [
-    "idle",
-    "sit",
-    "walk",
+    "idle11",
+    "sit3",
+    "walk5",
     "fly",
     "attack",
-    "shoot"
+    "attack13"
   ],
   "movement_type": "ground",
   "baby_digimon": [

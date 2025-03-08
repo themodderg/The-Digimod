@@ -23,5 +23,6 @@
   "movement_type": "flyer",
   "baby_digimon": [
     "nyokimon"
-  ]
+  ],
+  "passive" : "fire_immune"
 }

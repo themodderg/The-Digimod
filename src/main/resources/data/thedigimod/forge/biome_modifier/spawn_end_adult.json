@@ -1,5 +1,5 @@
 {
-  "type": "thedigimod:add_tag_monster_spawns",
+  "type": "thedigimod:add_tag_ambient_spawns",
   "biomes": [
     "minecraft:the_end",
     "minecraft:end_highlands",
