@@ -11,15 +11,7 @@
     "height": 2.9
   },
   "default_sp_move": "mach_tornado",
-  "anims": [
-    "idle3",
-    "sit13",
-    "walk10",
-    "fly",
-    "attack",
-    "shoot5"
-  ],
-  "movement_type": "ground",
+  "movement_type": "flyer",
   "baby_digimon": [
     "punimon"
   ]

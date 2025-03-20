@@ -17,7 +17,10 @@ import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.*;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
@@ -26,6 +29,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Inventory;
@@ -35,10 +39,8 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameRules;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.Capability;
@@ -51,6 +53,7 @@ import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.server.TDConfig;
 import net.modderg.thedigimod.client.gui.inventory.DigimonMenu;
 import net.modderg.thedigimod.client.gui.inventory.DigimonInventory;
+import net.modderg.thedigimod.server.advancements.TDAdvancements;
 import net.modderg.thedigimod.server.entity.goals.*;
 import net.modderg.thedigimod.server.entity.managers.DigimonJsonDataManager;
 import net.modderg.thedigimod.server.entity.managers.EvolutionCondition;
@@ -78,15 +81,14 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import static net.minecraft.world.entity.ai.attributes.Attributes.*;
 import static net.modderg.thedigimod.server.TDConfig.*;
 
-public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteerable, RangedAttackMob, MenuProvider, Enemy {
+public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteerable, RangedAttackMob, MenuProvider {
 
     private static final TagKey<EntityType<?>> riderEntityType = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "riding/rider"));
     private static final TagKey<EntityType<?>> bbyRiderEntityType = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "riding/baby_rider"));
@@ -388,6 +390,9 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public void setCareMistakesStat(int i) {
+        if (i > this.getEntityData().get(CARE_MISTAKES_STAT))
+            if(this.getOwner() instanceof ServerPlayer sPlayer)
+                TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.MISTAKE);
         this.getEntityData().set(CARE_MISTAKES_STAT, i);
     }
 
@@ -522,6 +527,14 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     public void evolveDigimon() {
         DigimonEntity evoD = getNextEvolution();
 
+        if(this.getOwner() instanceof ServerPlayer sPlayer){
+            TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.EVOLUTION);
+
+            String description = evoD.getType().getDescription().toString();
+            if(description.contains("numemon") || description.contains("scumon"))
+                TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.NUMEMON_SCUMON);
+        }
+
         evoD.copyOtherDigi(this);
 
         String[] prevos = this.getPreEvo().split("-");
@@ -534,13 +547,16 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     public DigimonEntity getNextEvolution() {
 
-        EvolutionCondition condition = Arrays.stream(evolutionConditions)
+        EvolutionCondition condition;
+
+        List<EvolutionCondition> validConditions = Arrays.stream(evolutionConditions)
                 .filter(EvolutionCondition::checkConditions)
-                .findFirst()
-                .orElse(null);
+                .toList();
 
         if(this.getRollFirstEvo() != -1 && evolutionConditions[this.getRollFirstEvo()].checkConditions())
             condition = evolutionConditions[this.getRollFirstEvo()];
+        else
+            condition = validConditions.get(random.nextInt(validConditions.size()));
 
         if(condition == null)
             return null;
@@ -559,6 +575,11 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         DigimonEntity preEvo = (DigimonEntity) pEvo.create(this.level());
 
         assert preEvo != null;
+
+        preEvos = this.getPreEvo().split("-");
+        preEvos[this.getEvoStage()] = "a";
+        this.setPreEvo(String.join("-", preEvos));
+
         preEvo.copyOtherDigi(this);
 
         preEvo.setCurrentLevel(preEvo.getMinLevel() + (preEvo.getMaxLevel() - preEvo.getMinLevel())/3);
@@ -567,6 +588,9 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         preEvo.setSpAttackStat(preEvo.getMaxStat() / 4);
         preEvo.setSpDefenceStat(preEvo.getMaxStat() / 4);
         preEvo.setHealthStat(preEvo.getMaxStat() / 4);
+
+        if(this.getOwner() instanceof ServerPlayer sPlayer)
+            TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.DEVOLUTION);
 
         this.level().addFreshEntity(preEvo);
         this.remove(RemovalReason.UNLOADED_TO_CHUNK);
@@ -706,6 +730,12 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
             this.setBoundingBox(this.getBoundingBox().inflate(1.5f));
     }
 
+    public static boolean checkDigimonSpawnRules(EntityType<? extends Animal> p_218105_, LevelAccessor levelAccessor, MobSpawnType p_218107_, BlockPos pos, RandomSource p_218109_) {
+        boolean isNether = levelAccessor instanceof Level level && Level.NETHER.equals(level.dimension());
+
+        return TDConfig.CAN_SPAWN_DIGIMON.get() && (!isNether || (new Random().nextInt(10) == 0 || (levelAccessor instanceof Level level && level.getBiome(pos).is(Biomes.SOUL_SAND_VALLEY))));
+    }
+
     @Override
     public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor p_146746_, @NotNull DifficultyInstance p_146747_, @NotNull MobSpawnType p_146748_, @Nullable SpawnGroupData p_146749_, @Nullable CompoundTag p_146750_) {
         if (this.isTame())
@@ -715,6 +745,8 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
                 random.nextInt(this.isBaby() ? 1 : (this.isRookie() ? 25 : (this.isChampion() ? 100 : (this.isUltimate() ? MAX_ADULT : MAX_ULTIMATE))), getMaxStat())));
 
         setRandomStats();
+
+
 
         if(chanceOverHundred(1) && chanceOverHundred(50)){
             this.setBoss(true);
@@ -842,7 +874,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         this.entityData.define(BATTLES_STAT, 0);
         this.entityData.define(CARE_MISTAKES_STAT, 0);
         this.entityData.define(LIVES, 1);
-        this.entityData.define(PREEVO, "a-a-a-a-a");
+        this.entityData.define(PREEVO, "a-a-a-a-a-a-a-a");
         this.entityData.define(SPMOVENAME, "unnamed");
         this.entityData.define(BOSS, false);
         this.entityData.define(RANK, "zero");
@@ -1046,6 +1078,13 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
             eatItem(item, 1, 1);
 
         return isDietItem || isEdible;
+    }
+
+    @Override
+    public void tame(@NotNull Player player) {
+        if(player instanceof ServerPlayer sPlayer)
+            TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.GET_A_DIGIMON);
+        super.tame(player);
     }
 
     public void getInPlayerHead(Entity player){

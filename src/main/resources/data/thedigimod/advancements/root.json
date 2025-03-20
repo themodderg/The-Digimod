@@ -1,0 +1,19 @@
+{
+  "display": {
+    "title": "Tamer Adventure",
+    "description": "This world is filled with Digimon",
+    "icon": {
+      "item": "thedigimod:botamon"
+    },
+    "background": "thedigimod:textures/gui/advancement_back.png",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "trigger_on_join": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}
