@@ -15,8 +15,6 @@
       "conditions": {
         "always_can": "false",
         "mood": "Meh",
-        "max_mistakes": "",
-        "min_wins": "",
         "xp": [
           "9:100"
         ],
@@ -27,8 +25,6 @@
       "conditions": {
         "always_can": "false",
         "mood": "Meh",
-        "max_mistakes": "",
-        "min_wins": "",
         "xp": [
           "9:50",
           "5:50"
@@ -40,8 +36,6 @@
       "conditions": {
         "always_can": "false",
         "mood": "Meh",
-        "max_mistakes": "",
-        "min_wins": "",
         "xp": [
           "5:25",
           "1:25",
@@ -54,8 +48,6 @@
       "conditions": {
         "always_can": "false",
         "mood": "Meh",
-        "max_mistakes": "",
-        "min_wins": "",
         "xp": [
           "9:50",
           "3:50"
@@ -67,8 +59,6 @@
       "conditions": {
         "always_can": "false",
         "mood": "Meh",
-        "max_mistakes": "",
-        "min_wins": "",
         "xp": [
           "9:50",
           "2:50"
@@ -80,8 +70,6 @@
       "conditions": {
         "always_can": "false",
         "mood": "Meh",
-        "max_mistakes": "",
-        "min_wins": "",
         "xp": [
           "9:50",
           "7:50"
@@ -93,8 +81,6 @@
       "conditions": {
         "always_can": "false",
         "mood": "Meh",
-        "max_mistakes": "",
-        "min_wins": "",
         "xp": [
           "9:50",
           "2:50"
@@ -106,8 +92,6 @@
       "conditions": {
         "always_can": "false",
         "mood": "Meh",
-        "max_mistakes": "",
-        "min_wins": "",
         "xp": [
           "9:50",
           "1:50"
@@ -119,8 +103,6 @@
       "conditions": {
         "always_can": "false",
         "mood": "Meh",
-        "max_mistakes": "",
-        "min_wins": "",
         "xp": [
           "9:50",
           "7:50"

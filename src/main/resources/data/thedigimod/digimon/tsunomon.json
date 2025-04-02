@@ -10,8 +10,6 @@
       "conditions": {
         "always_can": "false",
         "mood": "Joyful",
-        "max_mistakes": "",
-        "min_wins": "",
         "xp": []
       }
     },
@@ -19,8 +17,6 @@
       "conditions": {
         "always_can": "false",
         "mood": "Sad",
-        "max_mistakes": "",
-        "min_wins": "",
         "xp": []
       }
     }

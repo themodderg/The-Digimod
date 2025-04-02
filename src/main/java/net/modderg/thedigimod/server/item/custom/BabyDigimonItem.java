@@ -1,6 +1,7 @@
 package net.modderg.thedigimod.server.item.custom;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -35,6 +36,7 @@ public class BabyDigimonItem extends DigimonItem {
         digi.setPos(context.getPlayer().position());
         digi.setLives(TDConfig.MAX_DIGIMON_LIVES.get());
         context.getLevel().addFreshEntity(digi);
+        context.getPlayer().playSound(SoundEvents.TURTLE_EGG_HATCH);
         return InteractionResult.CONSUME;
     }
 }

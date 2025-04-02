@@ -1,7 +1,7 @@
 {
   "display": {
-    "title": "Tamer Adventure",
-    "description": "This world is filled with Digimon",
+    "title": {"translate": "advancements.thedigimod.root"},
+    "description": {"translate": "advancements.thedigimod.root.description"},
     "icon": {
       "item": "thedigimod:botamon"
     },

@@ -4,8 +4,8 @@
     "icon": {
       "item": "thedigimod:blue_card"
     },
-    "title": "You Aren't Fitting In Your Bed No More",
-    "description": "Evolve a digimon for the first time!",
+    "title": {"translate": "advancements.thedigimod.evolution"},
+    "description": {"translate": "advancements.thedigimod.evolution.description"},
     "background": "thedigimod:textures/gui/advancement_back.png",
     "frame": "goal",
     "show_toast": true,

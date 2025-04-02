@@ -4,8 +4,8 @@
     "icon": {
       "item": "thedigimod:bag_item"
     },
-    "title": "I CaN'T HiT My ProTeIn",
-    "description": "Make a training set up for your digimon",
+    "title": {"translate": "advancements.thedigimod.training"},
+    "description": {"translate": "advancements.thedigimod.training.description"},
     "background": "thedigimod:textures/gui/advancement_back.png",
     "frame": "task",
     "show_toast": true,

@@ -12,10 +12,11 @@
       "conditions": {
         "always_can": "false",
         "mood": "Sad",
-        "max_mistakes": "",
-        "min_wins": "",
-        "xp": [],
-        "rank": "fail"
+        "rank": "fail",
+        "item": {
+          "thedigimod:poop": 10,
+          "thedigimod:gold_poop": 10
+        }
       }
     },
     "greymon": {

@@ -4,10 +4,10 @@
     "icon": {
       "item": "thedigimod:digimon_card"
     },
-    "title": "I Usually Get These At The Store",
-    "description": "Mine a Digimon Card from an ore",
+    "title": {"translate": "advancements.thedigimod.mine_digicard"},
+    "description": {"translate": "advancements.thedigimod.mine_digicard.description"},
     "background": "thedigimod:textures/gui/advancement_back.png",
-    "frame": "goal",
+    "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false

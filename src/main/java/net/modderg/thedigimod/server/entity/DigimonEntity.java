@@ -87,6 +87,7 @@ import java.util.stream.IntStream;
 
 import static net.minecraft.world.entity.ai.attributes.Attributes.*;
 import static net.modderg.thedigimod.server.TDConfig.*;
+import static net.modderg.thedigimod.server.events.EventsBus.saveTamedEntityType;
 
 public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteerable, RangedAttackMob, MenuProvider {
 
@@ -371,18 +372,39 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     public void setAttackStat(int i) {
         this.getEntityData().set(ATTACK_STAT, Math.min(i, getMaxStat()));
+        checkMaxStatAdvancementCompletion();
     }
 
     public void setDefenceStat(int i) {
         this.getEntityData().set(DEFENCE_STAT, Math.min(i, getMaxStat()));
+        checkMaxStatAdvancementCompletion();
     }
 
     public void setSpAttackStat(int i) {
         this.getEntityData().set(SPATTACK_STAT, Math.min(i, getMaxStat()));
+        checkMaxStatAdvancementCompletion();
     }
 
     public void setSpDefenceStat(int i) {
         this.getEntityData().set(SPDEFENCE_STAT, Math.min(i, getMaxStat()));
+        checkMaxStatAdvancementCompletion();
+    }
+
+    public void setHealthStat(int i) {
+        Objects.requireNonNull(getAttribute(Attributes.MAX_HEALTH)).setBaseValue(Math.min(i, getMaxStat()));
+        checkMaxStatAdvancementCompletion();
+    }
+
+    public void checkMaxStatAdvancementCompletion(){
+        if(!(this.getOwner() instanceof ServerPlayer sp))
+            return;
+        float totalStat = this.getDefenceStat() + this.getAttackStat() + this.getSpDefenceStat() + this.getSpDefenceStat() + this.getMaxHealth();
+        if (totalStat == this.getMaxStat() * 5)
+            switch (this.getEvoStage()){
+                case 2 -> TDAdvancements.grantAdvancement(sp, TDAdvancements.GYM_BRO_BRONZE);
+                case 3 -> TDAdvancements.grantAdvancement(sp, TDAdvancements.GYM_BRO_SILVER);
+                case 4 -> TDAdvancements.grantAdvancement(sp, TDAdvancements.GYM_BRO_GOLD);
+            }
     }
 
     public void setBattlesStat(int i) {
@@ -395,8 +417,6 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
                 TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.MISTAKE);
         this.getEntityData().set(CARE_MISTAKES_STAT, i);
     }
-
-    public void setHealthStat(int i) {Objects.requireNonNull(getAttribute(Attributes.MAX_HEALTH)).setBaseValue(Math.min(i, getMaxStat()));}
 
     public int getAttackStat() {
         return this.getEntityData().get(ATTACK_STAT);
@@ -542,6 +562,14 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         evoD.setPreEvo(String.join("-", prevos));
 
         this.level().addFreshEntity(evoD);
+
+        if(this.getOwner() instanceof ServerPlayer sp)
+            switch (evoD.getEvoStage()){
+                case 2 -> TDAdvancements.grantAdvancement(sp, TDAdvancements.BRONZE_TAMER);
+                case 3 -> TDAdvancements.grantAdvancement(sp, TDAdvancements.SILVER_TAMER);
+                case 4 -> TDAdvancements.grantAdvancement(sp, TDAdvancements.GOLD_TAMER);
+            }
+
         this.remove(RemovalReason.UNLOADED_TO_CHUNK);
     }
 
@@ -733,7 +761,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     public static boolean checkDigimonSpawnRules(EntityType<? extends Animal> p_218105_, LevelAccessor levelAccessor, MobSpawnType p_218107_, BlockPos pos, RandomSource p_218109_) {
         boolean isNether = levelAccessor instanceof Level level && Level.NETHER.equals(level.dimension());
 
-        return TDConfig.CAN_SPAWN_DIGIMON.get() && (!isNether || (new Random().nextInt(10) == 0 || (levelAccessor instanceof Level level && level.getBiome(pos).is(Biomes.SOUL_SAND_VALLEY))));
+        return TDConfig.CAN_SPAWN_DIGIMON.get() && (!isNether || (new Random().nextInt(100) == 0 || (levelAccessor instanceof Level level && level.getBiome(pos).is(Biomes.SOUL_SAND_VALLEY))));
     }
 
     @Override
@@ -745,8 +773,6 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
                 random.nextInt(this.isBaby() ? 1 : (this.isRookie() ? 25 : (this.isChampion() ? 100 : (this.isUltimate() ? MAX_ADULT : MAX_ULTIMATE))), getMaxStat())));
 
         setRandomStats();
-
-
 
         if(chanceOverHundred(1) && chanceOverHundred(50)){
             this.setBoss(true);
@@ -1027,6 +1053,8 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         if (itemStack.is(Items.WATER_BUCKET) || itemStack.is(Items.PAPER)){
 
             this.setDirtyCounter(0);
+            if(player instanceof ServerPlayer sp)
+                TDAdvancements.grantAdvancement(sp, TDAdvancements.DIGI_JANITOR);
 
             if(itemStack.getItem() instanceof BucketItem){
                 this.playSound(SoundEvents.BUCKET_EMPTY);
@@ -1039,6 +1067,9 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
             return InteractionResult.SUCCESS;
         }
+
+        if(player instanceof ServerPlayer sp && itemStack.is(diet.maxTierFood.getItem()))
+            TDAdvancements.grantAdvancement(sp, TDAdvancements.CRAVINGS);
 
         if (this.isFood(itemStack))
             return InteractionResult.CONSUME;
@@ -1082,8 +1113,10 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     @Override
     public void tame(@NotNull Player player) {
-        if(player instanceof ServerPlayer sPlayer)
+        if(player instanceof ServerPlayer sPlayer) {
+            saveTamedEntityType(sPlayer, this.getType());
             TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.GET_A_DIGIMON);
+        }
         super.tame(player);
     }
 

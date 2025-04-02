@@ -37,9 +37,6 @@
       "conditions": {
         "always_can": "false",
         "mood": "Sad",
-        "max_mistakes": "",
-        "min_wins": "",
-        "xp": [],
         "rank": "fail"
       }
     }

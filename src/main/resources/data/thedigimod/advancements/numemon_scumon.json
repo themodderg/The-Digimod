@@ -4,8 +4,8 @@
     "icon": {
       "item": "thedigimod:poop"
     },
-    "title": "Dirty But Full Of Love",
-    "description": "Evolve into Numemon or Scumon",
+    "title": {"translate": "advancements.thedigimod.numemon_scumon"},
+    "description": {"translate": "advancements.thedigimod.numemon_scumon.description"},
     "background": "thedigimod:textures/gui/advancement_back.png",
     "frame": "goal",
     "show_toast": true,

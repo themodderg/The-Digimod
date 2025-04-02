@@ -3,10 +3,18 @@ package net.modderg.thedigimod.server;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.loading.moddiscovery.ModFile;
+import net.minecraftforge.forgespi.locating.IModFile;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
+import java.util.stream.Stream;
 
 public class TDEntitiesJsonLoad {
     private static final Map<String, JsonObject> DIGIMON_DATA = new HashMap<>();
@@ -32,19 +40,25 @@ public class TDEntitiesJsonLoad {
     }
 
     public static List<String> getDigimonFiles() {
+        List<String> digimonFiles = new ArrayList<>();
 
-        try (InputStream stream = TDEntitiesJsonLoad.class.getResourceAsStream("/data/thedigimod/digimon/digimon.json");
-             InputStreamReader reader = new InputStreamReader(stream)) {
-            JsonObject element = JsonParser.parseReader(reader).getAsJsonObject();
+        IModFile modFile = ModList.get().getModFileById("thedigimod").getFile();
+        Path digimonDir = modFile.findResource("data/thedigimod/digimon");
 
-            return element.get("digimon").getAsJsonArray().asList().stream().map(JsonElement::getAsString).toList();
-
-        } catch (Exception e) {
+        try (Stream<Path> paths = Files.walk(digimonDir)) {
+            paths.filter(Files::isRegularFile)
+                    .filter(path -> path.toString().endsWith(".json"))
+                    .forEach(path -> {
+                        String name = path.getFileName().toString().replace(".json", "");
+                        digimonFiles.add(name);
+                    });
+        } catch (IOException e) {
             e.printStackTrace();
         }
 
-        return new ArrayList<>();
+        return digimonFiles;
     }
+
 
     public static JsonObject getDigimonData(String name) {
         return DIGIMON_DATA.get(name);

@@ -4,8 +4,8 @@
     "icon": {
       "item": "thedigimod:tamer_leash"
     },
-    "title": "Victory Dance",
-    "description": "Become friends with your first Digimon companion!",
+    "title": {"translate": "advancements.thedigimod.get_a_digimon"},
+    "description": {"translate": "advancements.thedigimod.get_a_digimon.description"},
     "background": "thedigimod:textures/gui/advancement_back.png",
     "frame": "task",
     "show_toast": true,

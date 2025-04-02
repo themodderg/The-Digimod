@@ -4,8 +4,8 @@
     "icon": {
       "item": "thedigimod:digivice01"
     },
-    "title": "Collector: V-Tamer",
-    "description": "Raise a Gabumon and a Veedramon",
+    "title": {"translate": "advancements.thedigimod.collection_vtamer"},
+    "description": {"translate": "advancements.thedigimod.collection_vtamer.description"},
     "background": "thedigimod:textures/gui/advancement_back.png",
     "frame": "challenge",
     "show_toast": true,

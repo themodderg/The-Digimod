@@ -185,8 +185,14 @@ public class EventsBus {
         if(tList.size() >= 5)
             TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.PARTY);
 
-        if(tList.contains(StringTag.valueOf("thedigimod:gabumon"))
+        if(tList.contains(StringTag.valueOf("thedigimod:agumon"))
                 && tList.contains(StringTag.valueOf("thedigimod:gabumon")))
             TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.COLLECTOR_VTAMER);
+        if(tList.contains(StringTag.valueOf("thedigimod:garurumon"))
+                && tList.contains(StringTag.valueOf("thedigimod:veedramon")))
+            TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.COLLECTOR_VTAMER2);
+        if(tList.contains(StringTag.valueOf("thedigimod:weregarurumon"))
+                && tList.contains(StringTag.valueOf("thedigimod:aeroveedramon")))
+            TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.COLLECTOR_VTAMER3);
     }
 }

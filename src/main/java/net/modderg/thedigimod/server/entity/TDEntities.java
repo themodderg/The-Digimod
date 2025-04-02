@@ -36,7 +36,6 @@ public class TDEntities {
 
     public static DeferredRegister<EntityType<?>> DIGIMONS = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, TheDigiMod.MOD_ID);
 
-
     public static void registerEntitesFromJsonData(){
         for(String digimonName: TDEntitiesJsonLoad.getDigimonData().keySet()){
 

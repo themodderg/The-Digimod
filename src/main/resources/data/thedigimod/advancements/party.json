@@ -4,8 +4,8 @@
     "icon": {
       "item": "thedigimod:digi_cake"
     },
-    "title": "No Need To Get Invited To Parties",
-    "description": "Raise 5 different digimon species",
+    "title": {"translate": "advancements.thedigimod.party"},
+    "description": {"translate": "advancements.thedigimod.party.description"},
     "background": "thedigimod:textures/gui/advancement_back.png",
     "frame": "goal",
     "show_toast": true,

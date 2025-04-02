@@ -4,10 +4,10 @@
     "icon": {
       "item": "thedigimod:training_rock"
     },
-    "title": "To The Floor And Give Me 10",
-    "description": "Place a High Tier Training Good",
+    "title": {"translate": "advancements.thedigimod.high_training"},
+    "description": {"translate": "advancements.thedigimod.high_training.description"},
     "background": "thedigimod:textures/gui/advancement_back.png",
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false

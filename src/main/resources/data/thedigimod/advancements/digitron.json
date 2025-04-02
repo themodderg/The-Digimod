@@ -4,8 +4,8 @@
     "icon": {
       "item": "thedigimod:black_digitron"
     },
-    "title": "I Drew a Dark, F Up Version Of My Digimon",
-    "description": "Slide evolve a digimon using Black Digitron",
+    "title": {"translate": "advancements.thedigimod.digitron"},
+    "description": {"translate": "advancements.thedigimod.digitron.description"},
     "background": "thedigimod:textures/gui/advancement_back.png",
     "frame": "goal",
     "show_toast": true,

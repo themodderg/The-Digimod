@@ -4,8 +4,8 @@
     "icon": {
       "item": "thedigimod:vpet"
     },
-    "title": "You are a Tamer now!",
-    "description": "Obtain a Digivice or V-Pet",
+    "title": {"translate": "advancements.thedigimod.digivice"},
+    "description": {"translate": "advancements.thedigimod.digivice.description"},
     "background": "thedigimod:textures/gui/advancement_back.png",
     "frame": "task",
     "show_toast": true,

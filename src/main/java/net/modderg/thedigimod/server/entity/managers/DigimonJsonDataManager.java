@@ -4,6 +4,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.entity.goals.*;
 import net.modderg.thedigimod.server.item.diets.DietInit;
@@ -106,19 +108,25 @@ public class DigimonJsonDataManager {
         if(json.has("rank"))
             evo.setRank(json.getAsJsonPrimitive("rank").getAsString());
 
-        if (json.getAsJsonPrimitive("always_can").getAsBoolean())
+        if (json.has("always_can") && json.getAsJsonPrimitive("always_can").getAsBoolean())
             return evo.alwaysCan();
 
-        if (!json.getAsJsonPrimitive("mood").getAsString().isEmpty())
+        if (json.has("mood"))
             evo.moodCheck(json.getAsJsonPrimitive("mood").getAsString());
 
-        if (!json.getAsJsonPrimitive("max_mistakes").getAsString().isEmpty())
+        if (json.has("max_mistakes"))
             evo.maxMistakes(json.getAsJsonPrimitive("max_mistakes").getAsInt());
 
-        if (!json.getAsJsonPrimitive("min_wins").getAsString().isEmpty())
+        if (json.has("min_wins"))
             evo.minWins(json.getAsJsonPrimitive("min_wins").getAsInt());
 
-        if (!json.getAsJsonArray("xp").isEmpty())
+        if (json.has("item")){
+            JsonObject obj = json.getAsJsonObject("item");
+            obj.keySet().forEach(key ->
+                    evo.itemAmount(ForgeRegistries.ITEMS.getValue(new ResourceLocation(key)), obj.getAsJsonPrimitive(key).getAsInt()));
+        }
+
+        if (json.has("xp"))
             for (JsonElement element : json.getAsJsonArray("xp")) {
                 String[] xp = element.getAsString().split(":");
                 evo.xpOver(Integer.parseInt(xp[0]), Integer.parseInt(xp[1]));

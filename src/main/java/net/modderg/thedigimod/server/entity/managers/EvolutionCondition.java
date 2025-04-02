@@ -3,11 +3,16 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.CommonColors;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.client.gui.DigiviceScreenStats;
 
 import java.util.LinkedList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.stream.IntStream;
 
 public class EvolutionCondition {
 
@@ -72,6 +77,11 @@ public class EvolutionCondition {
         return this;
     }
 
+    public EvolutionCondition itemAmount(Item item, int min){
+        conditions.add(new MinItemCondition(digimon, item, min));
+        return this;
+    }
+
     public EvolutionCondition alwaysCan(){
         this.alwaysTrue = true;
         return this;
@@ -109,7 +119,7 @@ public class EvolutionCondition {
         public MoodEvolutionCondition(DigimonEntity cd, String mood) {super(cd);this.mood = mood;}
 
         @Override
-        public boolean checkConditions(){return digimon.moodManager.getMood().equals(mood);}
+        public boolean checkConditions(){return digimon.moodManager.getMood().contains(mood);}
 
         @Override
         public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
@@ -150,6 +160,40 @@ public class EvolutionCondition {
             guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_wins.png"),
                     x,y,0,0,69,11, 69,11);
             guiGraphics.drawString(Minecraft.getInstance().font, ">"+ min, x+25, y+3,CommonColors.WHITE);
+
+            super.renderCondition(guiGraphics, x, y);
+        }
+    }
+
+    class MinItemCondition extends EvolutionCondition {
+        private final int min;
+        private final ItemStack item;
+        public MinItemCondition(DigimonEntity cd, Item item, int min) {super(cd) ;this.item = new ItemStack(item) ;this.min = min;}
+
+        @Override
+        public boolean checkConditions() {
+            AtomicBoolean result = new AtomicBoolean(false);
+
+            digimon.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(handler -> {
+                for (int i = 0; i < handler.getSlots(); i++) {
+                    ItemStack stack = handler.getStackInSlot(i);
+                    if (!stack.isEmpty() && stack.is(item.getItem()) && stack.getCount() >= min) {
+                        result.set(true);
+                        break;
+                    }
+                }
+            });
+
+            return result.get();
+        }
+
+
+        @Override
+        public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
+            guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_xp.png"),
+                    x,y,0,0,69,11, 69,11);
+            guiGraphics.drawString(Minecraft.getInstance().font, ">"+ min, x+25, y+3,CommonColors.WHITE);
+            guiGraphics.renderItem(item, x+5, y);
 
             super.renderCondition(guiGraphics, x, y);
         }

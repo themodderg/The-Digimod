@@ -4,8 +4,8 @@
     "icon": {
       "item": "thedigimod:dark_tower_shard"
     },
-    "title": "Go Back *Click* I Said Go Back!",
-    "description": "De-evolve a digimon with a Dark Tower Shard",
+    "title": {"translate": "advancements.thedigimod.deevolution"},
+    "description": {"translate": "advancements.thedigimod.deevolution.description"},
     "background": "thedigimod:textures/gui/advancement_back.png",
     "frame": "goal",
     "show_toast": true,
