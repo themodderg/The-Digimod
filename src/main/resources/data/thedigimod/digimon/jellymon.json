@@ -10,14 +10,12 @@
     },
     "karatukinumemon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Sad",
         "rank": "fail"
       }
     },
     "gesomon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Sad",
         "max_mistakes": "5",
         "min_wins": "10",
@@ -29,7 +27,6 @@
     },
     "teslajellymon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "0",
         "min_wins": "15",

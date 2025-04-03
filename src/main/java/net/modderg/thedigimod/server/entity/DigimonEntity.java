@@ -759,9 +759,8 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public static boolean checkDigimonSpawnRules(EntityType<? extends Animal> p_218105_, LevelAccessor levelAccessor, MobSpawnType p_218107_, BlockPos pos, RandomSource p_218109_) {
-        boolean isNether = levelAccessor instanceof Level level && Level.NETHER.equals(level.dimension());
 
-        return TDConfig.CAN_SPAWN_DIGIMON.get() && (!isNether || (new Random().nextInt(100) == 0 || (levelAccessor instanceof Level level && level.getBiome(pos).is(Biomes.SOUL_SAND_VALLEY))));
+        return TDConfig.CAN_SPAWN_DIGIMON.get();
     }
 
     @Override

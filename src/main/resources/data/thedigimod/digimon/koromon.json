@@ -8,7 +8,6 @@
     },
     "agumonblack": {
       "conditions": {
-        "always_can": "false",
         "mood": "Sad",
         "xp": []
       }

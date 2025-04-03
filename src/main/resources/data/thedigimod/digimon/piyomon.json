@@ -8,14 +8,12 @@
     },
     "akatorimon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Sad",
         "rank": "fail"
       }
     },
     "birdramon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "0",
         "min_wins": "15",
@@ -27,7 +25,6 @@
     },
     "mailbirdramon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "0",
         "min_wins": "15",

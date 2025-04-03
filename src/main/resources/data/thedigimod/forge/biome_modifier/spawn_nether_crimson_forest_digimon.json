@@ -1,5 +1,5 @@
 {
-  "type": "thedigimod:add_tag_ambient_spawns",
+  "type": "thedigimod:add_tag_spawns",
   "biomes": [
     "minecraft:crimson_forest"
   ],

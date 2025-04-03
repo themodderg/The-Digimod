@@ -3,7 +3,6 @@
   "evolutions": {
     "metaltyrannomon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "5",
         "min_wins": "50",
@@ -16,7 +15,6 @@
     },
     "mametyramon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "5",
         "min_wins": "50",
@@ -29,7 +27,6 @@
     },
     "brachimon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "10",
         "min_wins": "40",
@@ -41,7 +38,6 @@
     },
     "extyrannomon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "10",
         "min_wins": "40",

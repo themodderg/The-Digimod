@@ -13,7 +13,6 @@
     },
     "numemon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Meh",
         "xp": [
           "9:100"
@@ -23,7 +22,6 @@
     },
     "raremon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Meh",
         "xp": [
           "9:50",
@@ -34,7 +32,6 @@
     },
     "namakemon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Meh",
         "xp": [
           "5:25",
@@ -46,7 +43,6 @@
     },
     "karatukinumemon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Meh",
         "xp": [
           "9:50",
@@ -57,7 +53,6 @@
     },
     "roachmon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Meh",
         "xp": [
           "9:50",
@@ -68,7 +63,6 @@
     },
     "bakemon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Meh",
         "xp": [
           "9:50",
@@ -79,7 +73,6 @@
     },
     "vegiemon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Meh",
         "xp": [
           "9:50",
@@ -90,7 +83,6 @@
     },
     "doggymon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Meh",
         "xp": [
           "9:50",
@@ -101,7 +93,6 @@
     },
     "nanimon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Meh",
         "xp": [
           "9:50",

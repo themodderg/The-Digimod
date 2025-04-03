@@ -10,14 +10,12 @@
     },
     "roachmon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Sad",
         "rank": "fail"
       }
     },
     "kabuterimon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "0",
         "min_wins": "15",
@@ -29,7 +27,6 @@
     },
     "ballistamon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "0",
         "min_wins": "15",

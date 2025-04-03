@@ -12,11 +12,10 @@ import net.modderg.thedigimod.client.gui.DigiviceScreenStats;
 
 import java.util.LinkedList;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.stream.IntStream;
 
 public class EvolutionCondition {
 
-    private DigimonEntity digimon = null;
+    protected DigimonEntity digimon = null;
     private boolean alwaysTrue = false;
 
     private String evolution;
@@ -78,7 +77,7 @@ public class EvolutionCondition {
     }
 
     public EvolutionCondition itemAmount(Item item, int min){
-        conditions.add(new MinItemCondition(digimon, item, min));
+        conditions.add(new ItemAmountCondition(digimon, item, min));
         return this;
     }
 
@@ -92,111 +91,124 @@ public class EvolutionCondition {
             guiGraphics.drawString(Minecraft.getInstance().font, "-", x - 4, y+3,CommonColors.RED);
     }
 
-    class SpecificXpOverCondition extends EvolutionCondition {
-        private final int xpId;
-        private final int min;
-        public SpecificXpOverCondition(DigimonEntity cd, int xpId, int min) {super(cd);this.xpId = xpId;this.min = min;}
-
-        @Override
-        public boolean checkConditions(){return digimon.getSpecificGainedXps(xpId) >= min;}
-
-        @Override
-        public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
-            guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_xp.png"),
-                    x,y,0,0,69,11, 69,11);
-
-            guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/item/"+ DigiviceScreenStats.getXpItem(xpId) +".png"),
-                    x+2,y,0,0,12,12, 12,12);
-
-            guiGraphics.drawString(Minecraft.getInstance().font, ">"+ min, x+16, y+3,CommonColors.WHITE);
-
-            super.renderCondition(guiGraphics, x, y);
-        }
+    public int getGuiHeight(){
+        return 11;
     }
+}
 
-    class MoodEvolutionCondition extends EvolutionCondition {
-        private final String mood;
-        public MoodEvolutionCondition(DigimonEntity cd, String mood) {super(cd);this.mood = mood;}
 
-        @Override
-        public boolean checkConditions(){return digimon.moodManager.getMood().contains(mood);}
+class SpecificXpOverCondition extends EvolutionCondition {
+    private final int xpId;
+    private final int min;
+    public SpecificXpOverCondition(DigimonEntity cd, int xpId, int min) {super(cd);this.xpId = xpId;this.min = min;}
 
-        @Override
-        public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
-            guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_mood.png"),
-                    x,y,0,0,69,11, 69,11);
-            guiGraphics.drawString(Minecraft.getInstance().font, mood, x+31, y+3, digimon.moodManager.getMoodColor(mood));
+    @Override
+    public boolean checkConditions(){return digimon.getSpecificGainedXps(xpId) >= min;}
 
-            super.renderCondition(guiGraphics, x, y);
-        }
+    @Override
+    public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
+        guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_xp.png"),
+                x,y,0,0,69,11, 69,11);
+
+        guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/item/"+ DigiviceScreenStats.getXpItem(xpId) +".png"),
+                x+2,y,0,0,12,12, 12,12);
+
+        guiGraphics.drawString(Minecraft.getInstance().font, ">"+ min, x+16, y+3,CommonColors.WHITE);
+
+        super.renderCondition(guiGraphics, x, y);
     }
+}
 
-    class MaxCareMistakesCondition extends EvolutionCondition {
-        private final int max;
-        public MaxCareMistakesCondition(DigimonEntity cd, int max) {super(cd);this.max = max;}
+class MoodEvolutionCondition extends EvolutionCondition {
+    private final String mood;
+    public MoodEvolutionCondition(DigimonEntity cd, String mood) {super(cd);this.mood = mood;}
 
-        @Override
-        public boolean checkConditions(){return digimon.getCareMistakesStat() <= max;}
+    @Override
+    public boolean checkConditions(){return digimon.moodManager.getMood().contains(mood);}
 
-        @Override
-        public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
-            guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_mistakes.png"),
-                    x,y,0,0,69,11, 69,11);
-            guiGraphics.drawString(Minecraft.getInstance().font, (max == 0 ?"=":"<")+ max, x+45, y+3,CommonColors.WHITE);
+    @Override
+    public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
+        guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_mood.png"),
+                x,y,0,0,69,11, 69,11);
+        guiGraphics.drawString(Minecraft.getInstance().font, mood, x+31, y+3, digimon.moodManager.getMoodColor(mood));
 
-            super.renderCondition(guiGraphics, x, y);
-        }
+        super.renderCondition(guiGraphics, x, y);
     }
+}
 
-    class MinWinsCondition extends EvolutionCondition {
-        private final int min;
-        public MinWinsCondition(DigimonEntity cd, int min) {super(cd);this.min = min;}
+class MaxCareMistakesCondition extends EvolutionCondition {
+    private final int max;
+    public MaxCareMistakesCondition(DigimonEntity cd, int max) {super(cd);this.max = max;}
 
-        @Override
-        public boolean checkConditions(){return digimon.getBattlesStat() >= min;}
+    @Override
+    public boolean checkConditions(){return digimon.getCareMistakesStat() <= max;}
 
-        @Override
-        public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
-            guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_wins.png"),
-                    x,y,0,0,69,11, 69,11);
-            guiGraphics.drawString(Minecraft.getInstance().font, ">"+ min, x+25, y+3,CommonColors.WHITE);
+    @Override
+    public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
+        guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_mistakes.png"),
+                x,y,0,0,69,11, 69,11);
+        guiGraphics.drawString(Minecraft.getInstance().font, (max == 0 ?"=":"<")+ max, x+45, y+3,CommonColors.WHITE);
 
-            super.renderCondition(guiGraphics, x, y);
-        }
+        super.renderCondition(guiGraphics, x, y);
     }
+}
 
-    class MinItemCondition extends EvolutionCondition {
-        private final int min;
-        private final ItemStack item;
-        public MinItemCondition(DigimonEntity cd, Item item, int min) {super(cd) ;this.item = new ItemStack(item) ;this.min = min;}
+class MinWinsCondition extends EvolutionCondition {
+    private final int min;
+    public MinWinsCondition(DigimonEntity cd, int min) {super(cd);this.min = min;}
 
-        @Override
-        public boolean checkConditions() {
-            AtomicBoolean result = new AtomicBoolean(false);
+    @Override
+    public boolean checkConditions(){return digimon.getBattlesStat() >= min;}
 
-            digimon.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(handler -> {
-                for (int i = 0; i < handler.getSlots(); i++) {
-                    ItemStack stack = handler.getStackInSlot(i);
-                    if (!stack.isEmpty() && stack.is(item.getItem()) && stack.getCount() >= min) {
-                        result.set(true);
-                        break;
-                    }
+    @Override
+    public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
+        guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_wins.png"),
+                x,y,0,0,69,11, 69,11);
+        guiGraphics.drawString(Minecraft.getInstance().font, ">"+ min, x+25, y+3,CommonColors.WHITE);
+
+        super.renderCondition(guiGraphics, x, y);
+    }
+}
+
+class ItemAmountCondition extends EvolutionCondition {
+    private final int min;
+    private final ItemStack item;
+    public ItemAmountCondition(DigimonEntity cd, Item item, int min) {super(cd) ;this.item = new ItemStack(item) ;this.min = min;}
+
+    @Override
+    public boolean checkConditions() {
+        AtomicBoolean result = new AtomicBoolean(false);
+
+        digimon.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(handler -> {
+            for (int i = 0; i < handler.getSlots(); i++) {
+                ItemStack stack = handler.getStackInSlot(i);
+                if (!stack.isEmpty() && stack.is(item.getItem()) && stack.getCount() >= min) {
+                    result.set(true);
+                    break;
                 }
-            });
+            }
+        });
 
-            return result.get();
-        }
+        return result.get();
+    }
 
 
-        @Override
-        public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
-            guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_xp.png"),
-                    x,y,0,0,69,11, 69,11);
-            guiGraphics.drawString(Minecraft.getInstance().font, ">"+ min, x+25, y+3,CommonColors.WHITE);
-            guiGraphics.renderItem(item, x+5, y);
+    @Override
+    public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
 
-            super.renderCondition(guiGraphics, x, y);
-        }
+        int absY = y-5;
+
+        guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_xp.png"),
+                x,absY,0,0,69,16, 69,16);
+        guiGraphics.drawString(Minecraft.getInstance().font, "x"+ min, x+25, y,CommonColors.WHITE);
+        guiGraphics.renderItem(item, x + 7, absY + 2);
+
+        super.renderCondition(guiGraphics, x, absY);
+    }
+
+    @Override
+    public int getGuiHeight() {
+        return 16;
     }
 }
 

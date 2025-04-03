@@ -8,7 +8,6 @@
     },
     "guilmon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "xp": []
       }

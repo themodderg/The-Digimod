@@ -9,7 +9,6 @@
     },
     "shoutmonx2": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "5",
         "min_wins": "15",
@@ -23,7 +22,6 @@
     },
     "kingshoutmon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "0",
         "min_wins": "15",
@@ -35,7 +33,6 @@
     },
     "numemon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Sad",
         "rank": "fail"
       }

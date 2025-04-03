@@ -113,7 +113,7 @@ public class ClientEvents {
             public static void registerParticleFactories(final RenderNameTagEvent event){
                 if(event.getEntity() instanceof DigimonEntity cd){
                     event.setContent(Component.literal(
-                            event.getContent().getString().replace("Digimon",I18n.get("entity.thedigimod." + cd.getLowerCaseSpecies()))
+                            event.getContent().getString().replace("Digimon", I18n.get(cd.getType().getDescriptionId()))
                     ));
                 }
             }

@@ -8,14 +8,12 @@
     },
     "goldnumemon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Sad",
         "rank": "fail"
       }
     },
     "centalmon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Sad",
         "max_mistakes": "5",
         "min_wins": "10",
@@ -27,7 +25,6 @@
     },
     "mimicmon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "5",
         "min_wins": "10",
@@ -40,7 +37,6 @@
     },
     "pegasmon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "5",
         "min_wins": "10",
@@ -51,7 +47,6 @@
     },
     "angemon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "0",
         "min_wins": "15",

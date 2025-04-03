@@ -8,14 +8,12 @@
     },
     "gabumon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "xp": []
       }
     },
     "blackgabumon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Sad",
         "xp": []
       }

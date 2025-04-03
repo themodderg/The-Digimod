@@ -2,7 +2,6 @@
   "evolutions": {
     "blackweregarurumon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "5",
         "min_wins": "50",
@@ -15,7 +14,6 @@
     },
     "blackmachgaogamon": {
       "conditions": {
-        "always_can": "false",
         "mood": "Joyful",
         "max_mistakes": "15",
         "min_wins": "40",
