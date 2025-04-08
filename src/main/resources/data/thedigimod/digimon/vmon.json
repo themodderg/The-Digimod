@@ -58,6 +58,19 @@
         "mood": "Sad",
         "rank": "fail"
       }
+    },
+    "veedramonblack": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "10",
+        "xp": [
+          "6:100"
+        ],
+        "item": {
+          "thedigimod:black_digitron": 5
+        }
+      }
     }
   },
   "xps": [

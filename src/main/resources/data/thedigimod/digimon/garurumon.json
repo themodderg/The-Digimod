@@ -11,6 +11,21 @@
         ],
         "rank": "super"
       }
+    },
+    "blackweregarurumon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "50",
+        "xp": [
+          "1:400",
+          "7:100"
+        ],
+        "item": {
+          "thedigimod:chrome_digizoid": 10
+        },
+        "rank": "super"
+      }
     }
   },
   "xps": [

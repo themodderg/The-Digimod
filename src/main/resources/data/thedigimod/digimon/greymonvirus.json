@@ -11,6 +11,9 @@
           "7:100",
           "5:100"
         ],
+        "item": {
+          "thedigimod:chrome_digizoid": 10
+        },
         "rank": "super"
       }
     },

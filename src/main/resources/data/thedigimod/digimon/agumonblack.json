@@ -35,6 +35,16 @@
         "rank": "super"
       }
     },
+    "veedramonblack": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "10",
+        "xp": [
+          "6:100"
+        ]
+      }
+    },
     "darktyrannomon": {
       "conditions": {
         "mood": "Joyful",

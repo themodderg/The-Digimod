@@ -29,8 +29,10 @@ public class DigimonJsonDataManager {
             if(json.has("has_emissive_texture"))
                 digimon.isEmissive = json.getAsJsonPrimitive("has_emissive_texture").getAsBoolean();
 
-            if(json.has("evo_stage"))
-                digimon.setEvoStage(json.getAsJsonPrimitive("evo_stage").getAsInt());
+            if(json.has("evo_stage")){
+                int stage = json.getAsJsonPrimitive("evo_stage").getAsInt();
+                digimon.setEvoStage(stage);
+            }
 
             if(json.has("rider_offset"))
                 digimon.setMountDigimon(json.getAsJsonPrimitive("rider_offset").getAsFloat());

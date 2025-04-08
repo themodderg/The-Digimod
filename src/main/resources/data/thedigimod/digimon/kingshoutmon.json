@@ -11,6 +11,9 @@
           "0:250",
           "8:250"
         ],
+        "item": {
+          "minecraft:gold_ingot": 15
+        },
         "rank": "super"
       }
     }

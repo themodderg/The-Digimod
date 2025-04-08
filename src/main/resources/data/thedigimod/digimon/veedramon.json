@@ -23,7 +23,10 @@
           "0:250",
           "7:250"
         ],
-        "rank": "super"
+        "rank": "super",
+        "item": {
+          "minecraft:gold_ingot": 15
+        }
       }
     }
   },

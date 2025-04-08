@@ -9,6 +9,9 @@
         "xp": [
           "2:400"
         ],
+        "item": {
+          "minecraft:red_dye": 10
+        },
         "rank": "super"
       }
     },

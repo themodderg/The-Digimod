@@ -16,6 +16,22 @@
         "rank": "super"
       }
     },
+    "metalgreymonvirus": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "50",
+        "xp": [
+          "0:250",
+          "5:250"
+        ],
+        "item": {
+          "thedigimod:chrome_digizoid": 10,
+          "thedigimod:black_digitron": 5
+        },
+        "rank": "super"
+      }
+    },
     "skullgreymon": {
       "conditions": {
         "mood": "Sad",

@@ -17,8 +17,6 @@ import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BiomeTags;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.*;
@@ -30,7 +28,6 @@ import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -40,7 +37,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.*;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.Capability;
@@ -82,7 +78,6 @@ import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.*;
-import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import static net.minecraft.world.entity.ai.attributes.Attributes.*;
@@ -479,7 +474,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     public void levelUp() {
         this.playSound(DigiSounds.LEVEL_UP_SOUND.get(), 0.05F, 1.0F);
         this.setCurrentLevel(Math.min(getCurrentLevel() + 1, MAX_LEVEL));
-        if (this.evolutionLevelAchieved() && getNextEvolution() != null) {
+        if (this.evolutionLevelAchieved() && getNextPossibleEvoCond() != null) {
             this.evoCount = 200;
             this.setPos(this.blockPosition().getCenter());
             this.playSound(DigiSounds.EVOLUTION_SOUND.get(), 0.25F, 1.0F);
@@ -545,7 +540,8 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public void evolveDigimon() {
-        DigimonEntity evoD = getNextEvolution();
+        EvolutionCondition conditionMet = getNextPossibleEvoCond();
+        DigimonEntity evoD = getDigimonFromCondition(conditionMet);
 
         if(this.getOwner() instanceof ServerPlayer sPlayer){
             TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.EVOLUTION);
@@ -554,6 +550,9 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
             if(description.contains("numemon") || description.contains("scumon"))
                 TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.NUMEMON_SCUMON);
         }
+
+        for(EvolutionCondition condition: conditionMet.conditions)
+            condition.preEvolutionEffects(this);
 
         evoD.copyOtherDigi(this);
 
@@ -573,7 +572,13 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         this.remove(RemovalReason.UNLOADED_TO_CHUNK);
     }
 
-    public DigimonEntity getNextEvolution() {
+    public DigimonEntity getDigimonFromCondition(EvolutionCondition condition) {
+
+        EntityType<?> evo = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(TheDigiMod.MOD_ID, condition.getEvolution()));
+        return ((DigimonEntity) Objects.requireNonNull(evo.create(this.level()))).setRank(condition.getRank());
+    }
+
+    public EvolutionCondition getNextPossibleEvoCond() {
 
         EvolutionCondition condition;
 
@@ -586,11 +591,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         else
             condition = validConditions.get(random.nextInt(validConditions.size()));
 
-        if(condition == null)
-            return null;
-
-        EntityType<?> evo = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(TheDigiMod.MOD_ID, condition.getEvolution()));
-        return ((DigimonEntity) Objects.requireNonNull(evo.create(this.level()))).setRank(condition.getRank());
+        return condition;
     }
 
     public void deEvolveDigimon() {

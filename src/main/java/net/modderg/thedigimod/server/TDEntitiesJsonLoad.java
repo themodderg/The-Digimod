@@ -26,13 +26,24 @@ public class TDEntitiesJsonLoad {
     public static List<Pair<String, JsonObject>> getAllDigimonJsons() {
         List<Pair<String, JsonObject>> results = new ArrayList<>();
 
-        for (IModInfo modInfo : ModList.get().getMods()) {
+        List<IModInfo> modInfos = ModList.get().getMods();
+
+        int theDigimodIdx = 0;
+        for(IModInfo modInfo : modInfos) {
+            if (modInfo.getModId().equals("thedigimod"))
+                break;
+            theDigimodIdx++;
+        }
+
+        modInfos.add(modInfos.remove(theDigimodIdx));
+
+        for (IModInfo modInfo : modInfos) {
             String modId = modInfo.getModId();
             IModFile modFile = modInfo.getOwningFile().getFile();
 
-            Path digimonDir = modFile.findResource("data/" + modId + "/digimon");
+            Path digimonDir = modFile.findResource("data/thedigimod/digimon");
 
-            if (Files.exists(digimonDir)) {
+            if (Files.exists(digimonDir))
                 try (Stream<Path> paths = Files.walk(digimonDir)) {
                     paths.filter(Files::isRegularFile)
                             .filter(path -> path.toString().endsWith(".json"))
@@ -42,7 +53,8 @@ public class TDEntitiesJsonLoad {
                                     JsonElement json = JsonParser.parseReader(reader);
                                     if (json.isJsonObject()) {
                                         String name = path.getFileName().toString().replace(".json", "");
-                                        results.add(new Pair(name, json.getAsJsonObject()));
+                                        if(!containsKey(results, name))
+                                            results.add(new Pair(name, json.getAsJsonObject()));
                                     }
                                 } catch (IOException e) {
                                     e.printStackTrace();
@@ -51,11 +63,12 @@ public class TDEntitiesJsonLoad {
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
-            }
         }
-
-
         return results;
+    }
+
+    public static boolean containsKey(List<Pair<String, JsonObject>> list, String key) {
+        return list.stream().anyMatch(pair -> pair.getA().equals(key));
     }
 
 }

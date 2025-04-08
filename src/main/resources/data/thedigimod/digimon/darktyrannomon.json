@@ -10,6 +10,9 @@
           "0:250",
           "5:250"
         ],
+        "item": {
+          "thedigimod:chrome_digizoid": 10
+        },
         "rank": "super"
       }
     },

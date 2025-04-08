@@ -20,7 +20,10 @@
         "xp": [
           "7:50",
           "1:50"
-        ]
+        ],
+        "item": {
+          "thedigimod:chrome_digizoid": 5
+        }
       }
     },
     "garurumon": {

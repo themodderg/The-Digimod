@@ -94,6 +94,8 @@ public class EvolutionCondition {
     public int getGuiHeight(){
         return 11;
     }
+
+    public void preEvolutionEffects(DigimonEntity digimon){}
 }
 
 
@@ -209,6 +211,19 @@ class ItemAmountCondition extends EvolutionCondition {
     @Override
     public int getGuiHeight() {
         return 16;
+    }
+
+    @Override
+    public void preEvolutionEffects(DigimonEntity digimon) {
+        digimon.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(handler -> {
+            for (int i = 0; i < handler.getSlots(); i++) {
+                ItemStack stack = handler.getStackInSlot(i);
+                if (!stack.isEmpty() && stack.is(item.getItem()) && stack.getCount() >= min) {
+                    stack.shrink(min);
+                    break;
+                }
+            }
+        });
     }
 }
 

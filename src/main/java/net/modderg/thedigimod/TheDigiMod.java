@@ -56,16 +56,15 @@ public class TheDigiMod {
 
         TDBlocks.BLOCKS.register(bus);
 
+        TDEntities.register(bus);
+
         TDItems.register(bus);
-        TDItemsBabyDigimon.register(bus);
         TDItemsDigivices.register(bus);
         TDItemsAdmin.register(bus);
 
         InitProjectiles.register(bus);
 
         InitGoods.register(bus);
-
-        TDEntities.register(bus);
 
         DMBiomeModifier.BIOME_MODIFIERS.register(bus);
 
@@ -116,21 +115,7 @@ public class TheDigiMod {
             event.accept(TDItems.DIGIMON_CARD);
             event.accept(TDItems.DIGIMON_BLUE_CARD);
 
-            event.accept(TDItemsBabyDigimon.BOTAMON);
-            event.accept(TDItemsBabyDigimon.CHICOMON);
-            event.accept(TDItemsBabyDigimon.JYARIMON);
-            event.accept(TDItemsBabyDigimon.PETITMON);
-            event.accept(TDItemsBabyDigimon.DATIRIMON);
-            event.accept(TDItemsBabyDigimon.PUYOMON);
-            event.accept(TDItemsBabyDigimon.CONOMON);
-            event.accept(TDItemsBabyDigimon.POYOMON);
-            event.accept(TDItemsBabyDigimon.BUBBMON);
-            event.accept(TDItemsBabyDigimon.PUNIMON);
-            event.accept(TDItemsBabyDigimon.DOKIMON);
-            event.accept(TDItemsBabyDigimon.NYOKIMON);
-            event.accept(TDItemsBabyDigimon.KIIMON);
-            event.accept(TDItemsBabyDigimon.ZURUMON);
-            event.accept(TDItemsBabyDigimon.SUNAMON);
+            TDEntities.BABIES.getEntries().forEach(event::accept);
 
             event.accept(TDItems.DIGI_MEAT_ROTTEN);
             event.accept(TDItems.DIGI_MEAT);

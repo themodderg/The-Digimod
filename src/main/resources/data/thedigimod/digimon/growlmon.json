@@ -21,6 +21,24 @@
           "0:250",
           "5:250"
         ],
+        "rank": "super",
+        "item": {
+          "thedigimod:chrome_digizoid": 10
+        }
+      }
+    },
+    "blackmegalogrowlmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "50",
+        "xp": [
+          "0:250",
+          "5:250"
+        ],
+        "item": {
+          "thedigimod:black_digitron": 5
+        },
         "rank": "super"
       }
     },

@@ -31,7 +31,10 @@
         "min_wins": "10",
         "xp": [
           "7:100"
-        ]
+        ],
+        "item": {
+          "thedigimod:black_digitron": 5
+        }
       }
     },
     "devidramon": {
