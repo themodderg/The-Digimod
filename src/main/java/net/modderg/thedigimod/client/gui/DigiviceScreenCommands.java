@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.client.packet.*;
+import net.modderg.thedigimod.server.TDConfig;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import net.modderg.thedigimod.server.sound.DigiSounds;
@@ -155,18 +156,23 @@ public class DigiviceScreenCommands {
 
 
     private static final ResourceLocation MEMORYBUTTON =new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/button_memory.png");
-    public static void renderCommandMemoryButton(DigiviceScreen screen, Entity cd) {
+    private static boolean memoryButtonAdded = false;
 
+    public static void renderCommandMemoryButton(DigiviceScreen screen, Entity cd) {
+        if (memoryButtonAdded) return;
 
         ImageButton attButton = new CommandImageButton(2, 46, 20, 20, 0, 0, 0, MEMORYBUTTON, 20, 20,
                 (button) -> {
+                    Minecraft.getInstance().setScreen(null);
                     PacketInit.sendToServer(new CToSMemorySpawnCommandPacket(cd.getId()));
                     Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
-                    Minecraft.getInstance().setScreen(null);
+                    memoryButtonAdded = false;
                 });
 
         screen.addRenderableWidget(attButton);
+        memoryButtonAdded = true;
     }
+
 
     private static final ResourceLocation LINEBUTTON =new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/button_line.png");
     public static void renderCommandLineButton(DigiviceScreen screen, Entity cd) {

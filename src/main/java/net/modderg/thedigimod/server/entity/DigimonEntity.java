@@ -580,18 +580,16 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     public EvolutionCondition getNextPossibleEvoCond() {
 
-        EvolutionCondition condition;
-
         List<EvolutionCondition> validConditions = Arrays.stream(evolutionConditions)
                 .filter(EvolutionCondition::checkConditions)
                 .toList();
 
         if(this.getRollFirstEvo() != -1 && evolutionConditions[this.getRollFirstEvo()].checkConditions())
-            condition = evolutionConditions[this.getRollFirstEvo()];
+            return evolutionConditions[this.getRollFirstEvo()];
+        else if (!validConditions.isEmpty())
+            return validConditions.get(random.nextInt(validConditions.size()));
         else
-            condition = validConditions.get(random.nextInt(validConditions.size()));
-
-        return condition;
+            return null;
     }
 
     public void deEvolveDigimon() {

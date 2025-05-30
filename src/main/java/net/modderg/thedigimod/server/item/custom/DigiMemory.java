@@ -28,14 +28,18 @@ public class DigiMemory extends DigimonItem {
 
     @Override
     public @NotNull InteractionResult useOn(UseOnContext context) {
+        if (context.getLevel().isClientSide())
+            return InteractionResult.SUCCESS;
 
         Player player = context.getPlayer();
 
-        recreateEntityFromItem(player.level(), player.getItemInHand(context.getHand()), player.position());
-        player.getItemInHand(context.getHand()).shrink(1);
+        recreateEntityFromItem(player.level(), context.getItemInHand(), player.position());
 
-        return super.useOn(context);
+        context.getItemInHand().shrink(1);
+
+        return InteractionResult.CONSUME;
     }
+
 
     public void storeEntityInItem(DigimonEntity entity, ItemStack stack) {
         entity.playSound(DigiSounds.MEMORY_SAVE_SOUND.get(), 0.25F, 1.2F);

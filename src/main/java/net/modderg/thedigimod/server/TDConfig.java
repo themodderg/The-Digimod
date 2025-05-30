@@ -40,6 +40,8 @@ public class TDConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> Z_RANK_MAX_STAT_GAIN;
     public static final ForgeConfigSpec.ConfigValue<Integer> S_RANK_MAX_STAT_GAIN;
 
+    public static final ForgeConfigSpec.ConfigValue<Boolean> ALLOW_MEMORY_CARDS;
+
 
     static {
         BUILDER.push("The Digimod Server Configs");
@@ -104,6 +106,10 @@ public class TDConfig {
 
         S_RANK_MIN_STAT_GAIN = BUILDER.define("Super rank digimon min stat gain: ", 3);
         S_RANK_MAX_STAT_GAIN = BUILDER.define("Super rank digimon max stat gain: ", 8);
+
+
+        ALLOW_MEMORY_CARDS = BUILDER.comment("\nAllow digimon to be turned into memory cards, which can be used to store and summon them later")
+                .define("Allow memory cards: ", true);
 
         BUILDER.pop();
         SPEC = BUILDER.build();
