@@ -156,21 +156,17 @@ public class DigiviceScreenCommands {
 
 
     private static final ResourceLocation MEMORYBUTTON =new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/button_memory.png");
-    private static boolean memoryButtonAdded = false;
 
     public static void renderCommandMemoryButton(DigiviceScreen screen, Entity cd) {
-        if (memoryButtonAdded) return;
 
         ImageButton attButton = new CommandImageButton(2, 46, 20, 20, 0, 0, 0, MEMORYBUTTON, 20, 20,
                 (button) -> {
                     Minecraft.getInstance().setScreen(null);
                     PacketInit.sendToServer(new CToSMemorySpawnCommandPacket(cd.getId()));
                     Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
-                    memoryButtonAdded = false;
                 });
 
         screen.addRenderableWidget(attButton);
-        memoryButtonAdded = true;
     }
 
 
