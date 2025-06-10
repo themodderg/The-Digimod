@@ -33,6 +33,8 @@ public class TDEntities {
 
     public static final DeferredRegister<Item> BABIES = DeferredRegister.create(ForgeRegistries.ITEMS, TheDigiMod.MOD_ID);
 
+    static MobCategory DIGIMON_CATEGORY = MobCategory.create("digimon", "digimon", 10, false, false, 128);
+
     public static void registerEntitiesFromJsonData() {
         for (Pair<String, JsonObject> entry : TDEntitiesJsonLoad.getAllDigimonJsons()) {
 
@@ -49,7 +51,7 @@ public class TDEntities {
 
             EntityType.Builder<DigimonEntity> builder = EntityType.Builder.of(
                     (type, world) -> createDigimonWithJsonData(type, world, movType, data),
-                    MobCategory.CREATURE);
+                    DIGIMON_CATEGORY);
 
             RegistryObject<EntityType<DigimonEntity>> registeredDigimon = DIGIMONS.register(
                     digimonName,

@@ -758,8 +758,12 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public static boolean checkDigimonSpawnRules(EntityType<? extends Animal> p_218105_, LevelAccessor levelAccessor, MobSpawnType p_218107_, BlockPos pos, RandomSource p_218109_) {
-
         return TDConfig.CAN_SPAWN_DIGIMON.get();
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double p_27598_) {
+        return !this.isTame();
     }
 
     @Override
