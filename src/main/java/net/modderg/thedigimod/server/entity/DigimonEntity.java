@@ -1118,6 +1118,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         if(player instanceof ServerPlayer sPlayer) {
             saveTamedEntityType(sPlayer, this.getType());
             TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.GET_A_DIGIMON);
+            this.initInventory();
         }
         super.tame(player);
     }
@@ -1304,7 +1305,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
                 IntStream.range(0,this.getInventory().getStackHandler().getSlots()).forEach(i -> {
                     ItemStack stack = this.getInventory().getStackHandler().getStackInSlot(i);
                     if (!stack.isEmpty())
-                        this.dropItem(stack, 100);
+                        this.spawnAtLocation(stack);
                 });
 
                 dropItem(ForgeRegistries.ITEMS.getValue(new ResourceLocation(TheDigiMod.MOD_ID, getReincarnateTo()[random.nextInt(getReincarnateTo().length)])), 101);

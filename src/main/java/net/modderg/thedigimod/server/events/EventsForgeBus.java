@@ -95,9 +95,8 @@ public class EventsForgeBus {
 
     @SubscribeEvent
     public static void onEntityJoinServerWorld(EntityJoinLevelEvent event) {
-        if(event.getEntity() instanceof DigimonEntity cd){
+        if(event.getEntity() instanceof DigimonEntity cd && cd.isTame())
             cd.initInventory();
-        }
     }
 
     public static RelaodListener THE_DIGIMON_RELOAD_LISTENER = new RelaodListener((new GsonBuilder()).create(),"digimon");
