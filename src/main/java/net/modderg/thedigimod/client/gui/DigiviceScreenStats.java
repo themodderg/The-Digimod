@@ -195,7 +195,7 @@ public class DigiviceScreenStats {
 
             digitalBlit(graphics, "icons/rank_" + cond.getRank() + ".png", renderCondPos[0] + 14, renderCondPos[1] - 6, 8, 9);
 
-            renderEvoConditions(graphics, cond, x - 69, y, I18n.get("entity.thedigimod." + cond.getEvolution()), cond.checkConditions());
+            renderEvoConditions(graphics, cond, x - 69, y, I18n.get("entity.thedigimod." + cond.getEvolution()), cond.meetsConditions());
         }
     }
 

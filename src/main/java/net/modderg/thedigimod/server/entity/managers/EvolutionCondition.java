@@ -37,8 +37,8 @@ public class EvolutionCondition {
 
     public LinkedList<EvolutionCondition> conditions = new LinkedList<>();
 
-    public boolean checkConditions(){
-        return alwaysTrue || conditions.stream().allMatch(EvolutionCondition::checkConditions);
+    public boolean meetsConditions(){
+        return alwaysTrue || conditions.stream().allMatch(EvolutionCondition::meetsConditions);
     }
 
     public String getEvolution(){
@@ -87,7 +87,7 @@ public class EvolutionCondition {
     }
 
     public void renderCondition(GuiGraphics guiGraphics, int x, int y){
-        if(!this.checkConditions())
+        if(!this.meetsConditions())
             guiGraphics.drawString(Minecraft.getInstance().font, "-", x - 4, y+3,CommonColors.RED);
     }
 
@@ -105,7 +105,7 @@ class SpecificXpOverCondition extends EvolutionCondition {
     public SpecificXpOverCondition(DigimonEntity cd, int xpId, int min) {super(cd);this.xpId = xpId;this.min = min;}
 
     @Override
-    public boolean checkConditions(){return digimon.getSpecificGainedXps(xpId) >= min;}
+    public boolean meetsConditions(){return digimon.getSpecificGainedXps(xpId) >= min;}
 
     @Override
     public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
@@ -126,7 +126,7 @@ class MoodEvolutionCondition extends EvolutionCondition {
     public MoodEvolutionCondition(DigimonEntity cd, String mood) {super(cd);this.mood = mood;}
 
     @Override
-    public boolean checkConditions(){return digimon.moodManager.getMood().contains(mood);}
+    public boolean meetsConditions(){return digimon.moodManager.getMood().contains(mood);}
 
     @Override
     public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
@@ -143,7 +143,7 @@ class MaxCareMistakesCondition extends EvolutionCondition {
     public MaxCareMistakesCondition(DigimonEntity cd, int max) {super(cd);this.max = max;}
 
     @Override
-    public boolean checkConditions(){return digimon.getCareMistakesStat() <= max;}
+    public boolean meetsConditions(){return digimon.getCareMistakesStat() <= max;}
 
     @Override
     public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
@@ -160,7 +160,7 @@ class MinWinsCondition extends EvolutionCondition {
     public MinWinsCondition(DigimonEntity cd, int min) {super(cd);this.min = min;}
 
     @Override
-    public boolean checkConditions(){return digimon.getBattlesStat() >= min;}
+    public boolean meetsConditions(){return digimon.getBattlesStat() >= min;}
 
     @Override
     public void renderCondition(GuiGraphics guiGraphics, int x, int y) {
@@ -178,7 +178,7 @@ class ItemAmountCondition extends EvolutionCondition {
     public ItemAmountCondition(DigimonEntity cd, Item item, int min) {super(cd) ;this.item = new ItemStack(item) ;this.min = min;}
 
     @Override
-    public boolean checkConditions() {
+    public boolean meetsConditions() {
         AtomicBoolean result = new AtomicBoolean(false);
 
         digimon.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(handler -> {

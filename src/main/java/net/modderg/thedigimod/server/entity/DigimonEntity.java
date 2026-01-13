@@ -581,10 +581,10 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     public EvolutionCondition getNextPossibleEvoCond() {
 
         List<EvolutionCondition> validConditions = Arrays.stream(evolutionConditions)
-                .filter(EvolutionCondition::checkConditions)
+                .filter(EvolutionCondition::meetsConditions)
                 .toList();
 
-        if(this.getRollFirstEvo() != -1 && evolutionConditions[this.getRollFirstEvo()].checkConditions())
+        if(this.getRollFirstEvo() != -1 && evolutionConditions[this.getRollFirstEvo()].meetsConditions())
             return evolutionConditions[this.getRollFirstEvo()];
         else if (!validConditions.isEmpty())
             return validConditions.get(random.nextInt(validConditions.size()));
@@ -763,11 +763,14 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     @Override
     public boolean removeWhenFarAway(double p_27598_) {
-        return !this.isTame();
+        return (
+                !Objects.equals(this.getCustomName(), Component.literal("Digimon")) &&
+                !this.isTame()
+        );
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor p_146746_, @NotNull DifficultyInstance p_146747_, @NotNull MobSpawnType p_146748_, @Nullable SpawnGroupData p_146749_, @Nullable CompoundTag p_146750_) {
+    public @NotNull SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor p_146746_, @NotNull DifficultyInstance p_146747_, @NotNull MobSpawnType p_146748_, @Nullable SpawnGroupData p_146749_, @Nullable CompoundTag p_146750_) {
         if (this.isTame())
             return super.finalizeSpawn(p_146746_, p_146747_, p_146748_, p_146749_, p_146750_);
 
@@ -1052,6 +1055,12 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         ItemStack itemStack = player.getItemInHand(hand);
         ItemStack otherItemStack = player.getItemInHand(hand.equals(InteractionHand.MAIN_HAND) ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
 
+        if(player instanceof ServerPlayer sp && itemStack.is(diet.maxTierFood.getItem()))
+            TDAdvancements.grantAdvancement(sp, TDAdvancements.CRAVINGS);
+
+        if (this.isFood(itemStack))
+            return InteractionResult.CONSUME;
+
         if (itemStack.is(Items.WATER_BUCKET) || itemStack.is(Items.PAPER)){
 
             this.setDirtyCounter(0);
@@ -1069,12 +1078,6 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
             return InteractionResult.SUCCESS;
         }
-
-        if(player instanceof ServerPlayer sp && itemStack.is(diet.maxTierFood.getItem()))
-            TDAdvancements.grantAdvancement(sp, TDAdvancements.CRAVINGS);
-
-        if (this.isFood(itemStack))
-            return InteractionResult.CONSUME;
 
         if (this.isTame() && Objects.equals(this.getOwnerUUID(), player.getUUID())) {
 
@@ -1308,22 +1311,22 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
                         this.spawnAtLocation(stack);
                 });
 
-                dropItem(ForgeRegistries.ITEMS.getValue(new ResourceLocation(TheDigiMod.MOD_ID, getReincarnateTo()[random.nextInt(getReincarnateTo().length)])), 101);
+                dropItem(ForgeRegistries.ITEMS.getValue(
+                        new ResourceLocation(TheDigiMod.MOD_ID,
+                        getReincarnateTo()[random.nextInt(getReincarnateTo().length)])
+                ), 101);
 
             } else if (this.getLastHurtByMob() instanceof DigimonEntity killer) {
 
                     int bossMultiplier = (this.isBoss() && killer.getEvoStage() == this.getEvoStage()) ? 3 : 1;
 
-                    dropDigiLoot(killer, bossMultiplier, bossMultiplier);
+                    dropLootAndXp(killer, bossMultiplier, bossMultiplier);
                 }
         }
         super.die(source);
     }
 
-    public void dropDigiLoot(DigimonEntity killer, int repeat, int multiplier){
-
-        if (this.isBaby1())
-            return;
+    public void dropLootAndXp(DigimonEntity killer, int repeat, int multiplier){
 
         for (int i = 0; i < repeat; i++) {
 
@@ -1347,11 +1350,9 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
                 dropItem(TDItems.HEALTH_BYTE.get(), (CHANCE_DROP_BYTES.get() * multiplier));
             }
 
-            for (int j = 0; j <= (this.isBaby2() ? 0 :this.isBaby2() ? 2 : this.isRookie() ? 7 : this.isChampion() ? 20 : this.isUltimate() ? 40 : 60); j++) {
-                if ((chanceOverHundred(80 * multiplier))) {
+            for (int j = 0; j <= (this.isBaby1() ? 0 :this.isBaby2() ? 2 : this.isRookie() ? 7 : this.isChampion() ? 20 : this.isUltimate() ? 40 : 60); j++)
+                if (chanceOverHundred(80 * multiplier))
                     killer.gainSpecificXp(this.getXpDrop()[random.nextInt(0, this.getXpDrop().length)]);
-                }
-            }
         }
     }
 
