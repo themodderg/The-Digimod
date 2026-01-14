@@ -1,0 +1,16 @@
+{
+  "type": "thedigimod:add_tag_spawns",
+  "biomes": [
+    "minecraft:river",
+    "minecraft:frozen_river",
+    "minecraft:beach",
+    "minecraft:snowy_beach",
+    "minecraft:stony_shore",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+  ],
+  "weight": 16,
+  "minCount": 1,
+  "maxCount": 8,
+  "entity_tag": "thedigimod:spawns/rookies/watery_biomes"
+}

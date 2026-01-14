@@ -1,0 +1,14 @@
+{
+  "type": "thedigimod:add_tag_spawns",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna"
+  ],
+  "weight": 16,
+  "minCount": 1,
+  "maxCount": 8,
+  "entity_tag": "thedigimod:spawns/rookies/open_field_biomes"
+}
