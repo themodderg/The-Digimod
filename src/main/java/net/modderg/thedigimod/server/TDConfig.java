@@ -30,7 +30,9 @@ public class TDConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> ROOKIE_SCALE;
     public static final ForgeConfigSpec.ConfigValue<Integer> CHAMPION_SCALE;
     public static final ForgeConfigSpec.ConfigValue<Integer> ULTIMATE_SCALE;
+
     public static final ForgeConfigSpec.ConfigValue<Integer> BOSS_SCALE;
+    public static final ForgeConfigSpec.ConfigValue<Integer> BOSS_BAR_DISTANCE_RENDER;
 
     public static final ForgeConfigSpec.ConfigValue<Integer> F_RANK_MIN_STAT_GAIN;
     public static final ForgeConfigSpec.ConfigValue<Integer> Z_RANK_MIN_STAT_GAIN;
@@ -94,8 +96,12 @@ public class TDConfig {
                 .define("Champion digimon size %:", 100);
         ULTIMATE_SCALE = BUILDER
                 .define("Ultimate digimon size %:", 100);
+
         BOSS_SCALE = BUILDER
                 .define("Boss digimon size %:", 100);
+        BOSS_BAR_DISTANCE_RENDER = BUILDER
+                .define("Distance in blocks which triggers the rendering of the boss bar:", 35);
+
 
 
         F_RANK_MIN_STAT_GAIN = BUILDER.comment("\nMin and max amount of stat gain per training on each digimon rank").define("Failed rank digimon min stat gain: ", 1);

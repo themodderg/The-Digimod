@@ -86,8 +86,6 @@ import static net.modderg.thedigimod.server.events.EventsBus.saveTamedEntityType
 
 public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteerable, RangedAttackMob, MenuProvider {
 
-    private static final int BOSS_EVENT_DISTANCE = 35;
-
     private static final TagKey<EntityType<?>> riderEntityType = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "riding/rider"));
     private static final TagKey<EntityType<?>> bbyRiderEntityType = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "riding/baby_rider"));
     private static final TagKey<EntityType<?>> bbyVehicleEntityType = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "riding/baby_vehicle"));
@@ -1240,6 +1238,9 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     private void updateBossBarVisibility() {
+
+        final int BOSS_EVENT_DISTANCE = BOSS_BAR_DISTANCE_RENDER.get();
+
         List<ServerPlayer> players = ((ServerLevel) this.level()).getPlayers(player ->
                 player.distanceToSqr(this) < BOSS_EVENT_DISTANCE * BOSS_EVENT_DISTANCE
         );
