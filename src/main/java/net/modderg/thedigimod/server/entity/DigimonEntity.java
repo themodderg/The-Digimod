@@ -86,6 +86,8 @@ import static net.modderg.thedigimod.server.events.EventsBus.saveTamedEntityType
 
 public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteerable, RangedAttackMob, MenuProvider {
 
+    private static final int BOSS_EVENT_DISTANCE = 35;
+
     private static final TagKey<EntityType<?>> riderEntityType = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "riding/rider"));
     private static final TagKey<EntityType<?>> bbyRiderEntityType = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "riding/baby_rider"));
     private static final TagKey<EntityType<?>> bbyVehicleEntityType = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "riding/baby_vehicle"));
@@ -125,10 +127,9 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     protected boolean isMountDigimon = false;
     public boolean isMountDigimon() {return isMountDigimon;}
 
-    public DigimonEntity setMountDigimon(double riderOff) {
+    public void setMountDigimon(double riderOff) {
         isMountDigimon = true;
         this.riderOffSet = riderOff;
-        return this;
     }
 
     protected String[] reincarnateTo = new String[0];
@@ -852,10 +853,10 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     @Override
-    public void stopSeenByPlayer(@NotNull ServerPlayer p_31488_) {
-        super.stopSeenByPlayer(p_31488_);
+    public void stopSeenByPlayer(@NotNull ServerPlayer player) {
+        super.stopSeenByPlayer(player);
         if(isBoss())
-            this.bossEvent.removePlayer(p_31488_);
+            this.bossEvent.removePlayer(player);
     }
 
     public void setPickedItem(ItemStack item) {
@@ -1231,11 +1232,39 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
             if(this.isBaby1() && ((level().isClientSide() && !this.isInSittingPose()) || (!level().isClientSide() && !this.isOrderedToSit())) && baby1Evolve-- <= 0)
                 this.gainSpecificXp(0);
         }
+
+        if (this.isBoss() && !this.level().isClientSide)
+            this.updateBossBarVisibility();
+
         super.tick();
+    }
+
+    private void updateBossBarVisibility() {
+        List<ServerPlayer> players = ((ServerLevel) this.level()).getPlayers(player ->
+                player.distanceToSqr(this) < BOSS_EVENT_DISTANCE * BOSS_EVENT_DISTANCE
+        );
+
+        for (ServerPlayer player : players) {
+            if (!this.bossEvent.getPlayers().contains(player)) {
+                this.bossEvent.addPlayer(player);
+            }
+        }
+
+        for (ServerPlayer player : new ArrayList<>(this.bossEvent.getPlayers())) {
+            if (player.distanceToSqr(this) >= BOSS_EVENT_DISTANCE * BOSS_EVENT_DISTANCE) {
+                this.bossEvent.removePlayer(player);
+            }
+        }
     }
 
     public boolean canBeControlledByRider() {
         return this.getFirstPassenger() != null;
+    }
+
+    @Override
+    public void remove(@NotNull RemovalReason p_276115_) {
+        super.remove(p_276115_);
+        this.bossEvent.removeAllPlayers();
     }
 
     @Nullable

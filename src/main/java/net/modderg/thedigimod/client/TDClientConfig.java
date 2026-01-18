@@ -13,9 +13,9 @@ public class TDClientConfig {
         BUILDER.push("The Digimod Client Config");
 
         SHOULD_RENDER_DIRTY_EFFECT = BUILDER.comment("Useful if you have renedering issues do to shader/gpu issues")
-                .define("Should dirty digimon effect be rendered: ", true);
+                .define("Should dirty digimon effect be rendered: ", false);
         SHOULD_RENDER_GLOWMASKS = BUILDER
-                .define("Should glowmasks be rendered for digimon: ", true);
+                .define("Should glowmasks be rendered for digimon: ", false);
 
         BUILDER.pop();
         SPEC = BUILDER.build();
