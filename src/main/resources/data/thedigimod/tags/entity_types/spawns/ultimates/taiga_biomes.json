@@ -1,7 +1,15 @@
 {
   "replace": false,
   "values": [
-    "thedigimod:DIGIMON_NAME",
-    "thedigimod:DIGIMON_NAME"
+    "thedigimod:blackmachgaogamon",
+    "thedigimod:blackmegalogrowlmon",
+    "thedigimod:blackrapidmon",
+    "thedigimod:cyberdramon",
+    "thedigimod:gigadramon",
+    "thedigimod:megadramon",
+    "thedigimod:metalgreymonvirus",
+    "thedigimod:metaltyrannomon",
+    "thedigimod:saggitarimon",
+    "thedigimod:skullgreymon"
   ]
 }

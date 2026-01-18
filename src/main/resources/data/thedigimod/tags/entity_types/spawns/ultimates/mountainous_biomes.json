@@ -1,6 +1,17 @@
 {
   "replace": false,
   "values": [
-    "thedigimod:gogmamon"
+    "thedigimod:gogmamon",
+    "thedigimod:aeroveedramon",
+    "thedigimod:blackmegalogrowlmon",
+    "thedigimod:garudamon",
+    "thedigimod:gigadramon",
+    "thedigimod:mamemon",
+    "thedigimod:mametyramon",
+    "thedigimod:megadramon",
+    "thedigimod:megalogrowlmondata",
+    "thedigimod:megalogrowlmon",
+    "thedigimod:paildramon",
+    "thedigimod:shoutmonx3"
   ]
 }

@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "thedigimod:sunarizamon",
-    "thedigimod:botamon"
+    "thedigimod:agumon",
+    "thedigimod:agumonblack",
+    "thedigimod:dracomon",
+    "thedigimod:guilmon",
+    "thedigimod:piyomon"
   ]
 }

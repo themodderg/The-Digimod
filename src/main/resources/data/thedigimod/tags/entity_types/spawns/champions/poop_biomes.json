@@ -1,7 +1,16 @@
 {
   "replace": false,
   "values": [
-    "thedigimod:DIGIMON_NAME",
-    "thedigimod:DIGIMON_NAME"
+    "thedigimod:bakemon",
+    "thedigimod:doggymon",
+    "thedigimod:goldnumemon",
+    "thedigimod:karatukinumemon",
+    "thedigimod:namakemon",
+    "thedigimod:nanimon",
+    "thedigimod:numemon",
+    "thedigimod:raremon",
+    "thedigimod:roachmon",
+    "thedigimod:scumon",
+    "thedigimod:vegiemon"
   ]
 }

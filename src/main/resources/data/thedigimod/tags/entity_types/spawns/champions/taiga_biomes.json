@@ -1,7 +1,23 @@
 {
   "replace": false,
   "values": [
-    "thedigimod:DIGIMON_NAME",
-    "thedigimod:DIGIMON_NAME"
+    "thedigimod:ballistamon",
+    "thedigimod:blackgalgomon",
+    "thedigimod:boogiemon",
+    "thedigimod:bulkmon",
+    "thedigimod:centalmon",
+    "thedigimod:darklizardmon",
+    "thedigimod:darktyrannomon",
+    "thedigimod:devidramon",
+    "thedigimod:exermon",
+    "thedigimod:garurumonblack",
+    "thedigimod:greymonvirus",
+    "thedigimod:mailbirdramon",
+    "thedigimod:namakemon",
+    "thedigimod:runnermon",
+    "thedigimod:saberdramon",
+    "thedigimod:thunderballmon",
+    "thedigimod:wendimon",
+    "thedigimod:wizardmon"
   ]
 }

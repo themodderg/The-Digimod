@@ -1,7 +1,11 @@
 {
   "replace": false,
   "values": [
-    "thedigimod:DIGIMON_NAME",
-    "thedigimod:DIGIMON_NAME"
+    "thedigimod:archelomon",
+    "thedigimod:chakmon",
+    "thedigimod:gawappamon",
+    "thedigimod:karatukinumemon",
+    "thedigimod:octomon",
+    "thedigimod:teslajellymon"
   ]
 }

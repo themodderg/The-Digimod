@@ -1,7 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thedigimod:DIGIMON_NAME",
-    "thedigimod:DIGIMON_NAME"
+    "thedigimod:gogmamon",
+    "thedigimod:groundramon",
+    "thedigimod:metaltyrannomon",
+    "thedigimod:skullgreymon"
   ]
 }

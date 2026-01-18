@@ -1,6 +1,23 @@
 {
   "replace": false,
   "values": [
-    "thedigimod:golemon"
+    "thedigimod:golemon",
+    "thedigimod:airdramon",
+    "thedigimod:akatorimon",
+    "thedigimod:ballistamon",
+    "thedigimod:birdramon",
+    "thedigimod:blackgrowlmon",
+    "thedigimod:centalmon",
+    "thedigimod:coredramon",
+    "thedigimod:coredramongreen",
+    "thedigimod:cyclomon",
+    "thedigimod:darktyrannomon",
+    "thedigimod:fladramon",
+    "thedigimod:growlmon",
+    "thedigimod:growlmondata",
+    "thedigimod:mailbirdramon",
+    "thedigimod:saberdramon",
+    "thedigimod:shoutmonx2",
+    "thedigimod:thunderballmon"
   ]
 }
