@@ -1,0 +1,26 @@
+{
+    "diet": "carnivore",
+    "xps": [
+        7,
+        1
+    ],
+    "evo_stage": 3,
+    "hitbox": {
+        "width": 1.1,
+        "height": 1.25
+    },
+    "default_sp_move": "mega_flame",
+    "anims": [
+        "idle9",
+        "sit10",
+        "walk7",
+        "float",
+        "attack8",
+        "shoot5"
+    ],
+    "rider_offset": 0.75,
+    "movement_type": "ground",
+    "baby_digimon": [
+        "fusamon"
+    ]
+}

@@ -1,0 +1,64 @@
+{
+  "diet": "carnivore",
+  "profession": "miner",
+  "evolutions": {
+    "loogarmon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    },
+    "fangmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "10",
+        "xp": [
+          "1:50",
+          "7:50"
+        ]
+      }
+    },
+    "doggymon": {
+      "conditions": {
+        "mood": "Sad",
+        "rank": "fail"
+      }
+    },
+    "garurumonblack": {
+      "conditions": {
+        "mood": "Sad",
+        "max_mistakes": "10",
+        "min_wins": "10",
+        "xp": [
+          "7:50",
+          "1:50"
+        ],
+        "item": {
+          "thedigimod:chrome_digizoid": 5
+        }
+      }
+    }
+},
+  "xps": [
+    7,
+    1
+  ],
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.5,
+    "height": 1.0
+  },
+  "default_sp_move": "pepper_breath",
+  "anims": [
+    "idle9",
+    "sit10",
+    "walk7",
+    "fly",
+    "attack3",
+    "shoot5"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "fusamon"
+  ]
+}

@@ -51,6 +51,11 @@
           "type": "minecraft:item",
           "name": "thedigimod:punimon",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thedigimod:fusamon",
+          "weight": 1
         }
       ],
       "rolls": 1.0

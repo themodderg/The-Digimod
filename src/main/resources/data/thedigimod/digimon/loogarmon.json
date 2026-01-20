@@ -1,0 +1,47 @@
+{
+  "diet": "carnivore",
+  "profession": "miner",
+  "evolutions": {
+    "soloogarmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "50"
+      }
+    },
+       "helloogarmon": {
+      "conditions": {
+        "mood": "Sad",
+        "min_wins": "40",
+        "xp": [
+          "6:250",
+          "7:250"
+        ],
+        "rank": "super"
+      }
+    }
+},
+  "xps": [
+    7,
+    1
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.5,
+    "height": 1.75
+  },
+  "default_sp_move": "mega_flame",
+  "anims": [
+    "idle9",
+    "sit10",
+    "walk7",
+    "fly",
+    "attack8",
+    "shoot5"
+  ],
+  "rider_offset": -0.15,
+  "movement_type": "ground",
+  "baby_digimon": [
+    "fusamon"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "profession": "miner",
+  "xps": [
+    7,
+    1
+  ],
+  "evo_stage": 4,
+  "hitbox": {
+    "width": 1.7,
+    "height": 3.4
+  },
+  "default_sp_move": "hyper_heat",
+  "anims": [
+    "idle3",
+    "sit13",
+    "walk10",
+    "float",
+    "attack8",
+    "shoot"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "fusamon"
+  ]
+}
