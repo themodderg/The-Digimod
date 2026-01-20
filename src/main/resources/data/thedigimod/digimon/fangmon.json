@@ -1,5 +1,19 @@
 {
     "diet": "carnivore",
+  "evolutions": {
+    "cerberumon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "40",
+        "xp": [
+          "7:200",
+          "1:200"
+        ],
+        "rank": "super"
+      }
+    }
+  },
     "xps": [
         7,
         1
