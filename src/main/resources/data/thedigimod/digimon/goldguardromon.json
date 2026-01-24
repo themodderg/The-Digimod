@@ -1,0 +1,37 @@
+{
+  "profession": "transporter",
+  "diet": "scrap",
+  "evolutions": {
+    "andromon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "50",
+        "xp": [
+          "5:350"
+        ]
+      }
+    }
+},
+  "xps": [
+    5
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.875,
+    "height": 2.313
+  },
+  "default_sp_move": "gatling_arm",
+  "anims": [
+    "idle5",
+    "sit",
+    "walk",
+    "float",
+    "attack12",
+    "shoot6"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "bommon"
+  ]
+}

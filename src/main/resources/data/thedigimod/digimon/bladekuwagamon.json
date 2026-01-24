@@ -1,0 +1,40 @@
+{
+  "profession": "transporter",
+  "diet": "scrap",
+  "evolutions": {
+    "okuwamon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "50",
+        "xp": [
+          "2:350",
+          "5:150"
+        ],
+        "rank": "super"
+      }
+    }
+  },
+  "xps": [
+    5,
+    2
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.625,
+    "height": 1.063
+  },
+  "default_sp_move": "mega_blaster",
+  "anims": [
+    "idle5",
+    "sit5",
+    "bug_fly",
+    "bug_fly",
+    "attack2",
+    "shoot10"
+  ],
+  "movement_type": "flyer",
+  "baby_digimon": [
+    "bommon"
+  ]
+}

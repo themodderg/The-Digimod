@@ -1,0 +1,49 @@
+{
+  "profession": "transporter",
+  "diet": "scrap",
+  "evolutions": {
+    "tekkamon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "40",
+        "xp": [
+          "5:340"
+        ],
+        "rank": "super"
+      }
+    },
+        "giromon": {
+            "conditions": {
+                "mood": "Joyful",
+                "max_mistakes": "10",
+                "min_wins": "40",
+                "xp": [
+                    "5:340"
+                ]
+            }
+        }
+  },
+  "xps": [
+    5,
+    4
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 2.0,
+    "height": 1.812
+  },
+  "default_sp_move": "giga_destroyer",
+  "anims": [
+    "idle",
+    "sit11",
+    "walk7",
+    "float2",
+    "attack8",
+    "shoot7"
+  ],
+  "movement_type": "flyer",
+  "baby_digimon": [
+    "bommon"
+  ]
+}

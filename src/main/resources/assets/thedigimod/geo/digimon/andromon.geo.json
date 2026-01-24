@@ -1,0 +1,146 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.andromon",
+				"texture_width": 81,
+				"texture_height": 69,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 4.5,
+				"visible_bounds_offset": [0, 1.75, 0]
+			},
+			"bones": [
+				{
+					"name": "entity",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "body",
+					"parent": "entity",
+					"pivot": [0, 18.5, 0],
+					"cubes": [
+						{"origin": [-5, 27, -4.5], "size": [10, 6, 9], "uv": [0, 12]},
+						{"origin": [-2.5, 29, 4.5], "size": [5, 4, 2], "uv": [42, 10]},
+						{"origin": [-2, 32.5, 1], "size": [4, 4, 5], "uv": [63, 0]},
+						{"origin": [-2.5, 29, 0.5], "size": [5, 5, 5], "pivot": [0, 29, 5.5], "rotation": [0, 0, -180], "uv": [43, 0]},
+						{"origin": [-1, 29, 5.5], "size": [1, 8, 0], "pivot": [-0.5, 29, 5.5], "rotation": [-13.24526, 23.87408, -169.22158], "uv": [0, 11], "mirror": true},
+						{"origin": [0, 29, 5.5], "size": [1, 8, 0], "pivot": [0.5, 29, 5.5], "rotation": [-13.24526, -23.87408, 169.22158], "uv": [0, 11]},
+						{"origin": [-2, 22, -2.5], "size": [4, 5, 5], "uv": [29, 11]},
+						{"origin": [-4.5, 21, -3.5], "size": [9, 1, 7], "uv": [49, 10]},
+						{"origin": [-2.5, 18, -3], "size": [5, 3, 6], "uv": [41, 18]}
+					]
+				},
+				{
+					"name": "neck",
+					"parent": "body",
+					"pivot": [0, 33, 0],
+					"cubes": [
+						{"origin": [-1.5, 33, -1.5], "size": [3, 1, 3], "uv": [16, 1]}
+					]
+				},
+				{
+					"name": "head",
+					"parent": "neck",
+					"pivot": [0, 34, -0.5],
+					"cubes": [
+						{"origin": [-2.5, 35.7, -3], "size": [5, 5, 6], "inflate": 0.2, "uv": [0, 0]},
+						{"origin": [-2.5, 34, -3], "size": [5, 6, 5], "uv": [23, 0]}
+					]
+				},
+				{
+					"name": "arm",
+					"parent": "body",
+					"pivot": [-5, 31, 0.5],
+					"cubes": [
+						{"origin": [-10, 29, -2], "size": [5, 5, 5], "uv": [20, 27]},
+						{"origin": [-7, 33.9, -1], "size": [1, 2, 3], "uv": [1, 16]}
+					]
+				},
+				{
+					"name": "upperarm",
+					"parent": "arm",
+					"pivot": [-6.5, 31, 1],
+					"cubes": [
+						{"origin": [-8, 20.5, -1], "size": [3, 12, 3], "pivot": [-6.5, 31, 1], "rotation": [0, 0, 10], "uv": [0, 37]},
+						{"origin": [-6, 28, 0.5], "size": [1, 8, 0], "pivot": [-5.5, 29.5, 0.5], "rotation": [-180, -50, 0], "uv": [2, 11], "mirror": true}
+					]
+				},
+				{
+					"name": "forearm",
+					"parent": "upperarm",
+					"pivot": [-7.88985, 22.11396, 0.5],
+					"cubes": [
+						{"origin": [-10.88985, 22.11396, -3], "size": [1, 2, 7], "pivot": [-7.88985, 22.11396, 0.5], "rotation": [0, 0, 5], "uv": [63, 18]},
+						{"origin": [-10.88985, 11.11396, -3], "size": [5, 11, 7], "pivot": [-7.88985, 22.11396, 0.5], "rotation": [0, 0, 5], "uv": [24, 37]},
+						{"origin": [-10.84666, 5.19939, -2], "size": [4, 7, 5], "pivot": [-8.84666, 11.19939, 0.5], "rotation": [0, 0, 5], "uv": [59, 27], "mirror": true}
+					]
+				},
+				{
+					"name": "arm2",
+					"parent": "body",
+					"pivot": [5, 31, 0.5],
+					"cubes": [
+						{"origin": [5, 29, -2], "size": [5, 5, 5], "uv": [0, 27], "mirror": true}
+					]
+				},
+				{
+					"name": "upperarm2",
+					"parent": "arm2",
+					"pivot": [6.5, 31, 1],
+					"rotation": [0, 0, -10],
+					"cubes": [
+						{"origin": [5, 20.5, -1], "size": [3, 12, 3], "uv": [12, 37], "mirror": true}
+					]
+				},
+				{
+					"name": "forearm2",
+					"parent": "upperarm2",
+					"pivot": [6.32569, 22.00761, 0.5],
+					"rotation": [0, 0, 5],
+					"cubes": [
+						{"origin": [8.32569, 22.00761, -3], "size": [1, 2, 7], "uv": [63, 18], "mirror": true},
+						{"origin": [4.32569, 11.00761, -3], "size": [5, 11, 7], "uv": [24, 37], "mirror": true},
+						{"origin": [4.32569, 5.00761, -2], "size": [4, 7, 5], "uv": [41, 27]}
+					]
+				},
+				{
+					"name": "leg",
+					"parent": "entity",
+					"pivot": [-3, 20, 0],
+					"rotation": [0, 15, 0],
+					"cubes": [
+						{"origin": [-4.5, 13, -1.5], "size": [3, 8, 3], "uv": [48, 39]}
+					]
+				},
+				{
+					"name": "shin",
+					"parent": "leg",
+					"pivot": [-3, 13, 0],
+					"cubes": [
+						{"origin": [-4.5, 3, -2], "size": [3, 10, 4], "uv": [0, 52]},
+						{"origin": [-5.5, 0, -8.5], "size": [5, 3, 11], "uv": [17, 55]}
+					]
+				},
+				{
+					"name": "leg2",
+					"parent": "entity",
+					"pivot": [3, 20, 0],
+					"rotation": [0, -15, 0],
+					"cubes": [
+						{"origin": [1.5, 13, -1.5], "size": [3, 8, 3], "uv": [60, 39], "mirror": true}
+					]
+				},
+				{
+					"name": "shin2",
+					"parent": "leg2",
+					"pivot": [3, 13, 0],
+					"cubes": [
+						{"origin": [1.5, 3, -2], "size": [3, 10, 4], "uv": [14, 52], "mirror": true},
+						{"origin": [1, 0, -7.5], "size": [4, 3, 10], "uv": [38, 53], "mirror": true}
+					]
+				}
+			]
+		}
+	]
+}

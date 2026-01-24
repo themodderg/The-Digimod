@@ -1,0 +1,38 @@
+{
+  "profession": "transporter",
+  "diet": "scrap",
+  "evolutions": {
+    "valvemon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "3",
+        "min_wins": "40",
+        "xp": [
+         "5:400"
+        ],
+        "rank": "super"
+      }
+    }
+},
+  "xps": [
+    5
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 2.0,
+    "height": 2.438
+  },
+  "default_sp_move": "mega_blaster",
+  "anims": [
+    "idle",
+    "sit2",
+    "walk",
+    "float",
+    "attack6",
+    "shoot"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "bommon"
+  ]
+}

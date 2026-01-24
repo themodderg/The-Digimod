@@ -1,0 +1,84 @@
+{
+  "profession": "transporter",
+  "diet": "scrap",
+  "evolutions": {
+    "raptorsparrowmon": {
+      "conditions": {
+        "always_can": "true",
+        "rank": "super"
+      }
+    },
+    "mailbirdramon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "0",
+        "min_wins": "15",
+        "xp": [
+          "5:100"
+        ],
+        "rank": "super"
+      }
+    },
+    "kenkimon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "0",
+        "min_wins": "15",
+        "xp": [
+          "5:100"
+        ]
+      }
+    },
+    "raremon": {
+      "conditions": {
+        "mood": "Sad",
+        "rank": "fail"
+      }
+    },
+    "pteranomon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "15",
+        "xp": [
+          "5:50",
+          "4:50"
+        ],
+        "rank": "super"
+      }
+    },
+    "goldguardromon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "2",
+        "min_wins": "15",
+        "xp": [
+          "5:100"
+        ],
+        "rank": "super"
+      }
+    }
+},
+  "xps": [
+    5,
+    4
+  ],
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.625,
+    "height": 1.0
+  },
+  "default_sp_move": "petit_twister",
+  "anims": [
+    "idle5",
+    "sit",
+    "float2",
+    "float2",
+    "attack8",
+    "shoot5"
+  ],
+  "movement_type": "flyer",
+  "baby_digimon": [
+    "bommon"
+  ]
+}

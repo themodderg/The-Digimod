@@ -1,0 +1,26 @@
+{
+  "profession": "transporter",
+  "diet": "scrap",
+  "xps": [
+    5,
+    4
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.875,
+    "height": 1.812
+  },
+  "default_sp_move": "petit_twister",
+  "anims": [
+    "idle6",
+    "sit3",
+    "walk5",
+    "fly4",
+    "attack",
+    "shoot"
+  ],
+  "movement_type": "flyer",
+  "baby_digimon": [
+    "bommon"
+  ]
+}
