@@ -7,45 +7,33 @@
   "evolutions": {
     "scumon": {
       "conditions": {
-        "always_can": "true",
+        "mood": "Joyful",
         "rank": "super"
       }
     },
     "numemon": {
       "conditions": {
-        "mood": "Meh",
-        "xp": [
-          "9:100"
-        ],
+        "always_can": true,
         "rank": "super"
       }
     },
     "raremon": {
       "conditions": {
         "mood": "Meh",
-        "xp": [
-          "9:50",
-          "5:50"
-        ],
         "rank": "super"
       }
     },
     "namakemon": {
       "conditions": {
-        "mood": "Meh",
         "xp": [
-          "5:25",
-          "1:25",
-          "9:50"
+          "5:50"
         ],
         "rank": "super"
       }
     },
     "karatukinumemon": {
       "conditions": {
-        "mood": "Meh",
         "xp": [
-          "9:50",
           "3:50"
         ],
         "rank": "super"
@@ -53,9 +41,8 @@
     },
     "roachmon": {
       "conditions": {
-        "mood": "Meh",
+        "mood": "Happy",
         "xp": [
-          "9:50",
           "2:50"
         ],
         "rank": "super"
@@ -63,9 +50,7 @@
     },
     "bakemon": {
       "conditions": {
-        "mood": "Meh",
         "xp": [
-          "9:50",
           "7:50"
         ],
         "rank": "super"
@@ -73,9 +58,8 @@
     },
     "vegiemon": {
       "conditions": {
-        "mood": "Meh",
+        "mood": "Joyful",
         "xp": [
-          "9:50",
           "2:50"
         ],
         "rank": "super"
@@ -83,9 +67,7 @@
     },
     "doggymon": {
       "conditions": {
-        "mood": "Meh",
         "xp": [
-          "9:50",
           "1:50"
         ],
         "rank": "super"
@@ -93,11 +75,7 @@
     },
     "nanimon": {
       "conditions": {
-        "mood": "Meh",
-        "xp": [
-          "9:50",
-          "7:50"
-        ],
+        "mood": "Happy",
         "rank": "super"
       }
     }
