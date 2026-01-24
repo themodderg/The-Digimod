@@ -11,6 +11,15 @@
         ],
         "rank": "super"
       }
+    },
+    "vademon": {
+      "conditions": {
+        "mood": "Joyful",
+        "min_wins": "30",
+        "xp": [
+          "9:200"
+        ]
+      }
     }
   },
   "xps": [
