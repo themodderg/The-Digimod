@@ -1,6 +1,20 @@
 {
   "has_emissive_texture": true,
   "diet": "scrap",
+  "evolutions": {
+    "jazarichmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "40",
+        "xp": [
+         "5:250",
+         "4:250"
+        ],
+        "rank": "super"
+      }
+    }
+},
   "xps": [
     5,
     4
