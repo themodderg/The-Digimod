@@ -26,6 +26,19 @@
           "7:125"
         ]
       }
+    },
+    "dinobeemon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "50",
+        "xp": [
+          "0:150",
+          "2:150",
+          "5:200"
+        ],
+        "rank": "super"
+      }
     }
   },
   "xps": [
