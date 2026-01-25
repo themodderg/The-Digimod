@@ -23,6 +23,17 @@
         ],
         "rank": "super"
       }
+    },
+    "bigmamemon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "1",
+        "min_wins": "50",
+        "xp": [
+          "5:500"
+        ],
+        "rank": "super"
+      }
     }
   },
   "xps": [
