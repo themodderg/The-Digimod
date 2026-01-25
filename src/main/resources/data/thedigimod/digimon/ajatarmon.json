@@ -1,0 +1,24 @@
+{
+  "profession": "lumberjack",
+  "xps": [
+    2
+  ],
+  "evo_stage": 4,
+  "hitbox": {
+    "width": 1.625,
+    "height": 2.75
+  },
+  "default_sp_move": "deadly_sting",
+  "anims": [
+    "idle",
+    "sit9",
+    "walk10",
+    "float",
+    "attack",
+    "shoot5"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "yuramon"
+  ]
+}

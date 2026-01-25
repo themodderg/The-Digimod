@@ -33,7 +33,7 @@
     "width": 1.375,
     "height": 2.063
   },
-  "default_sp_move": "gliding_rocks",
+  "default_sp_move": "march_tornado",
   "anims": [
     "idle3",
     "sit6",
