@@ -22,6 +22,7 @@
   "movement_type": "flyer",
   "baby_digimon": [
     "bubbmon",
-    "dokimon"
+    "dokimon",
+    "bommon"
   ]
 }

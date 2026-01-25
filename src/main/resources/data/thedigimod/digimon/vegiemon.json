@@ -54,6 +54,7 @@
   "rider_offset": -0.3,
   "movement_type": "ground",
   "baby_digimon": [
-    "zurumon"
+    "zurumon",
+    "yuramon"
   ]
 }

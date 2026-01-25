@@ -46,6 +46,7 @@
   "movement_type": "ground",
   "baby_digimon": [
     "punimon",
-    "zurumon"
+    "zurumon",
+    "fusamon"
   ]
 }
