@@ -11,6 +11,17 @@
           "7:400"
         ]
       }
+    },
+    "shootmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "45",
+        "xp": [
+          "5:400"
+        ],
+        "rank": "super"
+      }
     }
   },
   "xps": [

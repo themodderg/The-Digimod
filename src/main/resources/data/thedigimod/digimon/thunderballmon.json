@@ -12,7 +12,39 @@
         ],
         "rank": "super"
       }
-    }
+    },
+    "shootmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "45",
+        "xp": [
+          "5:400"
+        ],
+        "rank": "super"
+      }
+    },
+    "tekkamon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "40",
+        "xp": [
+          "5:340"
+        ],
+        "rank": "super"
+      }
+    },
+        "giromon": {
+            "conditions": {
+                "mood": "Joyful",
+                "max_mistakes": "10",
+                "min_wins": "40",
+                "xp": [
+                    "5:340"
+                ]
+            }
+        }
   },
   "xps": [
     5

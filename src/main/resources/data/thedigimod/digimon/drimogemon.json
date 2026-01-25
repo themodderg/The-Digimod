@@ -1,6 +1,18 @@
 {
-  "diet": "poop",
+  "diet": "carnivore",
   "profession": "miner",
+  "evolutions": {
+    "giromon": {
+            "conditions": {
+                "mood": "Joyful",
+                "max_mistakes": "10",
+                "min_wins": "40",
+                "xp": [
+                    "5:340"
+                ]
+            }
+    }
+  },
   "xps": [
     6
   ],
