@@ -1,0 +1,67 @@
+{
+  "profession": "farmer",
+"diet": "botanic",  
+"evolutions": {
+    "togemon": {
+      "conditions": {
+        "mood": "Joyful",
+        "rank": "super"
+      }
+    },
+    "vegiemon": {
+      "conditions": {
+        "mood": "Sad",
+        "rank": "fail"
+      }
+    },
+    "woodmon": {
+      "conditions": {
+        "min_wins": "10",
+        "xp": [
+          "2:100"
+        ]
+      }
+    },
+    "parasaurmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "5",
+        "xp": [
+          "2:60"
+        ]
+      }
+    },
+    "pucchiemon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "0",
+        "min_wins": "15",
+        "xp": [
+          "8:100"
+        ]
+      }
+    }
+  },
+  "xps": [
+    2
+  ],
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.0,
+    "height": 1.375
+  },
+  "default_sp_move": "petit_thunder",
+  "anims": [
+    "idle3",
+    "sit4",
+    "walk2",
+    "float2",
+    "attack7",
+    "shoot7"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "yuramon"
+  ]
+}

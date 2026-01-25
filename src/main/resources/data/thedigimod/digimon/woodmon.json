@@ -1,0 +1,38 @@
+{
+  "profession": "lumberjack",
+"diet": "botanic",
+  "evolutions": {
+    "cherrymon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "50",
+        "xp": [
+          "2:100"
+        ],
+        "rank": "super"
+      }
+    }
+},
+  "xps": [
+    2
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.375,
+    "height": 2.563
+  },
+  "default_sp_move": "petit_twister",
+  "anims": [
+    "idle3",
+    "sit9",
+    "walk7",
+    "float",
+    "attack3",
+    "shoot5"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "yuramon"
+  ]
+}

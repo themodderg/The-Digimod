@@ -20,6 +20,17 @@
           "9:200"
         ]
       }
+    },
+        "blossomon": {
+            "conditions": {
+                "mood": "Joyful",
+                "max_mistakes": "3",
+                "min_wins": "45",
+                "xp": [
+                    "2:400"
+                ],
+                "rank": "super"
+            }
     }
   },
   "xps": [

@@ -1,0 +1,50 @@
+{
+  "diet": "botanic",
+  "evolutions": {
+    "lilimon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "50",
+        "xp": [
+          "2:200",
+          "4:200"
+        ],
+        "rank": "super"
+      }
+    },
+    "mamemon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "50",
+        "xp": [
+          "5:500"
+        ],
+        "rank": "super"
+      }
+    }
+  },
+  "xps": [
+    2
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.375,
+    "height": 2.063
+  },
+  "default_sp_move": "gliding_rocks",
+  "anims": [
+    "idle3",
+    "sit6",
+    "walk",
+    "float2",
+    "attack8",
+    "shoot9"
+  ],
+  "profession": "tree_lover",
+  "movement_type": "ground",
+  "baby_digimon": [
+    "yuramon"
+  ]
+}

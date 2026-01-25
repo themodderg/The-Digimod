@@ -1,0 +1,25 @@
+{
+  "evolutions": {
+  "xps": [
+    2
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.0,
+    "height": 1.688
+  },
+  "default_sp_move": "gliding_rocks",
+  "anims": [
+    "idle8",
+    "sit6",
+    "walk12",
+    "float2",
+    "attack7",
+    "shoot2"
+  ],
+  "profession": "farmer",
+  "movement_type": "ground",
+  "baby_digimon": [
+    "yuramon"
+  ]
+}

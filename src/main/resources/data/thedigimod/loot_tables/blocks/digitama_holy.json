@@ -51,6 +51,11 @@
           "type": "minecraft:item",
           "name": "thedigimod:poyomon",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thedigimod:conomon",
+          "weight": 1
         }
       ],
       "rolls": 1.0

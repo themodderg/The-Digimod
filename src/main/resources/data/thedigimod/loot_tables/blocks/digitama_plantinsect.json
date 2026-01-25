@@ -51,6 +51,11 @@
           "type": "minecraft:item",
           "name": "thedigimod:bubbmon",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thedigimod:yuramon",
+          "weight": 1
         }
       ],
       "rolls": 1.0
