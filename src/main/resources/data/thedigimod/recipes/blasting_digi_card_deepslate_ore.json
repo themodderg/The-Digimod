@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.7,
+  "ingredient": {
+    "item": "thedigimod:digi_card_deepslate_ore"
+  },
+  "result": "thedigimod:digimon_card"
+}
