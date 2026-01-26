@@ -12,6 +12,18 @@
         ],
         "rank": "super"
       }
+    },
+    "petaldramon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "15",
+        "min_wins": "40",
+        "xp": [
+          "2:300",
+          "0:100"
+        ],
+        "rank": "super"
+      }
     }
 },
   "xps": [

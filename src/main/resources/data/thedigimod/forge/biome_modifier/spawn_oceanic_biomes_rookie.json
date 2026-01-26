@@ -1,17 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
   "biomes": [
-    "minecraft:snowy_plains",
-    "minecraft:ice_spikes",
-    "minecraft:snowy_taiga",
-    "minecraft:snowy_slopes",
-    "minecraft:frozen_peaks",
-    "minecraft:jagged_peaks",
-    "minecraft:river",
-    "minecraft:frozen_river",
-    "minecraft:beach",
-    "minecraft:snowy_beach",
-    "minecraft:stony_shore",
     "minecraft:warm_ocean",
     "minecraft:lukewarm_ocean",
     "minecraft:deep_lukewarm_ocean",
