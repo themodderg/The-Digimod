@@ -1,7 +1,7 @@
 {
   "type": "minecraft:blasting",
   "category": "misc",
-  "cookingtime": 250,
+  "cookingtime": 150,
   "experience": 0.7,
   "ingredient": {
     "item": "thedigimod:chrondigizoit"
