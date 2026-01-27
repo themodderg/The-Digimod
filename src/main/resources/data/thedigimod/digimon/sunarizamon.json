@@ -56,6 +56,16 @@
         ],
         "rank": "super"
       }
+    },
+    "landramon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "10",
+        "xp": [
+          "6:80"
+        ]
+      }
     }
   },
   "xps": [
