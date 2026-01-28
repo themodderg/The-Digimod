@@ -1,5 +1,6 @@
 {
   "profession": "farmer",
+  "diet": "seafood",
   "evolutions": {
     "morishellmon": {
       "conditions": {

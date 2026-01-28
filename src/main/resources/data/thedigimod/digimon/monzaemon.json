@@ -2,7 +2,8 @@
   "diet": "poop",
   "profession": "farmer",
   "xps": [
-    7
+    7,
+    9
   ],
   "evo_stage": 4,
   "hitbox": {

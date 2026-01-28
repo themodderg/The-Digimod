@@ -5,6 +5,11 @@
       "conditions": {
         "always_can": "true"
       }
+    },
+    "arkadimon": {
+      "conditions": {
+        "mood": "Happy"
+      }
     }
   },
   "xps": [

@@ -1,15 +1,16 @@
 {
-  "evolutions": {
-    "blossomon": {
-            "conditions": {
-                "mood": "Joyful",
-                "max_mistakes": "3",
-                "min_wins": "45",
-                "xp": [
-                    "2:400"
-                ],
-                "rank": "super"
-            }
+"diet": "herbivore",
+"evolutions": {
+  "blossomon": {
+        "conditions": {
+            "mood": "Joyful",
+            "max_mistakes": "3",
+            "min_wins": "45",
+            "xp": [
+                "2:400"
+            ],
+            "rank": "super"
+        }
     }
   },
   "xps": [
