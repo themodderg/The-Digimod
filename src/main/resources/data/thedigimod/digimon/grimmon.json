@@ -1,0 +1,39 @@
+{
+  "diet": "carnivore",
+  "profession": "miner",
+  "evolutions": {
+    "chaosgrimmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "50",
+        "xp": [
+        ],
+        "rank": "super"
+      }
+    }
+},
+  "xps": [
+    7,
+    5
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.5,
+    "height": 2.5
+  },
+  "default_sp_move": "giga_destroyer",
+  "anims": [
+    "idle5",
+    "sit2",
+    "walk7",
+    "float",
+    "attack8",
+    "shoot"
+  ],
+  "rider_offset": 0.75,
+  "movement_type": "flyer",
+  "baby_digimon": [
+    "kuramon"
+  ]
+}

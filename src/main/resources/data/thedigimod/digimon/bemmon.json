@@ -1,0 +1,51 @@
+{
+  "profession": "tree_lover",
+  "evolutions": {
+    "hookmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "min_wins": "10",
+        "xp": [
+          "3:90",
+          "5:10"
+        ]
+      }
+    },
+    "grimmon": {
+      "conditions": {
+        "mood": "Happy",
+        "xp": [
+          "5:20"
+        ],
+        "rank": "super"
+      }
+    },
+    "raremon": {
+      "conditions": {
+        "mood": "Sad",
+        "rank": "fail"
+      }
+    }
+  },
+  "xps": [
+    7
+  ],
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.25,
+    "height": 1.688
+  },
+  "default_sp_move": "death_claw",
+  "anims": [
+    "idle",
+    "sit4",
+    "walk",
+    "float",
+    "attack7",
+    "shoot7"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "kuramon"
+  ]
+}

@@ -5,6 +5,11 @@
       "conditions": {
         "always_can": "true"
       }
+    },
+    "monimon": {
+      "conditions": {
+        "mood": "Happy"
+      }
     }
   },
   "xps": [

@@ -13,6 +13,16 @@
         ],
         "rank": "super"
       }
+    },
+    "assaultmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "50",
+        "xp": [
+          "5:350"
+        ]
+      }
     }
   },
   "xps": [

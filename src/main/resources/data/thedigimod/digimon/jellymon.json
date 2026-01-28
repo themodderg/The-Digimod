@@ -45,6 +45,17 @@
           "3:100"
         ]
       }
+    },
+    "ranamon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "3",
+        "min_wins": "10",
+        "xp": [
+          "3:100"
+        ],
+        "rank": "super"
+      }
     }
   },
   "xps": [

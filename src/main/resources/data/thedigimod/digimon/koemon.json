@@ -1,0 +1,50 @@
+{
+  "profession": "lumberjack",
+  "diet": "herbivore",
+  "evolutions": {
+    "baboongamon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "0",
+        "min_wins": "15",
+        "xp": [
+          "6:50",
+          "1:50"
+        ],
+        "rank": "super"
+      }
+    },
+    "hookmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "min_wins": "10",
+        "xp": [
+          "3:90",
+          "5:10"
+        ]
+      }
+    }
+},
+  "xps": [
+    2
+  ],
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.1,
+    "height": 1.625
+  },
+  "default_sp_move": "petit_thunder",
+  "anims": [
+    "idle3",
+    "sit",
+    "walk2",
+    "float",
+    "attack",
+    "shoot"
+  ],
+  "rider_offset": 0.75,
+  "movement_type": "ground",
+  "baby_digimon": [
+    "nyokimon"
+  ]
+}

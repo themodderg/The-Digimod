@@ -1,0 +1,40 @@
+{
+  "profession": "lumberjack",
+  "diet": "seafood",
+  "evolutions": {
+    "thetismon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "50",
+        "xp": [
+          "3:400",
+          "5:100"
+        ],
+        "rank": "super"
+      }
+    }
+},
+  "xps": [
+    3
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.0,
+    "height": 2.0
+  },
+  "default_sp_move": "doctase",
+  "anims": [
+    "idle6",
+    "sit6",
+    "walk2",
+    "fly4",
+    "attack",
+    "shoot6"
+  ],
+  "movement_type": "swimmer",
+  "baby_digimon": [
+    "datirimon",
+    "puyomon"
+  ]
+}
