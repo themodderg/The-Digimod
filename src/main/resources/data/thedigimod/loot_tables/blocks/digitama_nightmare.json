@@ -51,6 +51,16 @@
           "type": "minecraft:item",
           "name": "thedigimod:kiimon",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thedigimod:zurumon",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thedigimod:algomon",
+          "weight": 1
         }
       ],
       "rolls": 1.0

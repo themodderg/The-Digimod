@@ -1,0 +1,37 @@
+{
+  "profession": "lumberjack",
+  "evolutions": {
+    "ajatarmon": {
+            "conditions": {
+                "mood": "Joyful",
+                "max_mistakes": "15",
+                "min_wins": "45",
+                "xp": [
+                    "2:360"
+        ],
+         "rank": "super"
+      }
+    }
+  },
+  "xps": [
+    2
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.25,
+    "height": 2.188
+  },
+  "default_sp_move": "disc_attack",
+  "anims": [
+    "idle",
+    "sit9",
+    "walk10",
+    "float",
+    "attack",
+    "shoot5"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "algomon"
+  ]
+}

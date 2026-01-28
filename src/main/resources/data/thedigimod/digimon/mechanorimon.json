@@ -1,0 +1,50 @@
+{
+  "profession": "miner",
+  "diet": "scrap",
+  "evolutions": {
+    "nanomon": {
+            "conditions": {
+                "mood": "Joyful",
+                "max_mistakes": "3",
+                "min_wins": "30",
+                "xp": [
+                    "5:200"
+                ]
+            }
+    },
+    "gigadramon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "50",
+        "xp": [
+          "7:100",
+          "0:200",
+          "5:200"
+        ],
+        "rank": "super"
+      }
+    }
+},
+  "xps": [
+    5
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 2.375,
+    "height": 2.375
+  },
+  "default_sp_move": "mega_blaster",
+  "anims": [
+    "idle10",
+    "sit16",
+    "walk2",
+    "fly7",
+    "attack8",
+    "shoot5"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "algomon"
+  ]
+}

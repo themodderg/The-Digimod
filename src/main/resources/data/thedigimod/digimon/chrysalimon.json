@@ -1,0 +1,48 @@
+{
+  "profession": "lumberjack",
+  "evolutions": {
+    "infermon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "45",
+        "xp": [
+          "7:200",
+          "5:150"
+        ]
+      }
+    },
+    "alturkabuterimonblue": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "40",
+        "xp": [
+          "2:400"
+        ],
+        "rank": "super"
+      }
+    }
+  },
+  "xps": [
+    7
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.875,
+    "height": 2.563
+  },
+  "default_sp_move": "deadly_sting",
+  "anims": [
+    "idle9",
+    "sit2",
+    "float2",
+    "float2",
+    "attack8",
+    "shoot8"
+  ],
+  "movement_type": "flyer",
+  "baby_digimon": [
+    "algomon"
+  ]
+}

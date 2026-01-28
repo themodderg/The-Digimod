@@ -1,0 +1,76 @@
+{
+  "profession": "farmer",
+  "evolutions": {
+    "algomonchampion": {
+      "conditions": {
+        "mood": "Joyful",
+        "min_wins": "10",
+        "xp": [
+          "7:50",
+          "2:50"
+        ],
+        "rank": "super"
+      }
+    },
+    "gizmonat": {
+      "conditions": {
+        "mood": "Joyful",
+        "min_wins": "10",
+        "xp": [
+          "7:100"
+        ],
+        "rank": "super"
+      }
+    },
+    "raremon": {
+      "conditions": {
+        "mood": "Sad",
+        "rank": "fail"
+      }
+    },
+    "shurimon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "0",
+        "min_wins": "15",
+        "xp": [
+          "2:100"
+        ]
+      }
+    },
+    "pteranomon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "15",
+        "xp": [
+          "5:50",
+          "4:50"
+        ],
+        "rank": "super"
+      }
+    }
+  },
+  "xps": [
+    7,
+    2
+  ],
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.0,
+    "height": 1.625
+  },
+  "default_sp_move": "death_claw",
+  "anims": [
+    "idle",
+    "sit2",
+    "walk7",
+    "float",
+    "attack7",
+    "shoot5"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "algomon"
+  ]
+}

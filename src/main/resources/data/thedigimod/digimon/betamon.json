@@ -1,0 +1,75 @@
+{
+  "profession": "farmer",
+  "evolutions": {
+    "morishellmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "10",
+        "xp": [
+          "2:70",
+          "3:30"
+        ]
+      }
+    },
+    "karatukinumemon": {
+      "conditions": {
+        "mood": "Sad",
+        "rank": "fail"
+      }
+    },
+    "seadramon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "9",
+        "min_wins": "10",
+        "xp": [
+          "3:100"
+        ]
+      }
+    },
+    "frogmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "0",
+        "min_wins": "15",
+        "xp": [
+          "3:50",
+          "2:50"
+        ]
+      }
+    },
+    "coelamon": {
+      "conditions": {
+        "mood": "Happy",
+        "max_mistakes": "10",
+        "min_wins": "7",
+        "xp": [
+          "3:50",
+          "5:50"
+        ]
+      }
+    }
+  },
+  "xps": [
+    3
+  ],
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.0,
+    "height": 1.0
+  },
+  "default_sp_move": "bullet",
+  "anims": [
+    "idle3",
+    "sit17",
+    "walk12",
+    "swim2",
+    "attack7",
+    "shoot"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "datirimon"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "profession": "lumberjack",
+  "diet": "scrap",
+  "xps": [
+    7,
+    5
+  ],
+  "evo_stage": 4,
+  "hitbox": {
+    "width": 3.625,
+    "height": 2.125
+  },
+  "default_sp_move": "mega_blaster",
+  "anims": [
+    "idle5",
+    "sit5",
+    "walk7",
+    "float2",
+    "attack4",
+    "shoot10"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "algomon"
+  ]
+}

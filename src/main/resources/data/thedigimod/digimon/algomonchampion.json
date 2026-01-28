@@ -1,0 +1,38 @@
+{
+  "profession": "farmer",
+  "evolutions": {
+    "algomonultimate": {
+      "conditions": {
+        "mood": "Joyful",
+        "min_wins": "40",
+        "xp": [
+          "7:250",
+          "2:250"
+        ],
+        "rank": "super"
+      }
+    }
+  },
+  "xps": [
+    7,
+    2
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1.75,
+    "height": 2.188
+  },
+  "default_sp_move": "death_claw",
+  "anims": [
+    "idle3",
+    "sit2",
+    "walk8",
+    "float",
+    "attack7",
+    "shoot5"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "algomon"
+  ]
+}

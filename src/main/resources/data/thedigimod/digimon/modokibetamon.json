@@ -1,0 +1,87 @@
+{
+  "profession": "farmer",
+  "evolutions": {
+    "stingmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "min_wins": "10",
+        "xp": [
+          "2:100"
+        ],
+        "rank": "super"
+      }
+    },
+    "veedramon": {
+      "conditions": {
+        "max_mistakes": "5",
+        "xp": [
+          "0:50"
+        ]
+      }
+    },
+    "weedmon": {
+      "conditions": {
+        "mood": "Sad",
+        "rank": "fail"
+      }
+    },
+    "nisedrimogemon": {
+      "conditions": {
+        "mood": "Happy",
+        "xp": [
+          "6:100"
+        ]
+      }
+    },
+    "ogremon": {
+      "conditions": {
+        "min_wins": "10",
+        "xp": [
+          "1:50"
+        ]
+      }
+    },
+    "shellmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "10",
+        "xp": [
+          "3:100"
+        ]
+      }
+    },
+    "seadramon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "9",
+        "min_wins": "10",
+        "xp": [
+          "3:100"
+        ]
+      }
+    }
+  },
+  "xps": [
+    3,
+    2
+  ],
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.0,
+    "height": 1.0
+  },
+  "default_sp_move": "bullet",
+  "anims": [
+    "idle3",
+    "sit17",
+    "walk12",
+    "swim2",
+    "attack7",
+    "shoot"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "botamon"
+  ]
+}

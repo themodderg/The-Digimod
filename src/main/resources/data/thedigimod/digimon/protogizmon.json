@@ -1,0 +1,86 @@
+{
+  "profession": "miner",
+  "evolutions": {
+    "gizmonat": {
+      "conditions": {
+        "mood": "Joyful",
+        "min_wins": "7",
+        "xp": [
+          "7:100"
+        ],
+        "rank": "super"
+      }
+    },
+    "mechanorimon": {
+      "conditions": {
+        "mood": "Meh",
+        "max_mistakes": "5",
+        "min_wins": "15",
+        "xp": [
+          "5:100"
+        ],
+        "rank": "super"
+      }
+    },
+    "raremon": {
+      "conditions": {
+        "mood": "Sad",
+        "rank": "fail"
+      }
+    },
+    "chrysalimon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "10",
+        "xp": [
+          "7:100"
+        ],
+        "rank": "super"
+      }
+    },
+    "algomonchampion": {
+      "conditions": {
+        "mood": "Joyful",
+        "min_wins": "10",
+        "xp": [
+          "7:50",
+          "2:50"
+        ],
+        "rank": "super"
+      }
+    },
+    "golemonps": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "15",
+        "xp": [
+          "5:90",
+          "6:10"
+        ]
+      }
+    }
+  },
+  "xps": [
+    7
+  ],
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.0,
+    "height": 1.7
+  },
+  "default_sp_move": "disc_attack",
+  "anims": [
+    "idle6",
+    "sit13",
+    "walk8",
+    "float2",
+    "attack6",
+    "shoot"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "algomon"
+  ]
+}
