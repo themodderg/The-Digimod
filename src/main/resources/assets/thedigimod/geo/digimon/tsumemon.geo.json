@@ -1,0 +1,91 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.tsumemon",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "entity",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "leg",
+					"parent": "entity",
+					"pivot": [7, 6.26795, -3.5],
+					"cubes": [
+						{"origin": [5, 1.01795, -5.5], "size": [4, 6, 4], "inflate": -0.01, "uv": [32, 35]},
+						{"origin": [6, 0.01795, -4.5], "size": [2, 1, 2], "uv": [28, 36]}
+					]
+				},
+				{
+					"name": "leg5",
+					"parent": "entity",
+					"pivot": [0, 6.26795, -6],
+					"rotation": [0, 90, 0],
+					"cubes": [
+						{"origin": [-2, 1.01795, -8], "size": [4, 6, 4], "inflate": -0.01, "uv": [32, 35]},
+						{"origin": [-1, 0.01795, -7], "size": [2, 1, 2], "uv": [28, 36]}
+					]
+				},
+				{
+					"name": "leg3",
+					"parent": "entity",
+					"pivot": [6, 6.26795, 4.5],
+					"cubes": [
+						{"origin": [4, 1.01795, 2.5], "size": [4, 6, 4], "inflate": -0.01, "uv": [32, 35]},
+						{"origin": [5, 0.01795, 3.5], "size": [2, 1, 2], "uv": [28, 36]}
+					]
+				},
+				{
+					"name": "leg4",
+					"parent": "entity",
+					"pivot": [-7, 6.26795, 4.5],
+					"cubes": [
+						{"origin": [-9, 1.01795, 2.5], "size": [4, 6, 4], "inflate": -0.01, "uv": [32, 35], "mirror": true},
+						{"origin": [-8, 0.01795, 3.5], "size": [2, 1, 2], "uv": [28, 36], "mirror": true}
+					]
+				},
+				{
+					"name": "leg2",
+					"parent": "entity",
+					"pivot": [-7, 6.26795, -3.5],
+					"cubes": [
+						{"origin": [-9, 1.01795, -5.5], "size": [4, 6, 4], "inflate": -0.01, "uv": [32, 35], "mirror": true},
+						{"origin": [-8, 0.01795, -4.5], "size": [2, 1, 2], "uv": [28, 36], "mirror": true}
+					]
+				},
+				{
+					"name": "body",
+					"parent": "entity",
+					"pivot": [0, 4.75, 0],
+					"cubes": [
+						{"origin": [-6, 5, -5], "size": [12, 12, 11], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "antenna",
+					"parent": "body",
+					"pivot": [4, 16.75, 1],
+					"cubes": [
+						{"origin": [3, 15.75, 1], "size": [14, 12, 0], "pivot": [4, 15.75, 0], "rotation": [0, -22.5, 0], "uv": [25, 23]}
+					]
+				},
+				{
+					"name": "antenna2",
+					"parent": "body",
+					"pivot": [-4, 16.75, 1],
+					"cubes": [
+						{"origin": [-17, 15.75, 1], "size": [14, 12, 0], "pivot": [-4, 15.75, 0], "rotation": [0, 22.5, 0], "uv": [25, 23], "mirror": true}
+					]
+				}
+			]
+		}
+	]
+}

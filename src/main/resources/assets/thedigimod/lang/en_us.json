@@ -19,6 +19,7 @@
   "item.thedigimod.bommon" : "Bommon Digitama",
   "item.thedigimod.yuramon" : "Yuramon Digitama",
   "item.thedigimod.algomon" : "Algomon Digitama",
+  "item.thedigimod.kuramon" : "Kuramon Digitama",
 
   "item.thedigimod.vitalbracelet" : "Vital Bracelet",
   "item.thedigimod.digivice" : "Digivice",
@@ -353,6 +354,9 @@
   "entity.thedigimod.lilimon" : "Lilimon",
   "entity.thedigimod.cherrymon" : "Cherrymon",
   "entity.thedigimod.oleamon" : "Oleamon",
+  "entity.thedigimod.kuramon" : "Kuramon",
+  "entity.thedigimod.tsumemon" : "Tsumemon",
+  "entity.thedigimod.keramon" : "Keramon",
   "entity.thedigimod.chrysalimon" : "Chrysalimon",
   "entity.thedigimod.infermon" : "Infermon",
   "entity.thedigimod.piccolomon" : "Piccolomon",
