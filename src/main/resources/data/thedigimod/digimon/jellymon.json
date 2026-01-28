@@ -35,6 +35,16 @@
         ],
         "rank": "super"
       }
+    },
+    "manbomon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "0",
+        "min_wins": "15",
+        "xp": [
+          "3:100"
+        ]
+      }
     }
   },
   "xps": [
