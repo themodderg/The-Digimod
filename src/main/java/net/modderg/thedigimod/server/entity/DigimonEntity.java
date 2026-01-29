@@ -1,5 +1,6 @@
 package net.modderg.thedigimod.server.entity;
 
+import net.modderg.thedigimod.server.tags.ModTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -756,9 +757,18 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
             this.setBoundingBox(this.getBoundingBox().inflate(1.5f));
     }
 
-    public static boolean checkDigimonSpawnRules(EntityType<? extends Animal> p_218105_, LevelAccessor levelAccessor, MobSpawnType p_218107_, BlockPos pos, RandomSource p_218109_) {
-        return TDConfig.CAN_SPAWN_DIGIMON.get();
+    public static boolean checkDigimonSpawnRules(
+        EntityType<? extends Animal> type,
+        LevelAccessor level,
+        MobSpawnType spawnType,
+        BlockPos pos,
+        RandomSource random
+    ) {
+    return TDConfig.CAN_SPAWN_DIGIMON.get()
+        && level.getBlockState(pos.below())
+               .is(ModTags.Blocks.SPAWN_ALLOW_BLOCKS);
     }
+
 
     @Override
     public boolean removeWhenFarAway(double p_27598_) {
@@ -1594,4 +1604,23 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return this.factory;
     }
+
+
+    @Override
+    public boolean checkSpawnRules(
+        LevelAccessor level,
+        MobSpawnType spawnType
+    ) {
+    if (!TDConfig.CAN_SPAWN_DIGIMON.get())
+        return false;
+
+    BlockPos pos = this.blockPosition();
+
+    if (!level.getBlockState(pos.below())
+            .is(ModTags.Blocks.SPAWN_ALLOW_BLOCKS))
+        return false;
+
+    return super.checkSpawnRules(level, spawnType);
+    }
+
 }
