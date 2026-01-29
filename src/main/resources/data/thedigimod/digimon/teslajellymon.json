@@ -25,14 +25,7 @@
     "height": 1.8
   },
   "default_sp_move": "thunderbolt",
-  "anims": [
-    "idle",
-    "sit",
-    "walk",
-    "fly",
-    "attack",
-    "shoot"
-  ],
+  
   "movement_type": "flyer",
   "baby_digimon": [
     "puyomon"
