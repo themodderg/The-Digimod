@@ -37,14 +37,6 @@
     "height": 2.0
   },
   "default_sp_move": "mega_flame",
-  "anims": [
-    "idle3",
-    "sit2",
-    "fly3",
-    "fly2",
-    "attack",
-    "shoot5"
-  ],
   "rider_offset": -0.4,
   "movement_type": "flyer",
   "baby_digimon": [

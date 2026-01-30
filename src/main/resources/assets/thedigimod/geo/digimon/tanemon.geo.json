@@ -20,15 +20,44 @@
 					"parent": "entity",
 					"pivot": [0, 0.94792, 0.2125],
 					"cubes": [
-						{"origin": [-2, 12, -1.5], "size": [4, 6, 4], "inflate": -0.02, "uv": [20, 32]},
-						{"origin": [-8, 18, -4.5], "size": [17, 0, 10], "uv": [0, 22]},
-						{"origin": [9, 9, -4.5], "size": [0, 9, 10], "uv": [0, 22]},
-						{"origin": [-8, 9, -4.5], "size": [0, 9, 10], "uv": [0, 22], "mirror": true},
 						{"origin": [-6, 1, -5], "size": [12, 11, 11], "uv": [0, 0]}
 					]
 				},
 				{
-					"name": "leg",
+					"name": "stem",
+					"parent": "body",
+					"pivot": [-0.125, 12, 0.5],
+					"cubes": [
+						{"origin": [-2, 12, -1.5], "size": [4, 6, 4], "uv": [20, 32]},
+						{"origin": [-8.5, 18.1, -4.5], "size": [17, 0, 10], "uv": [0, 22]}
+					]
+				},
+				{
+					"name": "right_leaf",
+					"parent": "stem",
+					"pivot": [-8.5, 18.1, 0.5],
+					"cubes": [
+						{"origin": [-8.5, 9.1, -4.5], "size": [0, 9, 10], "uv": [0, 22], "mirror": true}
+					]
+				},
+				{
+					"name": "left_leaf",
+					"parent": "stem",
+					"pivot": [8.5, 18.1, 0.5],
+					"cubes": [
+						{"origin": [8.5, 9.1, -4.5], "size": [0, 9, 10], "uv": [0, 22]}
+					]
+				},
+				{
+					"name": "bone",
+					"parent": "body",
+					"pivot": [0, 7, -4],
+					"cubes": [
+						{"origin": [-6, 5, -5], "size": [12, 4, 2], "inflate": 0.01, "uv": [0, 58]}
+					]
+				},
+				{
+					"name": "left_leg",
 					"parent": "entity",
 					"pivot": [5, 1, -4.5],
 					"cubes": [
@@ -36,7 +65,7 @@
 					]
 				},
 				{
-					"name": "leg2",
+					"name": "right_leg",
 					"parent": "entity",
 					"pivot": [-5, 1, -4.5],
 					"cubes": [
@@ -44,7 +73,7 @@
 					]
 				},
 				{
-					"name": "leg3",
+					"name": "right_leg2",
 					"parent": "entity",
 					"pivot": [-5, 1, 4.5],
 					"cubes": [
@@ -52,7 +81,7 @@
 					]
 				},
 				{
-					"name": "leg4",
+					"name": "left_leg2",
 					"parent": "entity",
 					"pivot": [5, 1, 4.5],
 					"cubes": [

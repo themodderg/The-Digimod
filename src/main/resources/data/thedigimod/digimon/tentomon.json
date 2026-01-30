@@ -47,14 +47,6 @@
     "height": 1.5
   },
   "default_sp_move": "petit_thunder",
-  "anims": [
-    "idle10",
-    "sit3",
-    "walk7",
-    "fly",
-    "attack11",
-    "shoot8"
-  ],
   "movement_type": "ground",
   "baby_digimon": [
     "bubbmon"

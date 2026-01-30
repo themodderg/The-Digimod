@@ -21,14 +21,6 @@
     "height": 1.0
   },
   "default_sp_move": "bullet",
-  "anims": [
-    "idle",
-    "sit2",
-    "walk",
-    "float",
-    "attack",
-    "shoot"
-  ],
   "movement_type": "ground",
   "baby_digimon": [
     "yuramon"
