@@ -9,17 +9,7 @@
     "minecraft:cold_ocean",
     "minecraft:deep_cold_ocean",
     "minecraft:frozen_ocean",
-    "minecraft:deep_frozen_ocean",
-    "blue_skies:peeking_ocean",
-    "blue_skies:deep_peeking_ocean",
-    "regions_unexplored:hyacinth_deeps",
-    "regions_unexplored:volcanic_island",
-    "wythers:deep_icy_ocean",
-    "wythers:icy_ocean",
-    "wythers:tropical_beach",
-    "wythers:tropical_island",
-    "wythers:warm_stony_shore",
-    "byg:lush_stacks"
+    "minecraft:deep_frozen_ocean"
   ],
   "weight": 5,
   "minCount": 1,

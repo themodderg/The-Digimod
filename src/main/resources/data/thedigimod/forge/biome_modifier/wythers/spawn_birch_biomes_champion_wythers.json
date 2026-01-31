@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "wythers"
+    }
+  ],
+  "type": "thedigimod:add_tag_spawns",
+  "biomes": [
+    "wythers:lantern_river",
+    "wythers:mushroom_island",
+    "wythers:snowy_thermal_taiga"
+  ],
+  "weight": 10,
+  "minCount": 1,
+  "maxCount": 6,
+  "entity_tag": "thedigimod:spawns/champions/birch_biomes"
+}
