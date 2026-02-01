@@ -1,6 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": "#thedigimod:extra_forests",
+  "biome_tag": "thedigimod:extra_forests",
   "weight": 10,
   "minCount": 1,
   "maxCount": 6,

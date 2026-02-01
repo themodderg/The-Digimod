@@ -1,6 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": "#thedigimod:insects",
+  "biome_tag": "thedigimod:insects",
   "weight": 10,
   "minCount": 1,
   "maxCount": 6,

@@ -4,27 +4,6 @@
     "minecraft:desert",
     "minecraft:badlands",
     "minecraft:eroded_badlands",
-    "minecraft:wooded_badlands",
-    "mysticsbiomes:lush_oasis",
-    "terralith:ashen_savanna",
-    "terralith:red_oasis",
-    "terralith:warped_mesa",
-    "terralith:white_mesa",
-    "terralith:ancient_sands",
-    "terralith:desert_canyon",
-    "terralith:cave/desert_caves",
-    "terralith:desert_oasis",
-    "terralith:desert_spires",
-    "terralith:lush_desert",
-    "terralith:red_oasis",
-    "terralith:sandstone_valley",
-    "wythers:danakil_desert",
-    "wythers:badlands_desert",
-    "wythers:desert_island",
-    "wythers:kwongan_heath",
-    "wythers:outback_desert",
-    "wythers:red_desert",
-    "wythers:sandy_jungle",
-    "yungscavebiomes:lost_caves"
+    "minecraft:wooded_badlands"
   ]
 }

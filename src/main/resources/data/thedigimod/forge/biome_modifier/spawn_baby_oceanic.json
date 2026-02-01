@@ -1,6 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": "#thedigimod:baby_oceanic",
+  "biome_tag": "thedigimod:baby_oceanic",
   "weight": 15,
   "minCount": 2,
   "maxCount": 10,

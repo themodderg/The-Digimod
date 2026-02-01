@@ -1,6 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": "#thedigimod:birches",
+  "biome_tag": "thedigimod:birches",
   "weight": 16,
   "minCount": 1,
   "maxCount": 8,

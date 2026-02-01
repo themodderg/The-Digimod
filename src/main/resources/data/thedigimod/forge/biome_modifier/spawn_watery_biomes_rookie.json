@@ -1,6 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": "#thedigimod:watery",
+  "biome_tag": "thedigimod:watery",
   "weight": 16,
   "minCount": 1,
   "maxCount": 8,

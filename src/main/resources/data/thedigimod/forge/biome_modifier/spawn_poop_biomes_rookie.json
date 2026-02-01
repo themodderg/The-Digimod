@@ -1,6 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": "#thedigimod:poop_biomes",
+  "biome_tag": "thedigimod:poop_biomes",
   "weight": 16,
   "minCount": 1,
   "maxCount": 8,

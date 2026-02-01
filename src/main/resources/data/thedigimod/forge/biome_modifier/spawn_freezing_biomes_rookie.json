@@ -1,6 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": "#thedigimod:freezing",
+  "biome_tag": "thedigimod:freezing",
   "weight": 16,
   "minCount": 1,
   "maxCount": 8,
