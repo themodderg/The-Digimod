@@ -1,15 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": [
-    "minecraft:forest",
-    "minecraft:birch_forest",
-    "minecraft:meadow",
-    "minecraft:sunflower_plains",
-    "minecraft:windswept_forest",
-    "minecraft:old_growth_birch_forest",
-    "minecraft:plains",
-    "minecraft:flower_forest"
-  ],
+  "biomes": "#thedigimod:baby_biomes",
   "weight": 15,
   "minCount": 2,
   "maxCount": 10,

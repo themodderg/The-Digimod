@@ -1,11 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": [
-    "minecraft:desert",
-    "minecraft:badlands",
-    "minecraft:eroded_badlands",
-    "minecraft:wooded_badlands"
-  ],
+  "biomes": "#thedigimod:desertic",
   "weight": 10,
   "minCount": 1,
   "maxCount": 6,

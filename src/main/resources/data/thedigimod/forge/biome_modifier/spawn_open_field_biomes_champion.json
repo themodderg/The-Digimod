@@ -1,12 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": [
-    "minecraft:plains",
-    "minecraft:sunflower_plains",
-    "minecraft:savanna",
-    "minecraft:savanna_plateau",
-    "minecraft:windswept_savanna"
-  ],
+  "biomes": "#thedigimod:open_field",
   "weight": 10,
   "minCount": 1,
   "maxCount": 6,

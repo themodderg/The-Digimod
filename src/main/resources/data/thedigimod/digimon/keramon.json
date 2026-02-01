@@ -16,18 +16,6 @@
         "mood": "Sad"
       }
     },
-        "xvmonblack": {
-            "conditions": {
-                "mood": "Joyful",
-                "max_mistakes": "0",
-                "min_wins": "15",
-                "xp": [
-                    "0:50",
-                    "7:50"
-                ],
-                "rank": "super"
-            }
-        },
     "algomonchampion": {
       "conditions": {
         "mood": "Joyful",

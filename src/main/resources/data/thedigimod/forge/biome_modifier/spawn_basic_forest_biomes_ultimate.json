@@ -1,10 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": [
-    "minecraft:flower_forest",
-    "minecraft:forest",
-    "minecraft:windswept_forest"
-  ],
+  "biomes": "#thedigimod:basic_forest",
   "weight": 5,
   "minCount": 1,
   "maxCount": 4,

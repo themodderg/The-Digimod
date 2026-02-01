@@ -1,14 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": [
-    "minecraft:river",
-    "minecraft:frozen_river",
-    "minecraft:beach",
-    "minecraft:snowy_beach",
-    "minecraft:stony_shore",
-    "minecraft:swamp",
-    "minecraft:mangrove_swamp"
-  ],
+  "biomes": "#thedigimod:watery",
   "weight": 5,
   "minCount": 1,
   "maxCount": 4,

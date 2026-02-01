@@ -1,13 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": [
-    "minecraft:taiga",
-    "minecraft:old_growth_spruce_taiga",
-    "minecraft:old_growth_pine_taiga",
-    "minecraft:snowy_taiga",
-    "minecraft:grove",
-    "minecraft:dark_forest"
-  ],
+  "biomes": "#thedigimod:extra_forests",
   "weight": 10,
   "minCount": 1,
   "maxCount": 6,

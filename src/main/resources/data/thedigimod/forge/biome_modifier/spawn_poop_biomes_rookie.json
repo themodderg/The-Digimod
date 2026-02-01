@@ -1,11 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": [
-    "minecraft:swamp",
-    "minecraft:mangrove_swamp",
-    "minecraft:forest",
-    "minecraft:dark_forest"
-  ],
+  "biomes": "#thedigimod:poop_biomes",
   "weight": 16,
   "minCount": 1,
   "maxCount": 8,

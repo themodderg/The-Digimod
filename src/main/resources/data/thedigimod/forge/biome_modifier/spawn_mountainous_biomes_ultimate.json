@@ -1,18 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": [
-    "minecraft:badlands",
-    "minecraft:eroded_badlands",
-    "minecraft:wooded_badlands",
-    "minecraft:cherry_grove",
-    "minecraft:grove",
-    "minecraft:snowy_slopes",
-    "minecraft:windswept_gravelly_hills",
-    "minecraft:windswept_hills",
-    "minecraft:frozen_peaks",
-    "minecraft:jagged_peaks",
-    "minecraft:stony_peaks"
-  ],
+  "biomes": "#thedigimod:mountainous",
   "weight": 5,
   "minCount": 1,
   "maxCount": 4,

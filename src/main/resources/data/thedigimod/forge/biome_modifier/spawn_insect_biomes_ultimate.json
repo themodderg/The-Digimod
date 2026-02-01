@@ -1,14 +1,6 @@
 {
   "type": "thedigimod:add_tag_spawns",
-  "biomes": [
-    "minecraft:jungle",
-    "minecraft:flower_forest",
-    "minecraft:sparse_jungle",
-    "minecraft:bamboo_jungle",
-    "minecraft:cherry_grove",
-    "minecraft:meadow",
-    "minecraft:forest"
-  ],
+  "biomes": "#thedigimod:insects",
   "weight": 5,
   "minCount": 1,
   "maxCount": 4,
