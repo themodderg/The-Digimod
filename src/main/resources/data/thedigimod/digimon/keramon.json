@@ -1,0 +1,64 @@
+{
+  "evolutions": {
+    "chrysalimon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "10",
+        "xp": [
+          "7:100"
+        ],
+        "rank": "super"
+      }
+    },
+    "raremon": {
+      "conditions": {
+        "mood": "Sad"
+      }
+    },
+        "xvmonblack": {
+            "conditions": {
+                "mood": "Joyful",
+                "max_mistakes": "0",
+                "min_wins": "15",
+                "xp": [
+                    "0:50",
+                    "7:50"
+                ],
+                "rank": "super"
+            }
+        },
+    "algomonchampion": {
+      "conditions": {
+        "mood": "Joyful",
+        "min_wins": "10",
+        "xp": [
+          "7:50",
+          "2:50"
+        ],
+        "rank": "super"
+      }
+    }
+  },
+  "xps": [
+    7
+  ],
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.25,
+    "height": 1.875
+  },
+  "default_sp_move": "petit_thunder",
+  "anims": [
+    "idle3",
+    "sit7",
+    "walk9",
+    "float2",
+    "attack",
+    "shoot5"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "kuramon"
+  ]
+}
