@@ -9,6 +9,20 @@
     "minecraft:cold_ocean",
     "minecraft:deep_cold_ocean",
     "minecraft:frozen_ocean",
-    "minecraft:deep_frozen_ocean"  
+    "minecraft:deep_frozen_ocean",
+
+    { "id": "blue_skies:peeking_ocean", "required": false },
+    { "id": "blue_skies:deep_peeking_ocean", "required": false },
+
+    { "id": "byg:lush_stacks", "required": false },
+
+    { "id": "regions_unexplored:hyacinth_deeps", "required": false },
+    { "id": "regions_unexplored:volcanic_island", "required": false },
+    
+    { "id": "wythers:deep_icy_ocean", "required": false },
+    { "id": "wythers:icy_ocean", "required": false },
+    { "id": "wythers:tropical_beach", "required": false },
+    { "id": "wythers:tropical_island", "required": false },
+    { "id": "wythers:warm_stony_shore", "required": false }
   ]
 }

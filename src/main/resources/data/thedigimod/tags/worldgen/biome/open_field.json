@@ -5,6 +5,39 @@
     "minecraft:sunflower_plains",
     "minecraft:savanna",
     "minecraft:savanna_plateau",
-    "minecraft:windswept_savanna"
+    "minecraft:windswept_savanna",
+
+    { "id": "blue_skies:searing_grasslands", "required": false },
+
+    { "id": "terralith:brushland", "required": false },
+    { "id": "terralith:steppe", "required": false },
+    { "id": "terralith:valley_clearing", "required": false },
+    { "id": "terralith:arid_highlands", "required": false },
+    { "id": "terralith:ashen_savanna", "required": false },
+    { "id": "terralith:desert_oasis", "required": false },
+    { "id": "terralith:fractured_savanna", "required": false },
+    { "id": "terralith:hot_shrubland", "required": false },
+    { "id": "terralith:red_oasis", "required": false },
+    { "id": "terralith:savanna_badlands", "required": false },
+    { "id": "terralith:savanna_slopes", "required": false },
+    { "id": "terralith:shrubland", "required": false },
+
+    { "id": "traverse:flatlands", "required": false },
+    { "id": "traverse:desert_shrubland", "required": false },
+
+    { "id": "twilightforest:clearing", "required": false },
+    { "id": "twilightforest:oak_savannah", "required": false },
+    
+    { "id": "wythers:berry_bog", "required": false },
+    { "id": "wythers:cool_forest_edge", "required": false },
+    { "id": "wythers:dry_tropical_grassland", "required": false },
+    { "id": "wythers:forest_edge", "required": false },
+    { "id": "wythers:spring_flower_fields", "required": false },
+    { "id": "wythers:subtropical_forest_edge", "required": false },
+    { "id": "wythers:tropical_grassland", "required": false },
+    { "id": "wythers:ayers_rock", "required": false },
+    { "id": "wythers:granite_canyon", "required": false },
+    { "id": "wythers:tropical_forest_canyon", "required": false },
+    { "id": "wythers:tropical_forest", "required": false }
   ]
 }

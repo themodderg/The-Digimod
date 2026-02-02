@@ -3,6 +3,68 @@
   "values": [
     "minecraft:flower_forest",
     "minecraft:forest",
-    "minecraft:windswept_forest"  
+    "minecraft:windswept_forest",
+
+    { "id": "blue_skies:brisk_meadow", "required": false },
+    { "id": "blue_skies:crescent_orchard", "required": false },
+
+    { "id": "byg:amaranth_fields", "required": false },
+    { "id": "byg:allium_fields", "required": false },
+    { "id": "byg:rose_fields", "required": false },
+    { "id": "byg:skyris_vale", "required": false },
+    { "id": "byg:cherry_blossom_forest", "required": false },
+    { "id": "byg:orchard", "required": false },
+
+    { "id": "mysticsbiomes:lavender_meadow", "required": false },
+    { "id": "mysticsbiomes:strawberry_fields", "required": false },
+
+    { "id": "promenade:blush_sakura_grove", "required": false },
+    { "id": "promenade:cotton_sakura_grove", "required": false },
+
+    { "id": "regions_unexplored:clover_fields", "required": false },
+    { "id": "regions_unexplored:eucalyptus_forest", "required": false },
+    { "id": "regions_unexplored:flower_fields", "required": false },
+    { "id": "regions_unexplored:fungal_fen", "required": false },
+    { "id": "regions_unexplored:highland_fields", "required": false },
+    { "id": "regions_unexplored:magnolia_woodland", "required": false },
+    { "id": "regions_unexplored:maple_forest", "required": false },
+    { "id": "regions_unexplored:mauve_hills", "required": false },
+    { "id": "regions_unexplored:orchard", "required": false },
+    { "id": "regions_unexplored:poppy_fields", "required": false },
+    { "id": "regions_unexplored:rocky_meadow", "required": false },
+    { "id": "regions_unexplored:temperate_grove", "required": false },
+
+    { "id": "terralith:blooming_plateau", "required": false },
+    { "id": "terralith:blooming_valley", "required": false },
+    { "id": "terralith:lavender_forest", "required": false },
+    { "id": "terralith:lavender_valley", "required": false },
+    { "id": "terralith:sakura_grove", "required": false },
+    { "id": "terralith:sakura_valley", "required": false },
+    { "id": "terralith:alpha_islands", "required": false },
+    { "id": "terralith:alpha_islands_winter", "required": false },
+    { "id": "terralith:forested_highlands", "required": false },
+    { "id": "terralith:mirage_isles", "required": false },
+    { "id": "terralith:temperate_highlands", "required": false },
+
+    { "id": "terrestria:sakura_forest", "required": false },
+
+    { "id": "traverse:woodlands", "required": false },
+
+    { "id": "twilightforest:forest", "required": false },
+
+    { "id": "wythers:autumnal_flower_forest", "required": false },
+    { "id": "wythers:flowering_pantanal", "required": false },
+    { "id": "wythers:jacaranda_savanna", "required": false },
+    { "id": "wythers:lapacho_plains", "required": false },
+    { "id": "wythers:sakura_forest", "required": false },
+    { "id": "wythers:spring_flower_fields", "required": false },
+    { "id": "wythers:spring_flower_forest", "required": false },
+    { "id": "wythers:dry_tropical_forest", "required": false },
+    { "id": "wythers:birch_taiga", "required": false },
+    { "id": "wythers:boreal_forest_red", "required": false },
+    { "id": "wythers:boreal_forest_yellow", "required": false },
+    { "id": "wythers:subtropical_forest", "required": false },
+    { "id": "wythers:tangled_forest", "required": false },
+    { "id": "wythers:tropical_forest", "required": false }
   ]
 }

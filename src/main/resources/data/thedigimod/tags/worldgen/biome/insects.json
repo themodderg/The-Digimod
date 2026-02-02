@@ -7,6 +7,46 @@
     "minecraft:bamboo_jungle",
     "minecraft:cherry_grove",
     "minecraft:meadow",
-    "minecraft:forest" 
+    "minecraft:forest",
+
+    { "id": "blue_skies:calming_skies", "required": false },
+
+    { "id": "mysticsbiomes:bamboo_blossom_forest", "required": false },
+    { "id": "mysticsbiomes:tropics", "required": false },
+
+    { "id": "regions_unexplored:bamboo_forest", "required": false },
+    { "id": "regions_unexplored:sparse_rainforest", "required": false },
+    { "id": "regions_unexplored:sparse_redwoods", "required": false },
+
+    { "id": "terralith:cave/underground_jungle", "required": false },
+
+    { "id": "tropicraft:bamboo_rainforest", "required": false },
+    { "id": "tropicraft:osa_rainforest", "required": false },
+    { "id": "tropicraft:rainforest", "required": false },
+    { "id": "tropicraft:tropical_peaks", "required": false },
+
+    { "id": "twilightforest:firefly_forest", "required": false },
+    
+    { "id": "wythers:bamboo_jungle_canyon", "required": false },
+    { "id": "wythers:bamboo_jungle_highlands", "required": false },
+    { "id": "wythers:bamboo_jungle_swamp", "required": false },
+    { "id": "wythers:bamboo_swamp", "required": false },
+    { "id": "wythers:jade_highlands", "required": false },
+    { "id": "wythers:sakura_forest", "required": false },
+    { "id": "wythers:sandy_jungle", "required": false },
+    { "id": "wythers:sparse_bamboo_jungle", "required": false },
+    { "id": "wythers:dripleaf_swamp", "required": false },
+    { "id": "wythers:eucalyptus_deanei_forest", "required": false },
+    { "id": "wythers:highland_tropical_rainforest", "required": false },
+    { "id": "wythers:humid_tropical_grassland", "required": false },
+    { "id": "wythers:jungle_canyon", "required": false },
+    { "id": "wythers:subtropical_forest", "required": false },
+    { "id": "wythers:subtropical_forest_edge", "required": false },
+    { "id": "wythers:subtropical_grassland", "required": false },
+    { "id": "wythers:tropical_forest", "required": false },
+    { "id": "wythers:tropical_forest_canyon", "required": false },
+    { "id": "wythers:tropical_grassland", "required": false },
+    { "id": "wythers:tropical_island", "required": false },
+    { "id": "wythers:tropical_rainforest", "required": false }
   ]
 }
