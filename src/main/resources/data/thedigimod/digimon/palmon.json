@@ -41,6 +41,17 @@
           "8:100"
         ]
       }
+    },
+    "ponchomon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "0",
+        "min_wins": "15",
+        "xp": [
+          "2:70",
+          "7:30"
+        ]
+      }
     }
   },
   "xps": [
