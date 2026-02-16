@@ -1,0 +1,28 @@
+{
+  "diet": "scrap",
+  "xps": [
+    5,
+    4,
+    0
+  ],
+  "evo_stage": 4,
+  "hitbox": {
+    "width": 4.75,
+    "height": 2.625
+  },
+  "default_sp_move": "giga_destroyer",
+  "anims": [
+    "idle4",
+    "sit10",
+    "walk8",
+    "fly4",
+    "attack10",
+    "shoot8"
+  ],
+  "rider_offset": -0.6,
+  "movement_type": "flyer",
+  "baby_digimon": [
+    "nyokimon",
+    "bommon"
+  ]
+}

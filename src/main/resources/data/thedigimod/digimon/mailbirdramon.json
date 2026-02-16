@@ -8,6 +8,19 @@
         "max_mistakes": "5",
         "min_wins": "40",
         "xp": [
+         "5:60",
+         "4:250",
+         "1:90"
+        ],
+        "rank": "super"
+      }
+    },
+    "cargodramon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "40",
+        "xp": [
          "5:250",
          "4:250"
         ],
