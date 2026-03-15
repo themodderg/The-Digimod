@@ -101,7 +101,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     public MoodManager moodManager = new MoodManager(this);
 
-    public ParticleManager particleManager = new ParticleManager();
+    public ParticleManager particleManager = new ParticleManager(this);
 
     public DigimonJsonDataManager jsonManager = new DigimonJsonDataManager();
 
@@ -667,7 +667,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
             saveGainedXp(id);
             if(level().isClientSide())
                 particleManager.eatData(
-                        new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(TDItemsAdmin.adminmMap.get(DigiviceScreenStats.getXpItem(id)).get())), this);
+                        new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(TDItemsAdmin.adminmMap.get(DigiviceScreenStats.getXpItem(id)).get())));
             else
                 PacketInit.sendToAll(new SToCSGainXpPacket(this.getId(), id));
         }
@@ -708,7 +708,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public void eatItemAnim(Item item){
-        particleManager.spawnItemParticles(new ItemStack(item), 16, this);
+        this.particleManager.spawnItemParticles(new ItemStack(item), 16);
 
         this.playSound(item.getEatingSound(), 0.20F, 1.0F);
 
@@ -1154,35 +1154,35 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     public void checkChangeStats() {
         if (attack != this.getAttackStat()) {
-            particleManager.spawnStatUpParticles(DigitalParticles.ATTACK_UP, 1, this);
+            particleManager.spawnStatUpParticles(DigitalParticles.ATTACK_UP, 1);
             attack = this.getAttackStat();
         }
         if (defence != this.getDefenceStat()) {
-            particleManager.spawnStatUpParticles(DigitalParticles.DEFENCE_UP, 1, this);
+            particleManager.spawnStatUpParticles(DigitalParticles.DEFENCE_UP, 1);
             defence = this.getDefenceStat();
         }
         if (spattack != this.getSpAttackStat()) {
-            particleManager.spawnStatUpParticles(DigitalParticles.SPATTACK_UP, 1, this);
+            particleManager.spawnStatUpParticles(DigitalParticles.SPATTACK_UP, 1);
             spattack = this.getSpAttackStat();
         }
         if (spdefence != this.getSpDefenceStat()) {
-            particleManager.spawnStatUpParticles(DigitalParticles.SPDEFENCE_UP, 1, this);
+            particleManager.spawnStatUpParticles(DigitalParticles.SPDEFENCE_UP, 1);
             spdefence = this.getSpDefenceStat();
         }
         if (battles != this.getBattlesStat()) {
-            particleManager.spawnStatUpParticles(DigitalParticles.BATTLES_UP, 1, this);
+            particleManager.spawnStatUpParticles(DigitalParticles.BATTLES_UP, 1);
             battles = this.getBattlesStat();
         }
         if (health != this.getHealthStat()) {
-            particleManager.spawnStatUpParticles(DigitalParticles.HEALTH_UP, 1, this);
+            particleManager.spawnStatUpParticles(DigitalParticles.HEALTH_UP, 1);
             health = this.getHealthStat();
         }
         if (mistakes != this.getCareMistakesStat()) {
-            particleManager.spawnBubbleParticle(DigitalParticles.MISTAKE_BUBBLE, this);
+            particleManager.spawnBubbleParticle(DigitalParticles.MISTAKE_BUBBLE);
             mistakes = this.getCareMistakesStat();
         }
         if (lifes != this.getLives()) {
-            particleManager.spawnStatUpParticles(DigitalParticles.LIFE_PARTICLE, 7, this);
+            particleManager.spawnStatUpParticles(DigitalParticles.LIFE_PARTICLE, 7);
             lifes = this.getLives();
         }
     }
@@ -1225,18 +1225,21 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
         if (evoCount-- > 0) {
             if(evoCount < 5)
-                particleManager.finishEvoParticles(this);
-            particleManager.spawnEvoParticles(this);
+                this.particleManager.finishEvoParticles();
+            this.particleManager.spawnEvoParticles();
         }
 
-        if (this.moodManager.getMoodPoints() < 100 && this.isTame() && random.nextInt(0, 150) == 1)
-            particleManager.spawnBubbleParticle(DigitalParticles.MEAT_BUBBLE, this);
 
         if(this.isAggressive() && !(this.getTarget() instanceof AbstractTrainingGood) && ticksToShootAnim-- < 0) resetAttackGoals();
 
         if (this.isTame()){
+
+            if (this.moodManager.getMoodPoints() < 100  && random.nextInt(0, 150) == 1)
+                this.particleManager.spawnBubbleParticle(DigitalParticles.MEAT_BUBBLE);
+
             if(this.random.nextInt(200) == 2)
                 moodManager.spawnMoodParticle();
+
             if(this.isBaby1() && ((level().isClientSide() && !this.isInSittingPose()) || (!level().isClientSide() && !this.isOrderedToSit())) && baby1Evolve-- <= 0)
                 this.gainSpecificXp(0);
         }

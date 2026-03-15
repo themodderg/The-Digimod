@@ -26,6 +26,8 @@ public class DigitalParticles {
             PARTICLE_TYPES.register( "happy_bubble", () -> new SimpleParticleType(true));
     public static final RegistryObject<SimpleParticleType> JOYFUL_BUBBLE =
             PARTICLE_TYPES.register( "joyful_bubble", () -> new SimpleParticleType(true));
+    public static final RegistryObject<SimpleParticleType> POOP_BUBBLE =
+            PARTICLE_TYPES.register( "poop_bubble", () -> new SimpleParticleType(true));
 
     public static final RegistryObject<SimpleParticleType> ATTACK_UP =
             PARTICLE_TYPES.register( "attack_up", () -> new SimpleParticleType(true));

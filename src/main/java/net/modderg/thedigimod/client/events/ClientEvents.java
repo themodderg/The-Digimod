@@ -73,6 +73,7 @@ public class ClientEvents {
             Minecraft.getInstance().particleEngine.register(DigitalParticles.MEH_BUBBLE.get(), BubbleParticle.Provider::new);
             Minecraft.getInstance().particleEngine.register(DigitalParticles.HAPPY_BUBBLE.get(), BubbleParticle.Provider::new);
             Minecraft.getInstance().particleEngine.register(DigitalParticles.JOYFUL_BUBBLE.get(), BubbleParticle.Provider::new);
+            Minecraft.getInstance().particleEngine.register(DigitalParticles.POOP_BUBBLE.get(), BubbleParticle.Provider::new);
 
             Minecraft.getInstance().particleEngine.register(DigitalParticles.ATTACK_UP.get(), RegularDigitalParticle.Provider::new);
             Minecraft.getInstance().particleEngine.register(DigitalParticles.DEFENCE_UP.get(), RegularDigitalParticle.Provider::new);

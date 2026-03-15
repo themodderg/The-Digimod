@@ -17,9 +17,15 @@ import java.util.Random;
 
 public class ParticleManager {
 
+    private final DigimonEntity digimon;
+
+    public ParticleManager(DigimonEntity d){
+        digimon = d;
+    }
+
     private Random random = new Random();
 
-    public void spawnStatUpParticles(RegistryObject<SimpleParticleType> particle, int multiplier, Entity digimon) {
+    public void spawnStatUpParticles(RegistryObject<SimpleParticleType> particle, int multiplier) {
         for(int y = multiplier; y > 0; --y) {
             for(int i = 0; i < 7; ++i) {
                 double d0 = random.nextGaussian() * 0.02D;
@@ -30,7 +36,7 @@ public class ParticleManager {
         }
     }
 
-    public void eatData(ParticleOptions particle,  Entity digimon) {
+    public void eatData(ParticleOptions particle) {
         for(int i = 0; i < 360; i++) {
             if (random.nextInt(0, 20) == 5) {
                 digimon.level().addParticle(particle,
@@ -40,7 +46,7 @@ public class ParticleManager {
         }
     }
 
-    public void spawnEvoParticles(DigimonEntity digimon) {
+    public void spawnEvoParticles() {
         for(int i = 0; i < 360; i++) {
             if(random.nextInt(0,20) == 5) {
                 digimon.level().addParticle(DigitalParticles.EVO_PARTICLES.get(),
@@ -69,7 +75,7 @@ public class ParticleManager {
         }
     }
 
-    public void finishEvoParticles(DigimonEntity digimon){
+    public void finishEvoParticles(){
 
         ParticleOptions particle = DigitalParticles.EVO_PARTICLES.get();
         double multiplier = 0.2d;
@@ -102,7 +108,7 @@ public class ParticleManager {
         }
     }
 
-    public void spawnBubbleParticle(RegistryObject<SimpleParticleType> particle, Entity digimon) {
+    public void spawnBubbleParticle(RegistryObject<SimpleParticleType> particle) {
         for(int i = 0; i < 360; i++) {
             if(random.nextInt(0,100) == 1){
                 digimon.level().addParticle(particle.get(),
@@ -113,7 +119,7 @@ public class ParticleManager {
         }
     }
 
-    public void spawnItemParticles(ItemStack p_21061_, int p_21062_, Entity digimon) {
+    public void spawnItemParticles(ItemStack p_21061_, int p_21062_) {
         for(int i = 0; i < p_21062_; ++i) {
             Vec3 vec3 = new Vec3(((double)random.nextFloat() - 0.5D) * 0.1D, Math.random() * 0.1D + 0.1D, 0.0D);
             vec3 = vec3.xRot(-digimon.getXRot() * ((float)Math.PI / 180F));
