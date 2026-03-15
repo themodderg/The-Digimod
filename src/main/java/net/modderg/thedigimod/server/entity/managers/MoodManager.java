@@ -77,29 +77,30 @@ public class MoodManager {
     }
 
     public int getMoodColor(String mood) {
-        if (mood.equals("Joyful")) return 16761177;
-        if (mood.equals("Happy")) return 16777088;
-        if (mood.equals("Meh")) return 16646143;
-        if (mood.equals("Sad")) return 10262007;
-        return 6579711;
+        return switch (mood) {
+            case "Joyful" -> 16761177;
+            case "Happy" -> 16777088;
+            case "Meh" -> 16646143;
+            case "Sad" -> 10262007;
+            default -> 6579711;
+        };
     }
 
     public void spawnMoodParticle(){
-        switch (getMood()) {
-            case "Joyful":
-                digimon.particleManager.spawnBubbleParticle(DigitalParticles.JOYFUL_BUBBLE, digimon);
-                break;
-            case "Happy":
-                digimon.particleManager.spawnBubbleParticle(DigitalParticles.HAPPY_BUBBLE, digimon);
-                break;
-            case "Meh":
-                digimon.particleManager.spawnBubbleParticle(DigitalParticles.MEH_BUBBLE, digimon);
-                break;
-            case "Sad":
-                digimon.particleManager.spawnBubbleParticle(DigitalParticles.SAD_BUBBLE, digimon);
-                break;
-            case "Depressed":
-                digimon.particleManager.spawnBubbleParticle(DigitalParticles.MISTAKE_BUBBLE, digimon);
+
+        if (digimon.getDirtyCounter() > 0 && this.digimon.getRandom().nextBoolean()){
+            digimon.particleManager.spawnBubbleParticle(DigitalParticles.POOP_BUBBLE);
+            return;
         }
+
+        digimon.particleManager.spawnBubbleParticle(
+                switch (getMood()) {
+                    case "Joyful" -> DigitalParticles.JOYFUL_BUBBLE;
+                    case "Happy" -> DigitalParticles.HAPPY_BUBBLE;
+                    case "Meh" -> DigitalParticles.MEH_BUBBLE;
+                    case "Sad" -> DigitalParticles.SAD_BUBBLE;
+                    default -> DigitalParticles.MISTAKE_BUBBLE;
+                }
+        );
     }
 }
