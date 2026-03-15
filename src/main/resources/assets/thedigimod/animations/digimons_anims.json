@@ -1730,7 +1730,7 @@
 				},
 				"body": {
 					"rotation": ["-math.cos(-40+query.anim_time*720)*0.5", 0, 0],
-					"position": [0, "math.abs(math.sin(q.life_time * 360,)*0.5)", 0]
+					"position": [0, "math.abs(math.sin(query.life_time * 360,)*0.5)", 0]
 				},
 				"arm2": {
 					"rotation": [0, -45, "-math.cos(-80+query.anim_time*720)*2.5"]
@@ -1856,7 +1856,7 @@
 			"bones": {
 				"body": {
 					"rotation": ["17.5+math.cos(-40+query.anim_time*480)*1", 0, "0-math.cos(query.anim_time*240)*2.5"],
-					"position": [0, "math.abs(math.sin(q.life_time * 240,)*1)", 0]
+					"position": [0, "math.abs(math.sin(query.life_time * 240,)*1)", 0]
 				},
 				"arm": {
 					"rotation": [0, "-math.cos(-40+query.anim_time*240)*12.5", "math.cos(-80+query.anim_time*240)*7.5"],

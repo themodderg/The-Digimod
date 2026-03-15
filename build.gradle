@@ -135,6 +135,7 @@ repositories {
 
 dependencies {
     implementation fg.deobf("curse.maven:Xaeros-263420:4812568")
+    implementation fg.deobf("curse.maven:jei-238222:7391695")
 }
 
 jar.finalizedBy('reobfJar')

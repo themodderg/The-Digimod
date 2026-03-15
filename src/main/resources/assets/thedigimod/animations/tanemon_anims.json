@@ -7,10 +7,10 @@
 			"bones": {
 				"body": {
 					"rotation": {
-						"vector": [0, 0, "4*(math.sin(q.anim_time*180*1))*2"]
+						"vector": [0, 0, "4*(math.sin(query.anim_time*180*1))*2"]
 					},
 					"position": {
-						"vector": [0, "0.5*(math.sin(q.anim_time*180*2))*2", 0]
+						"vector": [0, "0.5*(math.sin(query.anim_time*180*2))*2", 0]
 					}
 				},
 				"bone": {
@@ -20,17 +20,17 @@
 				},
 				"stem": {
 					"rotation": {
-						"vector": [0, 0, "4*(math.sin(q.anim_time*180*1-50))*2"]
+						"vector": [0, 0, "4*(math.sin(query.anim_time*180*1-50))*2"]
 					}
 				},
 				"right_leaf": {
 					"rotation": {
-						"vector": [0, 0, "8*(math.sin(q.anim_time*180*1))*2"]
+						"vector": [0, 0, "8*(math.sin(query.anim_time*180*1))*2"]
 					}
 				},
 				"left_leaf": {
 					"rotation": {
-						"vector": [0, 0, "8*(math.sin(q.anim_time*180*1))*2"]
+						"vector": [0, 0, "8*(math.sin(query.anim_time*180*1))*2"]
 					}
 				}
 			}
@@ -41,10 +41,10 @@
 			"bones": {
 				"body": {
 					"rotation": {
-						"vector": [0, 0, "4*(math.cos(q.anim_time*180*1))*2"]
+						"vector": [0, 0, "4*(math.cos(query.anim_time*180*1))*2"]
 					},
 					"position": {
-						"vector": [0, "0.5*(math.sin(q.anim_time*180*2))*2", 0]
+						"vector": [0, "0.5*(math.sin(query.anim_time*180*2))*2", 0]
 					}
 				},
 				"left_leg": {
@@ -192,17 +192,17 @@
 				},
 				"stem": {
 					"rotation": {
-						"vector": [0, 0, "4*(math.sin(q.anim_time*180*1-50))*2"]
+						"vector": [0, 0, "4*(math.sin(query.anim_time*180*1-50))*2"]
 					}
 				},
 				"right_leaf": {
 					"rotation": {
-						"vector": [0, 0, "8*(math.sin(q.anim_time*180*1))*2"]
+						"vector": [0, 0, "8*(math.sin(query.anim_time*180*1))*2"]
 					}
 				},
 				"left_leaf": {
 					"rotation": {
-						"vector": [0, 0, "8*(math.sin(q.anim_time*180*1))*2"]
+						"vector": [0, 0, "8*(math.sin(query.anim_time*180*1))*2"]
 					}
 				}
 			}
@@ -475,7 +475,7 @@
 				},
 				"body": {
 					"rotation": {
-						"vector": [0, 0, "2*(math.sin(q.anim_time*180*1))*2"]
+						"vector": [0, 0, "2*(math.sin(query.anim_time*180*1))*2"]
 					},
 					"position": {
 						"vector": [0, -1, 0]
@@ -504,17 +504,17 @@
 				},
 				"stem": {
 					"rotation": {
-						"vector": [0, 0, "2*(math.sin(q.anim_time*180*1-50))*2"]
+						"vector": [0, 0, "2*(math.sin(query.anim_time*180*1-50))*2"]
 					}
 				},
 				"right_leaf": {
 					"rotation": {
-						"vector": [0, 0, "4*(math.sin(q.anim_time*180*1+50))*2"]
+						"vector": [0, 0, "4*(math.sin(query.anim_time*180*1+50))*2"]
 					}
 				},
 				"left_leaf": {
 					"rotation": {
-						"vector": [0, 0, "4*(math.sin(q.anim_time*180*1+50))*2"]
+						"vector": [0, 0, "4*(math.sin(query.anim_time*180*1+50))*2"]
 					}
 				}
 			}
@@ -548,17 +548,17 @@
 				},
 				"stem": {
 					"rotation": {
-						"vector": [0, 0, "4*(math.sin(q.anim_time*180*0.5))*2"]
+						"vector": [0, 0, "4*(math.sin(query.anim_time*180*0.5))*2"]
 					}
 				},
 				"right_leaf": {
 					"rotation": {
-						"vector": [0, 0, "4*(math.sin(q.anim_time*180*0.5-50))*2"]
+						"vector": [0, 0, "4*(math.sin(query.anim_time*180*0.5-50))*2"]
 					}
 				},
 				"left_leaf": {
 					"rotation": {
-						"vector": [0, 0, "4*(math.sin(q.anim_time*180*0.5-50))*2"]
+						"vector": [0, 0, "4*(math.sin(query.anim_time*180*0.5-50))*2"]
 					}
 				}
 			}
