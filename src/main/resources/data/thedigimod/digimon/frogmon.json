@@ -10,14 +10,6 @@
     "height": 1.5
   },
   "default_sp_move": "disc_attack",
-  "anims": [
-    "idle",
-    "sit6",
-    "walk7",
-    "fly6",
-    "attack7",
-    "shoot5"
-  ],
   "movement_type": "ground",
   "baby_digimon": [
     "datirimon"
