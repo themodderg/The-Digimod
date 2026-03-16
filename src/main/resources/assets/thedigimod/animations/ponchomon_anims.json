@@ -15,7 +15,7 @@
 				"arm2": {
 					"rotation": [0, "5*(math.cos(query.anim_time*45*2+150))*1", "-9*(math.cos(query.anim_time*45*2+150))*2"]
 				},
-				"upperjaw": {
+				"head": {
 					"rotation": ["2.5+math.cos((query.anim_time -0.3) *180) *-1", 0, 0]
 				},
 				"sombrero": {
@@ -62,7 +62,7 @@
 				"arm2": {
 					"rotation": [0, "5*(math.cos(query.anim_time*45*2+150))*1", "-9*(math.cos(query.anim_time*45*2+150))*2"]
 				},
-				"upperjaw": {
+				"head": {
 					"rotation": ["2.5+math.cos((query.anim_time -0.3) *180) *-1", 0, 0]
 				},
 				"sombrero": {
@@ -108,7 +108,7 @@
 				"arm2": {
 					"rotation": ["40+(math.cos(query.anim_time*90*2+150))*5", "-(math.cos(query.anim_time*90*2+150))*1", "1*(math.cos(query.anim_time*90*2+150))*-1"]
 				},
-				"upperjaw": {
+				"head": {
 					"rotation": ["-30+math.cos((query.anim_time -0.3) *180) *5", 0, 0]
 				},
 				"sombrero": {
@@ -203,7 +203,7 @@
 						}
 					}
 				},
-				"upperjaw": {
+				"head": {
 					"rotation": {
 						"0.0": {
 							"post": [0, 0, 0],
@@ -415,7 +415,7 @@
 						}
 					}
 				},
-				"upperjaw": {
+				"head": {
 					"rotation": {
 						"0.0": {
 							"post": [0, 0, 0],

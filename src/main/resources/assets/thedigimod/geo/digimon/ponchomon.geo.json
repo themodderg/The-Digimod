@@ -70,7 +70,7 @@
 					]
 				},
 				{
-					"name": "upperjaw",
+					"name": "head",
 					"parent": "body",
 					"pivot": [0.1, 20.02, 7.99853],
 					"cubes": [
@@ -83,7 +83,7 @@
 				},
 				{
 					"name": "maraca",
-					"parent": "upperjaw",
+					"parent": "head",
 					"pivot": [-7.51205, 35.99251, -0.33474],
 					"rotation": [0, 0, -22.5],
 					"cubes": [
@@ -93,7 +93,7 @@
 				},
 				{
 					"name": "maraca2",
-					"parent": "upperjaw",
+					"parent": "head",
 					"pivot": [7.51205, 35.99251, -0.33474],
 					"rotation": [0, 0, 22.5],
 					"cubes": [
@@ -103,7 +103,7 @@
 				},
 				{
 					"name": "sombrero",
-					"parent": "upperjaw",
+					"parent": "head",
 					"pivot": [0.25, 33.69572, -0.27224],
 					"rotation": [-7.5, 0, 0],
 					"cubes": [
@@ -115,7 +115,7 @@
 				},
 				{
 					"name": "group",
-					"parent": "upperjaw",
+					"parent": "head",
 					"pivot": [0, 26.5, -9],
 					"cubes": [
 						{"origin": [-6.5, 24, -9.1], "size": [5, 5, 1], "inflate": -0.01, "uv": [104, 137]},
@@ -124,7 +124,7 @@
 				},
 				{
 					"name": "group2",
-					"parent": "upperjaw",
+					"parent": "head",
 					"pivot": [0, 35.19572, -2.83474],
 					"cubes": [
 						{"origin": [-14.5, 35.19572, -12.83474], "size": [29, 2, 25], "uv": [0, 57]},
