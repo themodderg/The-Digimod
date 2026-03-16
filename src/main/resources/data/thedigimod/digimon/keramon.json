@@ -37,14 +37,6 @@
     "height": 1.875
   },
   "default_sp_move": "petit_thunder",
-  "anims": [
-    "idle3",
-    "sit7",
-    "walk9",
-    "float2",
-    "attack",
-    "shoot5"
-  ],
   "movement_type": "ground",
   "baby_digimon": [
     "kuramon"
