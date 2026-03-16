@@ -23,14 +23,6 @@
     "height": 2.063
   },
   "default_sp_move": "mach_tornado",
-  "anims": [
-    "idle2",
-    "sit4",
-    "float",
-    "float2",
-    "attack8",
-    "shoot8"
-  ],
   "profession": "farmer",
   "movement_type": "ground",
   "baby_digimon": [
