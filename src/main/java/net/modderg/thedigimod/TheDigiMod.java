@@ -127,6 +127,7 @@ public class TheDigiMod {
             event.accept(TDBlocks.LED_SHROOM_ITEM);
             event.accept(TDItems.POOP);
             event.accept(TDItems.GOLD_POOP);
+            event.accept(TDItems.HEAL_DISK);
 
             event.accept(TDItems.BLACK_DIGITRON);
             event.accept(TDItems.DARK_TOWER_SHARD);

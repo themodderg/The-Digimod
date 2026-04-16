@@ -42,6 +42,9 @@ public class CToSEatCommandPacket {
     }
 
     public void giveFoodToDigimon(DigimonEntity cd, Player player){
+        if (!cd.isOwnedBy(player))
+            return;
+
         ItemStack foodItem = player.getInventory().items.stream()
                 .filter(item -> cd.getDiet().isPartOfDiet(item))
                 .findFirst().orElse(ItemStack.EMPTY);
