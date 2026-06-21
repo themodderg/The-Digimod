@@ -743,7 +743,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         return false;
     }
 
-    public boolean canHeal() {return !this.isAggressive() || this.getTarget() instanceof AbstractTrainingGood;}
+    public boolean canHeal() {return this.getTarget() == null || this.getTarget() instanceof AbstractTrainingGood;}
 
     protected static final EntityDataAccessor<Boolean> BOSS = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.BOOLEAN);
 
@@ -1064,11 +1064,18 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         ItemStack itemStack = player.getItemInHand(hand);
         ItemStack otherItemStack = player.getItemInHand(hand.equals(InteractionHand.MAIN_HAND) ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
 
-        if(player instanceof ServerPlayer sp && itemStack.is(diet.maxTierFood.getItem()))
-            TDAdvancements.grantAdvancement(sp, TDAdvancements.CRAVINGS);
+        boolean isFeedItem = itemStack.is(TDItems.HEAL_DISK.get()) || diet.isPartOfDiet(itemStack) || itemStack.isEdible();
 
-        if (this.isFood(itemStack))
-            return InteractionResult.CONSUME;
+        if (isFeedItem) {
+            if (!this.isOwnedBy(player))
+                return InteractionResult.PASS;
+
+            if (player instanceof ServerPlayer sp && itemStack.is(diet.maxTierFood.getItem()))
+                TDAdvancements.grantAdvancement(sp, TDAdvancements.CRAVINGS);
+
+            if (this.isFood(itemStack))
+                return InteractionResult.CONSUME;
+        }
 
         if (itemStack.is(Items.WATER_BUCKET) || itemStack.is(Items.PAPER)){
 
@@ -1113,6 +1120,19 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     @Override
     public boolean isFood(@NotNull ItemStack item) {
+        if (item.is(TDItems.HEAL_DISK.get())) {
+            if (!this.canHeal())
+                return false;
+
+            int healAmount = Math.max(1, Math.round(this.getHealthStat() * 0.4F));
+
+            eatItem(item, 0, healAmount);
+
+            this.particleManager.spawnGrowthParticles();
+
+            return true;
+        }
+
         boolean isDietItem = diet.isPartOfDiet(item);
         boolean isEdible = item.isEdible();
 
@@ -1532,7 +1552,6 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
         sleeps = false;
         animFileName = "digimons_anims";
-
     }
 
     public String idleAnim = "idle";

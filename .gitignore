@@ -6,6 +6,9 @@ bin
 .classpath
 .project
 
+# vscode
+.vscode
+
 # idea
 out
 *.ipr
@@ -20,6 +23,8 @@ build
 # other
 eclipse
 run
+src/generated
+src/test
 
 # Files from Forge MDK
 forge*changelog.txt

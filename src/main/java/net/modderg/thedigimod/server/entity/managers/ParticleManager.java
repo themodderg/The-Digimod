@@ -36,6 +36,27 @@ public class ParticleManager {
         }
     }
 
+    public void spawnGrowthParticles() {
+        for (int i = 0; i < 18; ++i) {
+            double xOffset = (random.nextDouble() - 0.5D) * 1.2D;
+            double yOffset = random.nextDouble() * digimon.getBbHeight();
+            double zOffset = (random.nextDouble() - 0.5D) * 1.2D;
+            double xSpeed = (random.nextDouble() - 0.5D) * 0.05D;
+            double ySpeed = 0.08D + random.nextDouble() * 0.03D;
+            double zSpeed = (random.nextDouble() - 0.5D) * 0.05D;
+
+            digimon.level().addParticle(
+                    ParticleTypes.HAPPY_VILLAGER,
+                    digimon.getX() + xOffset,
+                    digimon.getY() + yOffset,
+                    digimon.getZ() + zOffset,
+                    xSpeed,
+                    ySpeed,
+                    zSpeed
+            );
+        }
+    }
+
     public void eatData(ParticleOptions particle) {
         for(int i = 0; i < 360; i++) {
             if (random.nextInt(0, 20) == 5) {

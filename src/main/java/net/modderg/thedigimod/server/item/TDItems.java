@@ -49,6 +49,8 @@ public class TDItems {
     public static final RegistryObject<Item> DIGIMON_BLUE_CARD = ITEMS.register("blue_card", () -> new DigimonItem(new Item.Properties().stacksTo(16)));
 
     //Food(? Items
+    public static final RegistryObject<Item> HEAL_DISK = ITEMS.register("heal_disk", () -> new Item(new Item.Properties()));
+
     public static final RegistryObject<Item> DIGI_MEAT = ITEMS.register("digi_meat", () -> new DigitalItemNameBlockItem(TDBlocks.MEAT_CROP.get(), new Item.Properties().food(Foods.POTATO)));
     public static final RegistryObject<Item> DIGI_MEAT_ROTTEN = ITEMS.register("digi_meat_rotten", () -> new Item(new Item.Properties().food(Foods.POTATO)));
     public static final RegistryObject<Item> DIGI_MEAT_BIG = ITEMS.register("digi_meat_big", () -> new DigitalItemNameBlockItem(TDBlocks.MEAT_CROP.get(), new Item.Properties().food(Foods.BAKED_POTATO)));

@@ -5,7 +5,10 @@
       "item": "minecraft:glass"
     },
     {
-      "item": "thedigimod:black_digitron"
+      "item": "minecraft:ink_sac"
+    },
+    {
+      "item": "thedigimod:digimon_card"
     }
   ],
   "result": {
