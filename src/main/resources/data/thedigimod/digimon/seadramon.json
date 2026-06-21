@@ -1,0 +1,49 @@
+{
+  "diet": "seafood",
+  "evolutions": {
+    "megaseadramon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "45",
+        "xp": [
+          "3:420"
+        ],
+        "rank": "super"
+      }
+    },
+    "waruseadramon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "45",
+        "xp": [
+          "3:300",
+          "7:110"
+        ],
+        "rank": "super"
+      }
+    }
+  },
+  "xps": [
+    3
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 2.5,
+    "height": 2.313
+  },
+  "default_sp_move": "ocean_storm",
+  "anims": [
+    "idle5",
+    "sit7",
+    "float2",
+    "float2",
+    "attack6",
+    "shoot2"
+  ],
+  "movement_type": "swimmer",
+  "baby_digimon": [
+    "datirimon"
+  ]
+}

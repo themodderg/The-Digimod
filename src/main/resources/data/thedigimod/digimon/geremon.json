@@ -1,0 +1,25 @@
+{
+  "diet": "poop",
+  "xps": [
+    9
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1,
+    "height": 1.7
+  },
+  "default_sp_move": "poop_throw",
+  "anims": [
+    "idle3",
+    "sit7",
+    "walk8",
+    "fly",
+    "attack2",
+    "shoot4"
+  ],
+  "movement_type": "ground",
+  "rider_offset": -0.3,
+  "baby_digimon": [
+    "datirimon"
+  ]
+}
