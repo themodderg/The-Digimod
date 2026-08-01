@@ -19,7 +19,7 @@ public class TDBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, TheDigiMod.MOD_ID);
 
     public static final RegistryObject<Block> LED_SHROOM = BLOCKS.register("led_shroom",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.SWEET_BERRY_BUSH).lightLevel((state) -> 14)));
+            () -> new LedShroomBlock(BlockBehaviour.Properties.copy(Blocks.SWEET_BERRY_BUSH).lightLevel((state) -> 14)));
 
     public static final RegistryObject<Item> LED_SHROOM_ITEM = ITEMS.register("led_shroom",
             () -> new BlockItem(LED_SHROOM.get(), new Item.Properties()));
