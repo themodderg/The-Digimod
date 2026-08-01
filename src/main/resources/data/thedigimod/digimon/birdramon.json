@@ -13,6 +13,9 @@
         ],
         "rank": "super"
       }
+    },
+    "saberdramon": {
+      "trigger_item": "thedigimod:black_digitron"
     }
   },
   "xps": [
@@ -37,7 +40,5 @@
   "baby_digimon": [
     "nyokimon"
   ],
-  "digitron" : "saberdramon",
-
-  "passive" : "fire_immune"
+  "passive": "fire_immune"
 }

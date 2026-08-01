@@ -13,6 +13,9 @@
         ],
         "rank": "super"
       }
+    },
+    "devidramon": {
+      "trigger_item": "thedigimod:black_digitron"
     }
   },
   "xps": [
@@ -35,6 +38,5 @@
   "movement_type": "flyer",
   "baby_digimon": [
     "chicomon"
-  ],
-  "digitron" : "devidramon"
+  ]
 }

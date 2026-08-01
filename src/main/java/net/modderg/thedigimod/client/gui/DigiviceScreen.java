@@ -11,6 +11,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.modderg.thedigimod.client.command.DigimonCommandKeyHandler;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.sound.DigiSounds;
 import org.jetbrains.annotations.NotNull;
@@ -62,6 +63,31 @@ public class DigiviceScreen extends Screen {
             Minecraft.getInstance().player.playNotifySound(DigiSounds.R_KEY_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
             return true;
         }
+
+        // While the Digivice is open, the same Ctrl+N shortcuts fire on the
+        // targetDigimon this screen was opened for. Skipped when there is no
+        // target (which happens for the "wild scan" flavour of the screen).
+        // We check the Ctrl modifier explicitly against the `modifiers` bitfield
+        // from GLFW — matching only by keysym would let bare `1` fire the
+        // command, since Forge's KeyMapping.matches() is not always modifier-
+        // strict for our purposes.
+        if (targetDigimon instanceof DigimonEntity td
+                && (modifiers & org.lwjgl.glfw.GLFW.GLFW_MOD_CONTROL) != 0) {
+            for (net.minecraft.client.KeyMapping k : KeyBindings.COMMAND_KEYS) {
+                if (k.getKey().getValue() == keyCode) {
+                    // Attack against your own tamed digimon is a self/sibling-
+                    // aggro command, not a useful action — same exclusion as
+                    // the world shortcut (DigimonCommandKeyHandler#resolveAttackTarget)
+                    // and the attack button (DigiviceScreenCommands).
+                    if (k == KeyBindings.CMD_ATTACK && td.isOwnedBy(Minecraft.getInstance().player))
+                        return true;
+                    DigimonCommandKeyHandler.fireForSingleTarget(k, td);
+                    Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
+                    return true;
+                }
+            }
+        }
+
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 

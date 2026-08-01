@@ -202,12 +202,35 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         return evoCount > 0;
     }
 
+    /**
+     * Every evolution path this digimon can take — both passive (level-up,
+     * checked by {@link #getNextPossibleEvoCond()}) and active/slide
+     * (item-triggered, see {@link EvolutionCondition#requiresActiveTrigger()}
+     * and {@link net.modderg.thedigimod.server.item.custom.EvolutionTriggerItem}).
+     * Populated from this digimon's JSON data (see DigimonJsonDataManager).
+     */
     public EvolutionCondition[] evolutionConditions = new EvolutionCondition[0];
 
-    public String digitronEvo;
+    /**
+     * @return the evolution target reached via item {@code itemId}, or null
+     * if no evolution here is triggered by that item.
+     */
+    public String getEvolutionForTriggerItem(String itemId) {
+        for (EvolutionCondition c : evolutionConditions)
+            if (itemId.equals(c.getTriggerItem()))
+                return c.getEvolution();
+        return null;
+    }
 
-    public void setDigitronEvo(String evo) {
-        digitronEvo = evo;
+    /**
+     * @return this digimon's Black Digitron ("virus counterpart") evolution
+     * target, or null. Used only for the doppelganger damage bonus
+     * ({@code ProjectileDefault#getDmgPlusEffects}) — that mechanic is
+     * specifically about the Digitron virus line, not generic to every
+     * trigger item a digimon might have.
+     */
+    public String getDigitronEvo() {
+        return getEvolutionForTriggerItem("thedigimod:black_digitron");
     }
 
     protected static final EntityDataAccessor<String> PREEVO = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.STRING);
@@ -580,11 +603,17 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
     public EvolutionCondition getNextPossibleEvoCond() {
 
+        // Evolutions with a trigger item (slide evolutions) NEVER auto-fire
+        // here regardless of meetsConditions() — they only happen through an
+        // explicit item click (EvolutionTriggerItem#trySlideEvolve).
         List<EvolutionCondition> validConditions = Arrays.stream(evolutionConditions)
+                .filter(c -> !c.requiresActiveTrigger())
                 .filter(EvolutionCondition::meetsConditions)
                 .toList();
 
-        if(this.getRollFirstEvo() != -1 && evolutionConditions[this.getRollFirstEvo()].meetsConditions())
+        if(this.getRollFirstEvo() != -1
+                && !evolutionConditions[this.getRollFirstEvo()].requiresActiveTrigger()
+                && evolutionConditions[this.getRollFirstEvo()].meetsConditions())
             return evolutionConditions[this.getRollFirstEvo()];
         else if (!validConditions.isEmpty())
             return validConditions.get(random.nextInt(validConditions.size()));

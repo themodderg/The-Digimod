@@ -26,6 +26,9 @@
         },
         "rank": "super"
       }
+    },
+    "garurumonblack": {
+      "trigger_item": "thedigimod:black_digitron"
     }
   },
   "xps": [
@@ -49,6 +52,5 @@
   "movement_type": "ground",
   "baby_digimon": [
     "punimon"
-  ],
-  "digitron" : "garurumonblack"
+  ]
 }

@@ -52,6 +52,9 @@
           "5:200"
         ]
       }
+    },
+    "blackgrowlmon": {
+      "trigger_item": "thedigimod:black_digitron"
     }
   },
   "xps": [
@@ -75,6 +78,5 @@
   "movement_type": "ground",
   "baby_digimon": [
     "jyarimon"
-  ],
-  "digitron" : "blackgrowlmon"
+  ]
 }

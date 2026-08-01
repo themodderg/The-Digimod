@@ -23,5 +23,9 @@
   "baby_digimon": [
     "bubbmon"
   ],
-  "digitron" : "alturkabuterimonblue"
+  "evolutions": {
+    "alturkabuterimonblue": {
+      "trigger_item": "thedigimod:black_digitron"
+    }
+  }
 }

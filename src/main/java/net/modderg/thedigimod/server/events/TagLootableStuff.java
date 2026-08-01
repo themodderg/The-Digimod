@@ -29,6 +29,7 @@ public class TagLootableStuff {
     private static final TagKey<EntityType<?>> fireChargeKey = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "drops/fire_charge"));
     private static final TagKey<EntityType<?>> snowBallKey = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "drops/snow_ball"));
     private static final TagKey<EntityType<?>> blackDigitronKey = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "drops/black_digitron"));
+    private static final TagKey<EntityType<?>> digiBananaKey = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(TheDigiMod.MOD_ID, "drops/digi_banana"));
 
     public static HashMap<TagKey<EntityType<?>>, Item> keyToItemMap = new HashMap<>();
 
@@ -44,6 +45,7 @@ public class TagLootableStuff {
         keyToItemMap.put(fireChargeKey, Items.FIRE_CHARGE);
         keyToItemMap.put(snowBallKey, Items.SNOWBALL);
         keyToItemMap.put(blackDigitronKey, TDItems.BLACK_DIGITRON.get());
+        keyToItemMap.put(digiBananaKey, TDItems.DIGI_BANANA.get());
     }
 
     public static void TryToAddDropToDigimon(LivingDropsEvent event, DigimonEntity digimon){

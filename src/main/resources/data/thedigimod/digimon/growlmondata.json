@@ -12,6 +12,9 @@
         ],
         "rank": "super"
       }
+    },
+    "blackgrowlmon": {
+      "trigger_item": "thedigimod:black_digitron"
     }
   },
   "xps": [
@@ -36,6 +39,5 @@
   "baby_digimon": [
     "jyarimon",
     "petitmon"
-  ],
-  "digitron" : "blackgrowlmon"
+  ]
 }

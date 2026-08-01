@@ -24,5 +24,9 @@
   "baby_digimon": [
     "botamon"
   ],
-  "digitron" : "metalgreymonvirus"
+  "evolutions": {
+    "metalgreymonvirus": {
+      "trigger_item": "thedigimod:black_digitron"
+    }
+  }
 }

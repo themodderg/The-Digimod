@@ -35,6 +35,21 @@ public class TDEntities {
 
     static MobCategory DIGIMON_CATEGORY = MobCategory.create("digimon", "digimon", 10, false, false, 128);
 
+    /**
+     * How far (in chunks) the server keeps syncing a Digimon's state to a
+     * player, overriding Minecraft's default of 5 chunks (80 blocks).
+     *
+     * <p>Needs to cover the digivice command-radius slider's max setting
+     * (see {@code CommandRadiusSlider}), which can ask for up to
+     * (max render distance 32 chunks + 4 chunk buffer) = 36 chunks — the
+     * slider is useless past whatever we set here, since a player simply
+     * never receives updates for a Digimon beyond this range regardless of
+     * how big the client-side search box is. Comes with a real network cost
+     * (every Digimon inside this radius pushes updates to every player that
+     * close), so don't raise it further without checking server load.</p>
+     */
+    private static final int CLIENT_TRACKING_RANGE_CHUNKS = 40;
+
     public static void registerEntitiesFromJsonData() {
         for (Pair<String, JsonObject> entry : TDEntitiesJsonLoad.getAllDigimonJsons()) {
 
@@ -49,13 +64,14 @@ public class TDEntities {
 
             boolean firepassive = data.has("passive") && data.get("passive").getAsString().equals("fire_immune");
 
-            EntityType.Builder<DigimonEntity> builder = EntityType.Builder.of(
+            EntityType.Builder<DigimonEntity> untrackedBuilder = EntityType.Builder.of(
                     (type, world) -> createDigimonWithJsonData(type, world, movType, data),
                     DIGIMON_CATEGORY);
+            final EntityType.Builder<DigimonEntity> trackedBuilder = untrackedBuilder.clientTrackingRange(CLIENT_TRACKING_RANGE_CHUNKS);
 
             RegistryObject<EntityType<DigimonEntity>> registeredDigimon = DIGIMONS.register(
                     digimonName,
-                    () -> (firepassive ? builder.fireImmune() : builder)
+                    () -> (firepassive ? trackedBuilder.fireImmune() : trackedBuilder)
                             .sized(width, height)
                             .build(new ResourceLocation(TheDigiMod.MOD_ID, digimonName).toString()));
 

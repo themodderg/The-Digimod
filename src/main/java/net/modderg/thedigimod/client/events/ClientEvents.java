@@ -22,6 +22,7 @@ import net.modderg.thedigimod.server.entity.TDEntities;
 import net.modderg.thedigimod.client.goods.AbstractGoodRender;
 import net.modderg.thedigimod.server.goods.AbstractTrainingGood;
 import net.modderg.thedigimod.server.goods.InitGoods;
+import net.modderg.thedigimod.client.command.CommandTargetHudOverlay;
 import net.modderg.thedigimod.client.gui.KeyBindings;
 import net.modderg.thedigimod.client.gui.inventory.DigimonInventoryScreen;
 import net.modderg.thedigimod.client.gui.inventory.InitMenu;
@@ -103,8 +104,16 @@ public class ClientEvents {
         }
 
         @SubscribeEvent
+        public static void onRegisterOverlays(net.minecraftforge.client.event.RegisterGuiOverlaysEvent event) {
+            event.registerAboveAll(CommandTargetHudOverlay.ID.getPath(), CommandTargetHudOverlay::render);
+        }
+
+        @SubscribeEvent
         public static void onKeyRegister(RegisterKeyMappingsEvent event){
             event.register(KeyBindings.NAVIGATING_KEY);
+            for (net.minecraft.client.KeyMapping k : KeyBindings.COMMAND_KEYS) {
+                event.register(k);
+            }
         }
 
         @Mod.EventBusSubscriber(modid = TheDigiMod.MOD_ID, value = Dist.CLIENT)

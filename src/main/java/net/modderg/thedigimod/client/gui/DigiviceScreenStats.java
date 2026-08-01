@@ -175,7 +175,10 @@ public class DigiviceScreenStats {
                 if(i == cd.getRollFirstEvo())
                     blitEvoPiece(graphics, xPos-2, yPos-2, 136, 152, 160, 176);
 
-                if(!buttonsRendered)
+                // Slide evolutions never get picked by the passive level-up
+                // roll (see DigimonEntity#getNextPossibleEvoCond) — offering
+                // a "prefer this one" button for them would be a no-op.
+                if(!buttonsRendered && !cond.requiresActiveTrigger())
                     renderEvoRouteButton(screen, cd, i, xPos, yPos);
 
                 digitalBlit(graphics,"icons/"+ cond.getEvolution() +".png",
@@ -265,7 +268,12 @@ public class DigiviceScreenStats {
             yMultiplier -= cond.getGuiHeight();
         }
 
-        if (conditions.conditions.isEmpty()) {
+        // Slide evolutions (trigger_item) get one extra line spelling out
+        // which item makes them happen — the passive conditions above (if
+        // any) just gate whether the item is allowed to work yet.
+        if (conditions.requiresActiveTrigger()) {
+            yMultiplier -= renderTriggerItemHint(guiGraphics, conditions.getTriggerItem(), x, yMultiplier);
+        } else if (conditions.conditions.isEmpty()) {
             guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_none.png"),
                     x, yMultiplier, 0, 0, 69, 11, 69, 11);
             yMultiplier -= 11;
@@ -291,6 +299,20 @@ public class DigiviceScreenStats {
         RenderSystem.enableDepthTest();
 
         guiGraphics.pose().popPose();
+    }
+
+    /** @return the height (in px) this line took up, so the caller can advance yMultiplier by it. */
+    private static int renderTriggerItemHint(GuiGraphics guiGraphics, String itemId, int x, int y) {
+        int absY = y - 5;
+        ItemStack stack = new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                new ResourceLocation(itemId)));
+
+        guiGraphics.blit(new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/condition_xp.png"),
+                x, absY, 0, 0, 69, 16, 69, 16);
+        guiGraphics.drawString(Minecraft.getInstance().font, "Interact", x + 25, y, CommonColors.WHITE);
+        guiGraphics.renderItem(stack, x + 7, absY + 2);
+
+        return 16;
     }
 
 

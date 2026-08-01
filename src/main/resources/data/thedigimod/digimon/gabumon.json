@@ -59,9 +59,11 @@
         ],
         "rank": "super"
       }
+    },
+    "blackgabumon": {
+      "trigger_item": "thedigimod:black_digitron"
     }
   },
-  "digitron" : "blackgabumon",
   "xps": [
     1
   ],

@@ -70,8 +70,10 @@
   "item.thedigimod.digi_sushi" : "Digi Sushi",
   "item.thedigimod.guilmon_bread" : "Guilmon Bread",
   "item.thedigimod.digi_cake" : "Digi Cake",
+  "item.thedigimod.digi_banana" : "Digi Banana",
   "item.thedigimod.heal_disk" : "Heal Disk",
   "block.thedigimod.led_shroom" : "LED Shroom",
+  "block.thedigimod.digimeat_crop" : "Digi Meat",
   "item.thedigimod.poop" : "Digi Poop",
   "item.thedigimod.gold_poop" : "Golden Digi Poop",
 
@@ -438,6 +440,15 @@
 
   "key.category.thedigimod.digimod": "The Digimod",
   "key.thedigimod.navigate_digivice": "Navigate Digivice",
+  "key.thedigimod.command.attack": "Command: Attack",
+  "key.thedigimod.command.sit": "Command: Sit",
+  "key.thedigimod.command.follow": "Command: Follow",
+  "key.thedigimod.command.teleport": "Command: Teleport To Me",
+  "key.thedigimod.command.wander": "Command: Wander",
+  "key.thedigimod.command.fly": "Command: Fly",
+  "key.thedigimod.command.eat": "Command: Eat",
+  "key.thedigimod.command.work": "Command: Work",
+  "hud.thedigimod.command_ready": "Ctrl+1-8: Command",
 
   "advancements.thedigimod.root": "Digital World",
   "advancements.thedigimod.root.description": "This digital world is filled with Digimon",

@@ -163,8 +163,8 @@ public class ProjectileDefault extends AbstractArrow implements GeoEntity {
         int dmgPlusLevel = actualStatDmg + cd.getCurrentLevel();
 
         boolean isHittingDoppelganger = this.doppelganger &&
-                ((cd.digitronEvo != null && cd.digitronEvo.equals(hcd.getLowerCaseSpecies())) ||
-                (hcd.digitronEvo != null && hcd.digitronEvo.equals(cd.getLowerCaseSpecies())));
+                ((cd.getDigitronEvo() != null && cd.getDigitronEvo().equals(hcd.getLowerCaseSpecies())) ||
+                (hcd.getDigitronEvo() != null && hcd.getDigitronEvo().equals(cd.getLowerCaseSpecies())));
 
         int dmgPlusEffects = dmgPlusLevel + (isHittingDoppelganger?10:0);
         return dmgPlusEffects;

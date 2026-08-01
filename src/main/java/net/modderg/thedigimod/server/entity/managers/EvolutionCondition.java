@@ -22,6 +22,36 @@ public class EvolutionCondition {
 
     private String rank = "zero";
 
+    /**
+     * Registry name of an item that actively triggers this evolution (e.g.
+     * "thedigimod:black_digitron"), or null for a normal, passive evolution.
+     *
+     * <p>An evolution with a trigger item is NEVER picked by
+     * {@link DigimonEntity#getNextPossibleEvoCond()} (the passive level-up
+     * path), no matter what {@link #meetsConditions()} says — it only
+     * happens through an explicit item click (see
+     * {@link net.modderg.thedigimod.server.item.custom.EvolutionTriggerItem}).
+     * Regular {@link #conditions} still apply on top of that: they can gate
+     * whether the item is allowed to work yet (e.g. require a minimum win
+     * count before the corrupted form is accessible), they just never make
+     * it happen on their own.</p>
+     */
+    private String triggerItem;
+
+    public EvolutionCondition setTriggerItem(String itemId){
+        this.triggerItem = itemId;
+        return this;
+    }
+
+    public String getTriggerItem(){
+        return triggerItem;
+    }
+
+    /** @return true if this evolution only happens via an item click, never automatically on level-up. */
+    public boolean requiresActiveTrigger(){
+        return triggerItem != null;
+    }
+
     public EvolutionCondition(DigimonEntity cd){
         this.digimon = cd;
     }

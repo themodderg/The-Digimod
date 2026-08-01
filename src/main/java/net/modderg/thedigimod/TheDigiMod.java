@@ -123,6 +123,7 @@ public class TheDigiMod {
             event.accept(TDItems.DIGI_RIBS);
             event.accept(TDItems.GUILMON_BREAD);
             event.accept(TDItems.DIGI_CAKE);
+            event.accept(TDItems.DIGI_BANANA);
             event.accept(TDItems.DIGI_SUSHI);
             event.accept(TDBlocks.LED_SHROOM_ITEM);
             event.accept(TDItems.POOP);
@@ -198,15 +199,18 @@ public class TheDigiMod {
             event.accept(TDItems.CHIP_WORLD_SLASH);
             event.accept(TDItems.CHIP_SECRET_IDENTITY);
 
+            // Same data-type order as everywhere else it's listed (see
+            // DigiviceScreenStats#renderDigimonDataInfo): Dragon, Beast,
+            // Insect/Plant, Aquan, Wind, Machine, Earth, Nightmare, Holy.
             event.accept(TDBlocks.DIGITAMA_DRAGON_ITEM);
             event.accept(TDBlocks.DIGITAMA_BEAST_ITEM);
-            event.accept(TDBlocks.DIGITAMA_HOLY_ITEM);
             event.accept(TDBlocks.DIGITAMA_PLANTINSECT_ITEM);
-            event.accept(TDBlocks.DIGITAMA_NIGHTMARE_ITEM);
-            event.accept(TDBlocks.DIGITAMA_WIND_ITEM);
-            event.accept(TDBlocks.DIGITAMA_EARTH_ITEM);
             event.accept(TDBlocks.DIGITAMA_AQUAN_ITEM);
+            event.accept(TDBlocks.DIGITAMA_WIND_ITEM);
             event.accept(TDBlocks.DIGITAMA_MACHINE_ITEM);
+            event.accept(TDBlocks.DIGITAMA_EARTH_ITEM);
+            event.accept(TDBlocks.DIGITAMA_NIGHTMARE_ITEM);
+            event.accept(TDBlocks.DIGITAMA_HOLY_ITEM);
         }
         if(event.getTab() == DigitalCreativeTab.ADMIN_TAB.get()){
             event.accept(TDItemsAdmin.ATTACK_GB);
