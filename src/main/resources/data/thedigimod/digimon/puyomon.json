@@ -28,5 +28,6 @@
   "movement_type": "swimmer",
   "baby_digimon": [
     "puyomon"
-  ]
+  ],
+  "egg_type": "aquan"
 }

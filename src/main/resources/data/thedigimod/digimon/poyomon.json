@@ -27,5 +27,6 @@
   "movement_type": "ground",
   "baby_digimon": [
     "poyomon"
-  ]
+  ],
+  "egg_type": "holy"
 }
