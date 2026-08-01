@@ -24,5 +24,9 @@
     "jyarimon",
     "petitmon"
   ],
-  "digitron" : "gigadramon"
+  "evolutions": {
+    "gigadramon": {
+      "trigger_item": "thedigimod:black_digitron"
+    }
+  }
 }

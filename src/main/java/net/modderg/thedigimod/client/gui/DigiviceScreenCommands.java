@@ -20,7 +20,15 @@ public class DigiviceScreenCommands {
         if(screen.size < 100)
             screen.size++;
 
-        renderCommandAttackButton(screen, target);
+        // Attack is not a per-digimon command like the rest: it tells EVERY
+        // owned digimon in range to target whatever `entity` resolves to.
+        // Never offer it against your own tamed digimon — that's a
+        // self/sibling-aggro command, not a useful action, and would only
+        // be a no-op today because DigimonEntity#setTarget blocks
+        // same-owner targets server-side.
+        if (!(target instanceof DigimonEntity ownDigimon && ownDigimon.isOwnedBy(Minecraft.getInstance().player))) {
+            renderCommandAttackButton(screen, target);
+        }
         renderCommandSitButton(screen, target);
         renderFollowButton(screen, target);
         renderCommandFlyButton(screen, target);
@@ -34,6 +42,24 @@ public class DigiviceScreenCommands {
                 renderCommandMemoryButton(screen, target);
             renderCommandLineButton(screen, target);
         }
+
+        renderCommandRadiusSlider(screen);
+    }
+
+    private static final int RADIUS_SLIDER_WIDTH = 90;
+    private static final int RADIUS_SLIDER_MARGIN = 6;
+
+    /**
+     * Top-right, same row as the top-left command buttons: how far the
+     * "affect every owned digimon nearby" fallback searches. See
+     * {@link CommandRadiusSlider} for the block-range mapping.
+     */
+    public static void renderCommandRadiusSlider(DigiviceScreen screen) {
+        int screenWidth = Minecraft.getInstance().getWindow().getGuiScaledWidth();
+        int x = screenWidth - RADIUS_SLIDER_WIDTH - RADIUS_SLIDER_MARGIN;
+        int y = 2;
+
+        screen.addRenderableWidget(new CommandRadiusSlider(x, y, RADIUS_SLIDER_WIDTH, 20));
     }
 
 
@@ -42,6 +68,11 @@ public class DigiviceScreenCommands {
 
         ImageButton attButton = new CommandImageButton(2, 2, 20, 20, 0, 0, 0, ATTACKBUTTON, 20, 20,
                 (button) -> {
+                    // Belt-and-suspenders: renderCommands() already hides this
+                    // button for an owned target, but guard here too in case
+                    // this method is ever called directly.
+                    if (entity instanceof DigimonEntity ownDigimon && ownDigimon.isOwnedBy(Minecraft.getInstance().player))
+                        return;
                     Minecraft.getInstance().gui.setOverlayMessage(Component.literal("attack!"), false);
                     Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
                     if(entity != null)

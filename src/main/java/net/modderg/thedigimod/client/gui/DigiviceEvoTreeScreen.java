@@ -22,8 +22,6 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Set;
 import java.util.stream.IntStream;
 
-import static net.modderg.thedigimod.TheDigiMod.MAX_DIGIMON_STAGE;
-
 @OnlyIn(Dist.CLIENT)
 public class DigiviceEvoTreeScreen extends Screen {
 
@@ -38,6 +36,7 @@ public class DigiviceEvoTreeScreen extends Screen {
     public DigimonEntity targetDigimon;
     int guiOffset = 0;
     int treeHeight = 0;
+    int treeWidth = 0;
 
     public DigiviceEvoTreeScreen(Component p_96550_, DigimonEntity targetDigimon) {
         super(p_96550_);
@@ -98,18 +97,48 @@ public class DigiviceEvoTreeScreen extends Screen {
 
         JsonObject json = JsonParser.parseString(treeString).getAsJsonObject();
 
-        int treeWidth = 22 + 44 * (preEvos.length + MAX_DIGIMON_STAGE - targetDigimon.getEvoStage());
+        String rootName = preEvos.length == 0 ? targetDigimon.getLowerCaseSpecies() : preEvos[0];
+
+        // Column count has to come from the real tree, not from
+        // (preEvos.length + MAX_DIGIMON_STAGE - evoStage): that formula only
+        // holds if every branch advances exactly one evo_stage per edge.
+        // Slide evolutions break that assumption — a trigger_item evolution
+        // targets a digimon that keeps the SAME evo_stage as its source (see
+        // EvolutionCondition#requiresActiveTrigger), so a branch that goes
+        // through one adds an extra column beyond what the stage count would
+        // predict. computeTreeDepth walks the actual fetched tree and takes
+        // the longest path, so a stage only ever contributes its extra
+        // column once — no matter how many digimon in it have a slide evo,
+        // and regardless of how many slide-evo items exist — since sibling
+        // branches are maxed, not summed.
+        if(treeWidth == 0)
+            treeWidth = 22 + 44 * computeTreeDepth(json, rootName);
 
         int x = (width - treeWidth)/2, y = height/4 + guiOffset;
 
         String babyName = targetDigimon.isBaby1() ? targetDigimon.getLowerCaseSpecies() : null;
 
         if(treeHeight == 0)
-            treeHeight = buildTreeOverlay(graphics, preEvos.length ==0 ? targetDigimon.getLowerCaseSpecies():preEvos[0], json, x, y, mouseX, mouseY, babyName);
+            treeHeight = buildTreeOverlay(graphics, rootName, json, x, y, mouseX, mouseY, babyName);
 
         renderBackGround(graphics, treeHeight, treeWidth, x, y);
 
-        buildTreeOverlay(graphics, preEvos.length ==0 ? targetDigimon.getLowerCaseSpecies():preEvos[0], json, x, y, mouseX, mouseY, babyName);
+        buildTreeOverlay(graphics, rootName, json, x, y, mouseX, mouseY, babyName);
+    }
+
+    /**
+     * Longest path (in edges) from {@code name} down to a leaf, walking the
+     * real tree data — used instead of a stage-count formula so slide
+     * evolutions (same-stage "corrupted form" edges) are reflected in the
+     * graph's width exactly once per branch that has one, with no double
+     * counting across sibling slide evos at the same stage.
+     */
+    private int computeTreeDepth(JsonObject json, String name){
+        JsonObject jsonObj = json.getAsJsonObject(name);
+        int maxChildDepth = 0;
+        for (String evo : jsonObj.keySet())
+            maxChildDepth = Math.max(maxChildDepth, computeTreeDepth(jsonObj, evo));
+        return jsonObj.keySet().isEmpty() ? 0 : 1 + maxChildDepth;
     }
 
     public int buildTreeOverlay(GuiGraphics graphics, String name, JsonObject json, int x, int y, int mouseX, int mouseY, String babyName){

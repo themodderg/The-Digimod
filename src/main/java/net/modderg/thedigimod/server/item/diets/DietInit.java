@@ -46,7 +46,7 @@ public class DietInit {
             TDItems.DIGI_MEAT.get(), Items.BONE_MEAL, TDItems.DIGI_MEAT_BIG.get(), Items.WATER_BUCKET);
 
     public final static DigimonDiet HERBIVORE_DIET = new DigimonDiet(
-            TDItems.DIGI_MEAT.get(), Items.BONE_MEAL, TDItems.DIGI_MEAT_BIG.get(), Items.POTION);
+            TDItems.DIGI_MEAT.get(), Items.BONE_MEAL, TDItems.DIGI_MEAT_BIG.get(), TDItems.DIGI_BANANA.get());
 
     public final static DigimonDiet REGULAR_DIET = new DigimonDiet(
             TDItems.GUILMON_BREAD.get(), TDItems.DIGI_MEAT.get(), TDItems.DIGI_MEAT_BIG.get(), TDItems.DIGI_CAKE.get());

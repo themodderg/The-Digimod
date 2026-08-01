@@ -13,6 +13,9 @@
           "5:200"
         ]
       }
+    },
+    "darklizardmon": {
+      "trigger_item": "thedigimod:black_digitron"
     }
   },
   "xps": [
@@ -37,6 +40,5 @@
     "botamon",
     "sunamon"
   ],
-  "digitron" : "darklizardmon",
-  "passive" : "fire_immune"
+  "passive": "fire_immune"
 }

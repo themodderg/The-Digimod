@@ -81,11 +81,11 @@
           "thedigimod:black_digitron": 5
         }
       }
+    },
+    "agumonblack": {
+      "trigger_item": "thedigimod:black_digitron"
     }
   },
-
-  "digitron" : "agumonblack",
-
   "xps": [
     0
   ],

@@ -54,6 +54,9 @@
           "6:100"
         ]
       }
+    },
+    "greymonvirus": {
+      "trigger_item": "thedigimod:black_digitron"
     }
   },
   "xps": [
@@ -77,6 +80,5 @@
   "movement_type": "ground",
   "baby_digimon": [
     "botamon"
-  ],
-  "digitron" : "greymonvirus"
+  ]
 }

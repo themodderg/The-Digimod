@@ -26,5 +26,9 @@
     "petitmon",
     "sunamon"
   ],
-  "digitron" : "blackmegalogrowlmon"
+  "evolutions": {
+    "blackmegalogrowlmon": {
+      "trigger_item": "thedigimod:black_digitron"
+    }
+  }
 }

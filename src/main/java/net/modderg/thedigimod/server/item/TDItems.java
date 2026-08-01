@@ -59,6 +59,7 @@ public class TDItems {
     public static final RegistryObject<Item> DIGI_SUSHI = ITEMS.register("digi_sushi", () -> new Item(new Item.Properties().food(Foods.COOKED_SALMON)));
     public static final RegistryObject<Item> GUILMON_BREAD = ITEMS.register("guilmon_bread", () -> new Item(new Item.Properties().food(Foods.BREAD)));
     public static final RegistryObject<Item> DIGI_CAKE = ITEMS.register("digi_cake", () -> new Item(new Item.Properties().food(Foods.BREAD)));
+    public static final RegistryObject<Item> DIGI_BANANA = ITEMS.register("digi_banana", () -> new Item(new Item.Properties().food(Foods.APPLE)));
 
     public static final RegistryObject<Item> POOP = ITEMS.register("poop", () -> new Item(new Item.Properties().food(Foods.SPIDER_EYE)));
     public static final RegistryObject<Item> GOLD_POOP = ITEMS.register("gold_poop", () -> new Item(new Item.Properties().food(Foods.SPIDER_EYE)));

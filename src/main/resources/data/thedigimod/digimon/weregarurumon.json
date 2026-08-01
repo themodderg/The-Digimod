@@ -21,5 +21,9 @@
   "baby_digimon": [
     "punimon"
   ],
-  "digitron" : "blackweregarurumon"
+  "evolutions": {
+    "blackweregarurumon": {
+      "trigger_item": "thedigimod:black_digitron"
+    }
+  }
 }

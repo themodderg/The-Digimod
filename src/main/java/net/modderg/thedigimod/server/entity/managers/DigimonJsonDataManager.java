@@ -3,7 +3,6 @@ package net.modderg.thedigimod.server.entity.managers;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonPrimitive;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
@@ -60,18 +59,28 @@ public class DigimonJsonDataManager {
                 );
             }
 
-            if(json.has("digitron")){
-                JsonPrimitive digitron = json.getAsJsonPrimitive("digitron");
-                digimon.setDigitronEvo(digitron.getAsString());
-            }
-
             if(json.has("evolutions")){
 
                 JsonObject evolutions = json.getAsJsonObject("evolutions");
 
-                EvolutionCondition[] conds = evolutions.keySet().stream().map(name -> getEvConditionFromJson(
-                                evolutions.getAsJsonObject(name).getAsJsonObject("conditions"), name, digimon))
-                        .toList().toArray(new EvolutionCondition[0]);
+                EvolutionCondition[] conds = evolutions.keySet().stream().map(name -> {
+                    JsonObject evoEntry = evolutions.getAsJsonObject(name);
+                    // "conditions" is optional — a pure slide evolution (just a
+                    // trigger_item, no stat gates) doesn't need one.
+                    JsonObject conditionsJson = evoEntry.has("conditions")
+                            ? evoEntry.getAsJsonObject("conditions") : new JsonObject();
+
+                    EvolutionCondition cond = getEvConditionFromJson(conditionsJson, name, digimon);
+
+                    // Slide evolution: this entry only happens via an item
+                    // click (EvolutionTriggerItem), never through the normal
+                    // level-up path, regardless of whether its conditions (if
+                    // any) are met — see EvolutionCondition#requiresActiveTrigger.
+                    if (evoEntry.has("trigger_item"))
+                        cond.setTriggerItem(evoEntry.getAsJsonPrimitive("trigger_item").getAsString());
+
+                    return cond;
+                }).toArray(EvolutionCondition[]::new);
 
                 digimon.evolutionConditions = Arrays.stream(conds).peek(cond -> cond.setDigimon(digimon))
                         .toArray(EvolutionCondition[]::new);
