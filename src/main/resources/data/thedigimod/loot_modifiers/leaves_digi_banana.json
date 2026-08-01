@@ -1,0 +1,18 @@
+{
+  "type": "forge:add_item",
+  "conditions": [
+    {
+      "condition": "minecraft:location_check",
+      "predicate": {
+        "block": {
+          "tag": "minecraft:leaves"
+        }
+      }
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.025
+    }
+  ],
+  "item": "thedigimod:digi_banana"
+}

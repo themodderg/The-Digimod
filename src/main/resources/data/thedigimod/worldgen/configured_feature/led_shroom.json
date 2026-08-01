@@ -37,7 +37,7 @@
         },
         {
           "type": "minecraft:rarity_filter",
-          "chance": 6
+          "chance": 24
         }
       ]
     },

@@ -28,7 +28,7 @@ public class DietInit {
             Items.SUGAR, TDItems.DIGI_MEAT.get(), Items.HONEYCOMB, Items.HONEY_BOTTLE);
 
     public final static DigimonDiet ROCK_DIET = new DigimonDiet(
-            TDItems.DIGI_MEAT.get(), Items.COAL, TDBlocks.LED_SHROOM_ITEM.get(), Items.AMETHYST_SHARD);
+            TDItems.DIGI_MEAT.get(), Items.COAL, TDBlocks.LED_SHROOM_ITEM.get(), Items.GOLD_INGOT);
 
     public final static DigimonDiet SEA_DIET = new DigimonDiet(
             TDItems.DIGI_MEAT.get(), TDItems.DIGI_MEAT_BIG.get(), Items.SALMON, TDItems.DIGI_SUSHI.get());
