@@ -27,5 +27,6 @@
   "movement_type": "flyer",
   "baby_digimon": [
     "yuramon"
-  ]
+  ],
+  "egg_type": "plantinsect"
 }

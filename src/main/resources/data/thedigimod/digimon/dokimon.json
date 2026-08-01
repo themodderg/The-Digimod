@@ -27,5 +27,6 @@
   "movement_type": "ground",
   "baby_digimon": [
     "dokimon"
-  ]
+  ],
+  "egg_type": "machine"
 }

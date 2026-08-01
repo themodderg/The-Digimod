@@ -27,5 +27,6 @@
   "movement_type": "ground",
   "baby_digimon": [
     "bubbmon"
-  ]
+  ],
+  "egg_type": "plantinsect"
 }

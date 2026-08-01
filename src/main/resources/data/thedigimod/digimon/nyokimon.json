@@ -32,5 +32,6 @@
   "movement_type": "ground",
   "baby_digimon": [
     "nyokimon"
-  ]
+  ],
+  "egg_type": "wind"
 }

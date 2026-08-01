@@ -27,5 +27,6 @@
   "movement_type": "flyer",
   "baby_digimon": [
     "bommon"
-  ]
+  ],
+  "egg_type": "machine"
 }

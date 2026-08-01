@@ -27,5 +27,6 @@
   "movement_type": "flyer",
   "baby_digimon": [
     "jyarimon"
-  ]
+  ],
+  "egg_type": "dragon"
 }

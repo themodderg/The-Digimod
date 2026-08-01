@@ -1,9 +1,12 @@
 package net.modderg.thedigimod;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -17,6 +20,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
+import net.minecraftforge.registries.RegistryObject;
 import net.modderg.thedigimod.server.block.TDBlocks;
 import net.modderg.thedigimod.client.TDClientConfig;
 import net.modderg.thedigimod.server.TDConfig;
@@ -24,6 +28,7 @@ import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.entity.TDEntities;
 import net.modderg.thedigimod.client.gui.inventory.InitMenu;
 import net.modderg.thedigimod.server.events.EventsBus;
+import net.modderg.thedigimod.server.events.EventsForgeBus;
 import net.modderg.thedigimod.server.goods.AbstractTrainingGood;
 import net.modderg.thedigimod.server.goods.InitGoods;
 import net.modderg.thedigimod.server.item.*;
@@ -33,6 +38,11 @@ import net.modderg.thedigimod.server.projectiles.InitProjectiles;
 import net.modderg.thedigimod.server.sound.DigiSounds;
 import net.modderg.thedigimod.server.worldgen.DMBiomeModifier;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -115,7 +125,10 @@ public class TheDigiMod {
             event.accept(TDItems.DIGIMON_CARD);
             event.accept(TDItems.DIGIMON_BLUE_CARD);
 
-            TDEntities.BABIES.getEntries().forEach(event::accept);
+            // TDEntities.BABIES registers in whatever order TDEntitiesJsonLoad iterates
+            // digimon/*.json in - not a designed order. Sort by each baby's own "xps"
+            // (see #babiesSortedByXp) so a newly added baby digimon slots itself in.
+            babiesSortedByXp().forEach(event::accept);
 
             event.accept(TDItems.DIGI_MEAT_ROTTEN);
             event.accept(TDItems.DIGI_MEAT);
@@ -199,18 +212,10 @@ public class TheDigiMod {
             event.accept(TDItems.CHIP_WORLD_SLASH);
             event.accept(TDItems.CHIP_SECRET_IDENTITY);
 
-            // Same data-type order as everywhere else it's listed (see
-            // DigiviceScreenStats#renderDigimonDataInfo): Dragon, Beast,
-            // Insect/Plant, Aquan, Wind, Machine, Earth, Nightmare, Holy.
-            event.accept(TDBlocks.DIGITAMA_DRAGON_ITEM);
-            event.accept(TDBlocks.DIGITAMA_BEAST_ITEM);
-            event.accept(TDBlocks.DIGITAMA_PLANTINSECT_ITEM);
-            event.accept(TDBlocks.DIGITAMA_AQUAN_ITEM);
-            event.accept(TDBlocks.DIGITAMA_WIND_ITEM);
-            event.accept(TDBlocks.DIGITAMA_MACHINE_ITEM);
-            event.accept(TDBlocks.DIGITAMA_EARTH_ITEM);
-            event.accept(TDBlocks.DIGITAMA_NIGHTMARE_ITEM);
-            event.accept(TDBlocks.DIGITAMA_HOLY_ITEM);
+            // Sorted at runtime by the xp of the baby digimon each digitama
+            // hatches into (see #digitamasSortedByXp) instead of a hand-picked
+            // order, so adding a new digitama/baby never needs a manual reorder.
+            digitamasSortedByXp().forEach(event::accept);
         }
         if(event.getTab() == DigitalCreativeTab.ADMIN_TAB.get()){
             event.accept(TDItemsAdmin.ATTACK_GB);
@@ -244,6 +249,64 @@ public class TheDigiMod {
             event.accept(TDItemsAdmin.HOLY_PACK);
             event.accept(TDItemsAdmin.POOP_PACK);
         }
+    }
+
+    // Every digitama's registry name is "digitama_<egg_type>" (digitama_dragon,
+    // digitama_beast, ...) and every baby digimon json under data/thedigimod/digimon
+    // is tagged with a matching "egg_type" + its "xps". Reading that data at build
+    // time means the creative-tab order always tracks reality: add a new digitama
+    // type, or a new baby to an existing type, and it slots into the right spot
+    // on its own - nobody has to eyeball xp values and re-order this list by hand.
+    private static List<RegistryObject<Item>> digitamasSortedByXp() {
+        List<RegistryObject<Item>> digitamas = List.of(
+                TDBlocks.DIGITAMA_DRAGON_ITEM, TDBlocks.DIGITAMA_BEAST_ITEM,
+                TDBlocks.DIGITAMA_PLANTINSECT_ITEM, TDBlocks.DIGITAMA_AQUAN_ITEM,
+                TDBlocks.DIGITAMA_WIND_ITEM, TDBlocks.DIGITAMA_MACHINE_ITEM,
+                TDBlocks.DIGITAMA_EARTH_ITEM, TDBlocks.DIGITAMA_NIGHTMARE_ITEM,
+                TDBlocks.DIGITAMA_HOLY_ITEM
+        );
+
+        Map<ResourceLocation, JsonElement> digimonJsons = EventsForgeBus.THE_DIGIMON_RELOAD_LISTENER.jsonMap;
+        if (digimonJsons == null)
+            return digitamas; // digimon data not loaded yet (e.g. remote client before sync) - keep declared order
+
+        Map<String, Integer> lowestXpByEggType = new HashMap<>();
+        for (JsonElement element : digimonJsons.values()) {
+            JsonObject json = element.getAsJsonObject();
+            if (json.has("egg_type") && json.has("xps")) {
+                String eggType = json.getAsJsonPrimitive("egg_type").getAsString();
+                int xp = json.getAsJsonArray("xps").get(0).getAsInt();
+                lowestXpByEggType.merge(eggType, xp, Math::min);
+            }
+        }
+
+        List<RegistryObject<Item>> sorted = new ArrayList<>(digitamas);
+        sorted.sort(Comparator.comparingInt(digitama -> {
+            String eggType = digitama.getId().getPath().substring("digitama_".length());
+            // Unknown egg type (no tagged baby found) sorts last rather than crashing.
+            return lowestXpByEggType.getOrDefault(eggType, Integer.MAX_VALUE);
+        }));
+        return sorted;
+    }
+
+    // Every baby digimon item is registered under its species name (see TDEntities
+    // #registerEntitiesFromJsonData), matching its data/thedigimod/digimon/<name>.json
+    // 1:1 - so its "xps" field can be read directly, no separate mapping needed.
+    private static List<RegistryObject<Item>> babiesSortedByXp() {
+        List<RegistryObject<Item>> babies = new ArrayList<>(TDEntities.BABIES.getEntries());
+
+        Map<ResourceLocation, JsonElement> digimonJsons = EventsForgeBus.THE_DIGIMON_RELOAD_LISTENER.jsonMap;
+        if (digimonJsons == null)
+            return babies; // digimon data not loaded yet (e.g. remote client before sync) - keep whatever order we got
+
+        babies.sort(Comparator.comparingInt(baby -> {
+            JsonElement element = digimonJsons.get(baby.getId());
+            // Missing/malformed entry sorts last rather than crashing.
+            if (element == null || !element.getAsJsonObject().has("xps"))
+                return Integer.MAX_VALUE;
+            return element.getAsJsonObject().getAsJsonArray("xps").get(0).getAsInt();
+        }));
+        return babies;
     }
 
     public static final SimpleChannel PACKET_HANDLER = NetworkRegistry.newSimpleChannel(new ResourceLocation(MOD_ID, MOD_ID), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
