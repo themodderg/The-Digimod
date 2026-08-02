@@ -5,11 +5,6 @@
       "conditions": {
         "always_can": "true"
       }
-    },
-    "dracumon": {
-      "conditions": {
-        "mood": "Happy"
-      }
     }
   },
   "xps": [
