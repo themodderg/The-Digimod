@@ -29,6 +29,8 @@ import net.modderg.thedigimod.server.entity.TDEntities;
 import net.modderg.thedigimod.client.gui.inventory.InitMenu;
 import net.modderg.thedigimod.server.events.EventsBus;
 import net.modderg.thedigimod.server.events.EventsForgeBus;
+import net.modderg.thedigimod.server.loot.ModGlobalLootModifiers;
+import net.modderg.thedigimod.server.loot.ModLootConditions;
 import net.modderg.thedigimod.server.goods.AbstractTrainingGood;
 import net.modderg.thedigimod.server.goods.InitGoods;
 import net.modderg.thedigimod.server.item.*;
@@ -81,6 +83,9 @@ public class TheDigiMod {
         DigiSounds.SOUNDS.register(bus);
 
         DigitalParticles.PARTICLE_TYPES.register(bus);
+
+        ModLootConditions.LOOT_CONDITIONS.register(bus);
+        ModGlobalLootModifiers.GLM_SERIALIZERS.register(bus);
 
         MinecraftForge.EVENT_BUS.register(this);
 
