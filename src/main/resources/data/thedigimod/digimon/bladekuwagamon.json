@@ -1,5 +1,6 @@
 {
   "profession": "transporter",
+  "has_emissive_texture": true,
   "diet": "scrap",
   "evolutions": {
     "okuwamon": {

@@ -1,5 +1,6 @@
 {
   "profession": "tree_lover",
+  "has_emissive_texture": true,
   "evolutions": {
     "hookmon": {
       "conditions": {
