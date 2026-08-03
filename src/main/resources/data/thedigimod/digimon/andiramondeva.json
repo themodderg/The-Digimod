@@ -9,14 +9,6 @@
     "height": 2.9
   },
   "default_sp_move": "divine_axe",
-  "anims": [
-    "idle8",
-    "sit13",
-    "walk10",
-    "fly",
-    "attack7",
-    "shoot"
-  ],
   "movement_type": "ground",
   "baby_digimon": [
     "conomon"
