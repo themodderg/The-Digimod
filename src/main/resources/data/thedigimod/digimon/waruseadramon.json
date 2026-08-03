@@ -10,14 +10,6 @@
     "height": 3.0
   },
   "default_sp_move": "ocean_storm",
-  "anims": [
-    "idle5",
-    "sit7",
-    "float2",
-    "float2",
-    "attack6",
-    "shoot"
-  ],
   "movement_type": "swimmer",
   "baby_digimon": [
     "datirimon"
