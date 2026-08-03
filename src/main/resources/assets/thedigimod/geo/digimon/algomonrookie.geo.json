@@ -54,7 +54,7 @@
 				{
 					"name": "body",
 					"parent": "entity",
-					"pivot": [0, 8.1, 0],
+					"pivot": [0, 5.1, 0],
 					"cubes": [
 						{"origin": [-4, 5.1, -4], "size": [8, 3, 8], "uv": [32, 24]}
 					]
