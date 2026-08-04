@@ -79,7 +79,7 @@
     "attack6",
     "shoot"
   ],
-  "movement_type": "ground",
+  "movement_type": "flyer",
   "baby_digimon": [
     "algomon"
   ]

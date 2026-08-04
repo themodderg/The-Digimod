@@ -1,0 +1,58 @@
+{
+  "profession": "tree_lover",
+  "evolutions": {
+    "shimaunimon": {
+      "conditions": {
+        "always_can": "true"
+      }
+    },
+    "bakemon": {
+      "conditions": {
+        "mood": "Sad",
+        "rank": "fail"
+      }
+    },
+    "devidramon": {
+      "conditions": {
+        "mood": "Sad",
+        "max_mistakes": "10",
+        "min_wins": "10",
+        "xp": [
+          "7:50",
+          "1:50"
+        ]
+      }
+    },
+    "devimon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "10",
+        "xp": [
+          "7:100"
+        ]
+      }
+    }
+  },
+  "xps": [
+    7
+  ],
+  "evo_stage": 2,
+  "hitbox": {
+    "width": 1.5,
+    "height": 1.5
+  },
+  "default_sp_move": "bullet",
+  "anims": [
+    "idle5",
+    "sit2",
+    "walk",
+    "fly4",
+    "attack10",
+    "attack10"
+  ],
+  "movement_type": "flyer",
+  "baby_digimon": [
+    "poyomon"
+  ]
+}

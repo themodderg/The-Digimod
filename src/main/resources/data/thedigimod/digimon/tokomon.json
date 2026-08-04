@@ -5,6 +5,11 @@
       "conditions": {
         "always_can": "true"
       }
+    },
+    "tsukaimon": {
+      "conditions": {
+        "mood": "Sad"
+      }
     }
   },
   "xps": [

@@ -20,8 +20,15 @@
 					"parent": "entity",
 					"pivot": [0, 3.26395, 0.19807],
 					"cubes": [
-						{"origin": [-4, 0, -3], "size": [8, 7, 7], "uv": [0, 0]},
-						{"origin": [0, 7, -3], "size": [0, 5, 5], "pivot": [0, 7, -3], "rotation": [-10, 0, 0], "uv": [0, 14]}
+						{"origin": [-4, 0, -3], "size": [8, 7, 7], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "antenna",
+					"parent": "body",
+					"pivot": [0, 7, -3],
+					"cubes": [
+						{"origin": [-1, 7, -3], "size": [1, 5, 5], "pivot": [0, 7, -3], "rotation": [-10, 0, 0], "uv": [0, 14]}
 					]
 				}
 			]
