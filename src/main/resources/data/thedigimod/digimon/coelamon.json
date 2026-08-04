@@ -1,5 +1,14 @@
 {
   "diet": "seafood",
+      "evolutions": {
+        "piranimon": {
+            "conditions": {
+                "xp": [
+                    "3:400"
+                ]
+            }
+        }
+      },
   "xps": [
     3,
     5

@@ -1,5 +1,28 @@
 {
   "diet": "herbivore",
+  "evolutions": {
+    "tonosamagekomon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "50",
+        "xp": [
+          "3:400"
+        ],
+        "rank": "super"
+      }
+    },
+    "ghilliedhumon": {
+        "conditions": {
+            "mood": "Joyful",
+            "max_mistakes": "3",
+            "min_wins": "40",
+            "xp": [
+              "2:350"
+          ]
+       }
+    }
+  },
   "xps": [
     3,
     2
