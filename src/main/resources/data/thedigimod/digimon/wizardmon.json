@@ -1,5 +1,29 @@
 {
   "profession": "tree_lover",
+      "evolutions": {
+        "wisemon": {
+            "conditions": {
+                "mood": "Joyful",
+                "max_mistakes": "1",
+                "min_wins": "40",
+                "xp": [
+                    "8:250"
+                ],
+                "rank": "super"
+            }
+        }
+      },
+        "mephismon": {
+            "conditions": {
+                "mood": "Joyful",
+                "max_mistakes": "6",
+                "min_wins": "36",
+                "xp": [
+                    "7:360"
+                ],
+        "rank": "super"
+            }
+        },
   "xps": [
     7
   ],

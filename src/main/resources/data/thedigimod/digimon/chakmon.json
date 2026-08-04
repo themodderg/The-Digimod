@@ -1,6 +1,19 @@
 {
   "diet": "seafood",
   "profession": "transporter",
+  "evolutions": {
+    "polarbearmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "30",
+        "xp": [
+          "3:400"
+        ],
+        "rank": "super"
+    }
+  }
+},
   "xps": [
     3
   ],

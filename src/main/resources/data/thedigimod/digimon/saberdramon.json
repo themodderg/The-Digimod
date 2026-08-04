@@ -1,5 +1,18 @@
 {
   "has_emissive_texture": true,
+    "evolutions": {
+    "karatenmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "45",
+        "xp": [
+            "4:200",
+            "7:200"
+        ]
+      }
+    }
+  },
   "diet": "carnivore",
   "xps": [
     7,

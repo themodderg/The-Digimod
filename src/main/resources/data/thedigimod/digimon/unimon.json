@@ -1,5 +1,18 @@
 {
   "has_emissive_texture": true,
+  "evolutions": {
+    "piccolomon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "15",
+        "min_wins": "40",
+        "xp": [
+          "8:200",
+          "4:200"
+        ]
+      }
+    }
+  },
   "xps": [
     1,
     4
