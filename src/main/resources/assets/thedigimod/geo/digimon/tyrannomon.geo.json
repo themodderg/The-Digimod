@@ -3,7 +3,7 @@
 	"minecraft:geometry": [
 		{
 			"description": {
-				"identifier": "geometry.tyrannomon",
+				"identifier": "geometry.unknown",
 				"texture_width": 82,
 				"texture_height": 120,
 				"visible_bounds_width": 4,
@@ -87,7 +87,6 @@
 					"name": "jaw",
 					"parent": "head",
 					"pivot": [0, 25, -2],
-					"rotation": [10, 0, 0],
 					"cubes": [
 						{"origin": [-6, 23, -12], "size": [12, 1, 10], "inflate": -0.01, "uv": [0, 90]},
 						{"origin": [-6, 22, -12], "size": [12, 3, 10], "inflate": -0.01, "uv": [31, 40]}
