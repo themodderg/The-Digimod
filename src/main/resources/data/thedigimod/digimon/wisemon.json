@@ -1,0 +1,24 @@
+{
+  "profession": "tree_lover",
+  "xps": [
+    8
+  ],
+  "evo_stage": 4,
+  "hitbox": {
+    "width": 2.625,
+    "height": 3.375
+  },
+  "default_sp_move": "divine_axe",
+  "anims": [
+    "idle10",
+    "sit3",
+    "float",
+    "float2",
+    "attack5",
+    "shoot"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "kiimon"
+  ]
+}

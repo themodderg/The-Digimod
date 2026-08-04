@@ -1,5 +1,19 @@
 {
   "profession": "farmer",
+    "evolutions": {
+    "lilimon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "50",
+        "xp": [
+          "2:200",
+          "4:200"
+        ],
+        "rank": "super"
+      }
+    }
+  },
   "xps": [
     8,
     2

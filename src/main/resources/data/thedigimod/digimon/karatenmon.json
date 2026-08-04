@@ -1,0 +1,25 @@
+{
+  "profession": "miner",
+  "xps": [
+    4,
+    7
+  ],
+  "evo_stage": 4,
+  "hitbox": {
+    "width": 1.375,
+    "height": 3.0
+  },
+  "default_sp_move": "mach_tornado",
+  "anims": [
+    "idle3",
+    "sit6",
+    "walk7",
+    "float2",
+    "attack8",
+    "shoot6"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "nyokimon"
+  ]
+}
