@@ -1,6 +1,6 @@
 {
   "evolutions": {
-    "shoutmonx3": {
+    "shoutmonx5": {
       "conditions": {
         "mood": "Joyful",
         "max_mistakes": "5",

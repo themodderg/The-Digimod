@@ -10,7 +10,7 @@
     "height": 1.5
   },
   "default_sp_move": "disc_attack",
-  "movement_type": "ground",
+  "movement_type": "flyer",
   "baby_digimon": [
     "datirimon"
   ]

@@ -36,6 +36,19 @@
         "mood": "Sad",
         "rank": "fail"
       }
+    },
+    "shoutmonx3": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "15",
+        "xp": [
+          "0:45",
+          "2:15",
+          "5:40"
+        ],
+        "rank": "super"
+      }
     }
   },
   "xps": [
