@@ -15,7 +15,10 @@ public class ModSpawnRules {
             BlockPos pos,
             RandomSource random
     ) {
-        return level.getBlockState(pos.below())
-                .is(ModTags.Blocks.SPAWN_ALLOW_BLOCKS);
+        boolean allowed = level.getBlockState(pos.below()).is(ModTags.Blocks.SPAWN_ALLOW_BLOCKS);
+
+        SpawnDebugDump.logAttempt(type, level, pos, allowed);
+
+        return allowed;
     }
 }

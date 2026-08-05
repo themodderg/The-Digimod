@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#thedigimod:spawns/baby_cave",
+    "#thedigimod:spawns/rookies/cave_biomes",
+    "#thedigimod:spawns/champions/cave_biomes",
+    "#thedigimod:spawns/ultimates/cave_biomes"
+  ]
+}

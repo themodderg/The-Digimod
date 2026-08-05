@@ -1,6 +1,7 @@
 package net.modderg.thedigimod.server.entity;
 
 import net.modderg.thedigimod.server.tags.ModTags;
+import net.modderg.thedigimod.server.world.spawn.ModSpawnRules;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -794,8 +795,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         RandomSource random
     ) {
     return TDConfig.CAN_SPAWN_DIGIMON.get()
-        && level.getBlockState(pos.below())
-               .is(ModTags.Blocks.SPAWN_ALLOW_BLOCKS);
+        && ModSpawnRules.canSpawnOnAllowedBlocks(type, level, spawnType, pos, random);
     }
 
 
@@ -1665,10 +1665,10 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     if (!TDConfig.CAN_SPAWN_DIGIMON.get())
         return false;
 
-    BlockPos pos = this.blockPosition();
+    @SuppressWarnings("unchecked")
+    EntityType<? extends Mob> selfType = (EntityType<? extends Mob>) this.getType();
 
-    if (!level.getBlockState(pos.below())
-            .is(ModTags.Blocks.SPAWN_ALLOW_BLOCKS))
+    if (!ModSpawnRules.canSpawnOnAllowedBlocks(selfType, level, spawnType, this.blockPosition(), this.random))
         return false;
 
     return super.checkSpawnRules(level, spawnType);
