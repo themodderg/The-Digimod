@@ -10,7 +10,7 @@
 						"vector": [0, "5*(math.cos(query.anim_time*45*2+150))*1", "-9*(math.cos(query.anim_time*45*2+150))*1"]
 					},
 					"position": {
-						"vector": ["3*(math.sin(query.anim_time*45*2))*1", "1*(math.sin(query.anim_time*45*))*1", 0]
+						"vector": ["3*(math.sin(query.anim_time*45*2))*1", "1*(math.sin(query.anim_time*45*2))*1", 0]
 					}
 				},
 				"arm1": {
@@ -70,7 +70,7 @@
 				}
 			}
 		},
-		"float": {
+		"fly": {
 			"loop": true,
 			"animation_length": 4,
 			"bones": {
@@ -79,7 +79,7 @@
 						"vector": [0, "5*(math.cos(query.anim_time*45*2+150))*1", "-9*(math.cos(query.anim_time*45*2+150))*1"]
 					},
 					"position": {
-						"vector": ["3*(math.sin(query.anim_time*45*2))*1", "1*(math.sin(query.anim_time*45*))*1", 0]
+						"vector": ["3*(math.sin(query.anim_time*45*2))*1", "1*(math.sin(query.anim_time*45*2))*1", 0]
 					}
 				},
 				"body": {
@@ -156,7 +156,7 @@
 						"vector": [0, "5*(math.cos(query.anim_time*45*2+150))*1", "-9*(math.cos(query.anim_time*45*2+150))*1"]
 					},
 					"position": {
-						"vector": ["3*(math.sin(query.anim_time*45*2))*1", "1*(math.sin(query.anim_time*45*))*1", 0]
+						"vector": ["3*(math.sin(query.anim_time*45*2))*1", "1*(math.sin(query.anim_time*45*2))*1", 0]
 					}
 				},
 				"body": {

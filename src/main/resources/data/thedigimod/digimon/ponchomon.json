@@ -24,7 +24,7 @@
   },
   "default_sp_move": "mach_tornado",
   "profession": "farmer",
-  "movement_type": "ground",
+  "movement_type": "flyer",
   "baby_digimon": [
     "yuramon"
   ]

@@ -1319,38 +1319,90 @@
 			"loop": true,
 			"bones": {
 				"body": {
-					"rotation": {
-						"vector": [-22.5, 0, 0]
-					},
-					"position": {
-						"vector": [0, -2, 0]
-					}
+					"rotation": [-22.5, 0, 0],
+					"position": [0, -2, 0]
 				},
 				"head": {
-					"rotation": {
-						"vector": [27.5, 0, 0]
-					}
+					"rotation": [27.5, 0, 0]
 				},
 				"leg3": {
-					"rotation": {
-						"vector": [-60, 0, 0]
-					},
-					"position": {
-						"vector": [0, -3, -1]
-					}
+					"rotation": [-60, 0, 0],
+					"position": [0, -3, -1]
 				},
 				"leg4": {
-					"rotation": {
-						"vector": [-60, 0, 0]
-					},
-					"position": {
-						"vector": [0, -3, -1]
-					}
+					"rotation": [-60, 0, 0],
+					"position": [0, -3, -1]
 				},
 				"tail": {
-					"rotation": {
-						"vector": [27.5, 0, 0]
-					}
+					"rotation": [27.5, 0, 0]
+				}
+			}
+		},
+		"sit18": {
+			"loop": true,
+			"bones": {
+				"body": {
+					"rotation": [-22.5, 0, 0],
+					"position": [0, -2, 0]
+				},
+				"head": {
+					"rotation": [27.5, 0, 0]
+				},
+				"leg3": {
+					"rotation": [-60, 0, 0],
+					"position": [0, -3, -1]
+				},
+				"leg4": {
+					"rotation": [-60, 0, 0],
+					"position": [0, -3, -1]
+				},
+				"tail": {
+					"rotation": [27.5, 0, 0]
+				},
+				"entity": {
+					"position": [0, -12, 0]
+				},
+				"arm": {
+					"rotation": [0, 0, 15]
+				},
+				"arm2": {
+					"rotation": [0, 0, -20]
+				},
+				"leg": {
+					"rotation": [-54.4852, 10.129, -7.5979]
+				},
+				"leg2": {
+					"rotation": [-51.0114, -6.1086, 4.4694]
+				}
+			}
+		},
+		"sit19": {
+			"loop": true,
+			"bones": {
+				"leg": {
+					"rotation": [-90, 0, 0]
+				},
+				"leg2": {
+					"rotation": [-92.5, 0, 0]
+				},
+				"body": {
+					"rotation": [-5, 0, 0]
+				},
+				"preleg": {
+					"rotation": [15, 0, 0]
+				},
+				"preleg2": {
+					"rotation": [10, 0, 0]
+				},
+				"entity": {
+					"rotation": [5, 0, 0],
+					"position": [0, -12, 0]
+				},
+				"arm": {
+					"rotation": [-24.0274, 19.2697, 8.7407]
+				},
+				"arm2": {
+					"rotation": [-34.0724, -8.5372, -12.3797]
 				}
 			}
 		},
