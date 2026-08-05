@@ -3,7 +3,7 @@
 	"minecraft:geometry": [
 		{
 			"description": {
-				"identifier": "geometry.unknown",
+				"identifier": "geometry.siesamon",
 				"texture_width": 160,
 				"texture_height": 150,
 				"visible_bounds_width": 6,
@@ -47,7 +47,7 @@
 					]
 				},
 				{
-					"name": "arm",
+					"name": "arm2",
 					"parent": "body",
 					"pivot": [-6.1, 40.9, 1.6],
 					"cubes": [
@@ -66,7 +66,7 @@
 				},
 				{
 					"name": "weapon",
-					"parent": "arm",
+					"parent": "arm2",
 					"pivot": [-18.14613, 25.58994, -6.23346],
 					"cubes": [
 						{"origin": [-18.24613, 20.58994, -51.73346], "size": [1, 10, 63], "pivot": [-18.14613, 25.58994, -6.23346], "rotation": [-50, 0, 20], "uv": [0, 31]},
@@ -74,7 +74,7 @@
 					]
 				},
 				{
-					"name": "arm2",
+					"name": "arm",
 					"parent": "body",
 					"pivot": [6.1, 40.8, 1.6],
 					"cubes": [
@@ -90,7 +90,7 @@
 				},
 				{
 					"name": "weapon2",
-					"parent": "arm2",
+					"parent": "arm",
 					"pivot": [18.70147, 24.64894, -2.06859],
 					"cubes": [
 						{"origin": [15.20147, 19.14894, -10.06859], "size": [7, 11, 4], "pivot": [18.70147, 24.64894, -2.06859], "rotation": [-90, -40, 70], "uv": [130, 82], "mirror": true},
@@ -123,7 +123,7 @@
 					]
 				},
 				{
-					"name": "leg",
+					"name": "leg2",
 					"parent": "entity",
 					"pivot": [-4.5, 24.5, 1.5],
 					"cubes": [
@@ -136,7 +136,7 @@
 					]
 				},
 				{
-					"name": "leg2",
+					"name": "leg",
 					"parent": "entity",
 					"pivot": [4.5, 24.5, 1.5],
 					"cubes": [

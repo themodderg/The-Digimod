@@ -16,7 +16,7 @@
 					"pivot": [0, 0, 0]
 				},
 				{
-					"name": "leg",
+					"name": "leg2",
 					"parent": "entity",
 					"pivot": [-4, 20.5, 1.5],
 					"cubes": [
@@ -29,7 +29,7 @@
 					]
 				},
 				{
-					"name": "leg2",
+					"name": "leg",
 					"parent": "entity",
 					"pivot": [4, 20.5, 1.5],
 					"cubes": [
@@ -70,7 +70,7 @@
 					]
 				},
 				{
-					"name": "arm",
+					"name": "arm2",
 					"parent": "body",
 					"pivot": [-5.1, 33.5, 1.6],
 					"cubes": [
@@ -88,7 +88,7 @@
 					]
 				},
 				{
-					"name": "arm2",
+					"name": "arm",
 					"parent": "body",
 					"pivot": [5.1, 33.5, 1.6],
 					"cubes": [

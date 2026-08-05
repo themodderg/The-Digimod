@@ -4,8 +4,8 @@
 		{
 			"description": {
 				"identifier": "geometry.monimon",
-				"texture_width": 64,
-				"texture_height": 64,
+				"texture_width": 50,
+				"texture_height": 40,
 				"visible_bounds_width": 2,
 				"visible_bounds_height": 2.5,
 				"visible_bounds_offset": [0, 0.75, 0]
@@ -20,12 +20,12 @@
 					"parent": "entity",
 					"pivot": [0, 0, 0],
 					"cubes": [
-						{"origin": [3.5, 0, -5.5], "size": [3, 2, 3], "uv": [0, 30]},
-						{"origin": [3.5, 0, 2.5], "size": [3, 2, 3], "uv": [0, 30]},
-						{"origin": [-6.5, 0, -5.5], "size": [3, 2, 3], "uv": [0, 30]},
-						{"origin": [-6.5, 0, 2.5], "size": [3, 2, 3], "uv": [0, 30]},
+						{"origin": [3.5, 0, -5.5], "size": [3, 2, 3], "uv": [37, 1]},
+						{"origin": [3.5, 0, 2.5], "size": [3, 2, 3], "uv": [37, 1]},
+						{"origin": [-6.5, 0, -5.5], "size": [3, 2, 3], "uv": [37, 1]},
+						{"origin": [-6.5, 0, 2.5], "size": [3, 2, 3], "uv": [37, 1]},
 						{"origin": [-6.5, 2, -5.5], "size": [13, 10, 11], "uv": [0, 0]},
-						{"origin": [-7.5, 11, 0], "size": [15, 9, 0], "uv": [0, 21]}
+						{"origin": [-7.5, 11, 0], "size": [15, 9, 1], "uv": [0, 21]}
 					]
 				}
 			]
