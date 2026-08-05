@@ -28,3 +28,7 @@ src/test
 
 # Files from Forge MDK
 forge*changelog.txt
+
+# Editor backups
+*~
+*.bak
