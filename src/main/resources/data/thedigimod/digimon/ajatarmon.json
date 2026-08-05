@@ -12,7 +12,7 @@
   "default_sp_move": "deadly_sting",
   "anims": [
     "idle",
-    "sit9",
+    "sit18",
     "walk10",
     "float",
     "attack",

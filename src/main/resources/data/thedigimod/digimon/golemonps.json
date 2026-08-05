@@ -12,7 +12,7 @@
   "default_sp_move": "gliding_rocks",
   "anims": [
     "idle5",
-    "sit3",
+    "sit19",
     "walk",
     "float2",
     "attack6",
