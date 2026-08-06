@@ -13,7 +13,7 @@
   "default_sp_move": "x_attack",
   "anims": [
     "idle5",
-    "sit14",
+    "sit20",
     "walk5",
     "fly",
     "attack12",
@@ -24,5 +24,6 @@
     "jyarimon",
     "bubbmon",
     "punimon"
-  ]
+  ],
+  "has_emissive_texture": true
 }
