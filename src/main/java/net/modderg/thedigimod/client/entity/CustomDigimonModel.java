@@ -61,6 +61,8 @@ public class CustomDigimonModel<D extends DigimonEntity> extends GeoModel<Digimo
     public RenderType getRenderType(DigimonEntity animatable, ResourceLocation texture) {
         if(animatable.isEvolving())
             return CustomRenderType.getEvolvingBlend(texture);
+        if(animatable.isTranslucent)
+            return RenderType.entityTranslucent(texture);
         return super.getRenderType(animatable, texture);
     }
 }
