@@ -464,6 +464,18 @@
   "key.thedigimod.command.work": "Command: Work",
   "hud.thedigimod.command_ready": "Ctrl+1-8: Command",
 
+  "tooltip.thedigimod.command.attack": "Attack\nOrder every nearby owned digimon to target this entity.",
+  "tooltip.thedigimod.command.sit": "Sit\nStay put and stop everything until told otherwise.",
+  "tooltip.thedigimod.command.follow": "Follow\nStick close to you.",
+  "tooltip.thedigimod.command.fly": "Fly\nToggle flight for digimon that can fly.",
+  "tooltip.thedigimod.command.eat": "Eat\nEat from held food or nearby food items.",
+  "tooltip.thedigimod.command.teleport": "Come Here\nTeleport to your position.",
+  "tooltip.thedigimod.command.wander": "Wander\nRoam freely near their current spot.",
+  "tooltip.thedigimod.command.work": "Work\nDo the assigned job (mine, chop, farm, etc.).",
+  "tooltip.thedigimod.command.inventory": "Inventory\nOpen this digimon's inventory.",
+  "tooltip.thedigimod.command.memory": "Memory\nReturn this digimon to your digivice memory.",
+  "tooltip.thedigimod.command.line": "Evolution Line\nView this digimon's evolution tree.",
+
   "advancements.thedigimod.root": "Digital World",
   "advancements.thedigimod.root.description": "This digital world is filled with Digimon",
   "advancements.thedigimod.collection_vtamer" : "Collector: V-Tamer I",
