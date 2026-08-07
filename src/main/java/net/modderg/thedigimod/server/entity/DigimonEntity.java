@@ -1241,7 +1241,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         return true;
     }
 
-    int baby1Evolve = 4800;
+    int baby1Evolve = TDConfig.BABY1_EVOLUTION_SECONDS.get() * 20;
     @Override
     public void tick() {
         checkChangeStats();
