@@ -2,6 +2,7 @@ package net.modderg.thedigimod.client.gui;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
@@ -79,6 +80,7 @@ public class DigiviceScreenCommands {
                         PacketInit.sendToServer(new CToSAttackCommandPacket(entity.getId()));
         });
 
+        attButton.setTooltip(Tooltip.create(Component.translatable("tooltip.thedigimod.command.attack")));
         screen.addRenderableWidget(attButton);
     }
 
@@ -92,6 +94,7 @@ public class DigiviceScreenCommands {
                     Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
                 });
 
+        attButton.setTooltip(Tooltip.create(Component.translatable("tooltip.thedigimod.command.sit")));
         screen.addRenderableWidget(attButton);
     }
 
@@ -105,6 +108,7 @@ public class DigiviceScreenCommands {
                     Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
                 });
 
+        attButton.setTooltip(Tooltip.create(Component.translatable("tooltip.thedigimod.command.follow")));
         screen.addRenderableWidget(attButton);
     }
 
@@ -118,6 +122,7 @@ public class DigiviceScreenCommands {
                     Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
                 });
 
+        attButton.setTooltip(Tooltip.create(Component.translatable("tooltip.thedigimod.command.fly")));
         screen.addRenderableWidget(attButton);
     }
 
@@ -131,6 +136,7 @@ public class DigiviceScreenCommands {
                     Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
                 });
 
+        attButton.setTooltip(Tooltip.create(Component.translatable("tooltip.thedigimod.command.eat")));
         screen.addRenderableWidget(attButton);
     }
 
@@ -144,6 +150,7 @@ public class DigiviceScreenCommands {
                     Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
                 });
 
+        attButton.setTooltip(Tooltip.create(Component.translatable("tooltip.thedigimod.command.teleport")));
         screen.addRenderableWidget(attButton);
     }
 
@@ -157,6 +164,7 @@ public class DigiviceScreenCommands {
                     Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
                 });
 
+        attButton.setTooltip(Tooltip.create(Component.translatable("tooltip.thedigimod.command.wander")));
         screen.addRenderableWidget(attButton);
     }
 
@@ -170,6 +178,7 @@ public class DigiviceScreenCommands {
                     Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
                 });
 
+        attButton.setTooltip(Tooltip.create(Component.translatable("tooltip.thedigimod.command.work")));
         screen.addRenderableWidget(attButton);
     }
 
@@ -182,6 +191,7 @@ public class DigiviceScreenCommands {
                     Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
                 });
 
+        attButton.setTooltip(Tooltip.create(Component.translatable("tooltip.thedigimod.command.inventory")));
         screen.addRenderableWidget(attButton);
     }
 
@@ -197,6 +207,7 @@ public class DigiviceScreenCommands {
                     Minecraft.getInstance().player.playNotifySound(DigiSounds.COMMAND_SOUND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
                 });
 
+        attButton.setTooltip(Tooltip.create(Component.translatable("tooltip.thedigimod.command.memory")));
         screen.addRenderableWidget(attButton);
     }
 
@@ -207,6 +218,7 @@ public class DigiviceScreenCommands {
         ImageButton attButton = new CommandImageButton(24, 46, 20, 20, 0, 0, 0, LINEBUTTON, 20, 20,
                 (button) -> Minecraft.getInstance().setScreen(new DigiviceEvoTreeScreen(Component.empty(), (DigimonEntity) cd)));
 
+        attButton.setTooltip(Tooltip.create(Component.translatable("tooltip.thedigimod.command.line")));
         screen.addRenderableWidget(attButton);
     }
 }
