@@ -14,7 +14,7 @@
         "rank": "super"
       }
     }
-},
+  },
   "xps": [
     3
   ],
@@ -34,7 +34,6 @@
   ],
   "movement_type": "swimmer",
   "baby_digimon": [
-    "datirimon",
     "puyomon"
   ]
 }

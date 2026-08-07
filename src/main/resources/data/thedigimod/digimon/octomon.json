@@ -21,5 +21,6 @@
   "movement_type": "swimmer",
   "baby_digimon": [
     "puyomon"
-  ]
+  ],
+  "has_emissive_texture": true
 }

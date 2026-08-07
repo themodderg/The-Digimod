@@ -99,6 +99,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     private int poopTicks = -1;
 
     public boolean isEmissive = false;
+    public boolean isTranslucent = false;
 
     public MoodManager moodManager = new MoodManager(this);
 
@@ -1668,10 +1669,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     @SuppressWarnings("unchecked")
     EntityType<? extends Mob> selfType = (EntityType<? extends Mob>) this.getType();
 
-    if (!ModSpawnRules.canSpawnOnAllowedBlocks(selfType, level, spawnType, this.blockPosition(), this.random))
-        return false;
-
-    return super.checkSpawnRules(level, spawnType);
+    return ModSpawnRules.canSpawnOnAllowedBlocks(selfType, level, spawnType, this.blockPosition(), this.random);
     }
 
 }

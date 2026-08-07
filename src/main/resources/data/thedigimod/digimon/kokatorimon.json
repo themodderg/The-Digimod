@@ -18,7 +18,5 @@
     "shoot"
   ],
   "movement_type": "ground",
-  "baby_digimon": [
-    "nyokimon"
-  ]
+  "baby_digimon": []
 }

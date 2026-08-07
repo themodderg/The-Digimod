@@ -287,7 +287,7 @@
 					]
 				},
 				{
-					"name": "headset",
+					"name": "cubeset",
 					"parent": "head",
 					"pivot": [0, 25.34963, 1.18125],
 					"cubes": [

@@ -1,26 +1,26 @@
 {
-    "profession": "miner",
+  "profession": "miner",
   "diet": "seafood",
-    "xps": [
-        3,
-        6
-    ],
-    "evo_stage": 3,
-    "hitbox": {
-        "width": 3.125,
-        "height": 2.312
-    },
-    "default_sp_move": "gliding_rocks",
-    "anims": [
-        "idle3",
-        "sit7",
-        "walk5",
-        "float",
-        "attack3",
-        "shoot"
-    ],
-    "movement_type": "ground",
-    "baby_digimon": [
-        "datirimon"
-    ]
+  "xps": [
+    3,
+    6
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 3.125,
+    "height": 2.312
+  },
+  "default_sp_move": "gliding_rocks",
+  "anims": [
+    "idle3",
+    "sit7",
+    "walk5",
+    "float",
+    "attack3",
+    "shoot"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "datirimon"
+  ]
 }

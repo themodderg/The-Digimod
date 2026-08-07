@@ -13,14 +13,14 @@
       }
     },
     "ghilliedhumon": {
-        "conditions": {
-            "mood": "Joyful",
-            "max_mistakes": "3",
-            "min_wins": "40",
-            "xp": [
-              "2:350"
-          ]
-       }
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "3",
+        "min_wins": "40",
+        "xp": [
+          "2:350"
+        ]
+      }
     }
   },
   "xps": [
@@ -36,5 +36,6 @@
   "movement_type": "flyer",
   "baby_digimon": [
     "datirimon"
-  ]
+  ],
+  "has_translucent_texture": true
 }

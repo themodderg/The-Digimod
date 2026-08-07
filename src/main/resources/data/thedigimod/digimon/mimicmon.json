@@ -35,5 +35,6 @@
   "movement_type": "ground",
   "baby_digimon": [
     "poyomon"
-  ]
+  ],
+  "has_translucent_texture": true
 }

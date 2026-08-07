@@ -4,7 +4,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.AABB;
 import net.minecraftforge.network.NetworkEvent;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
 import oshi.util.tuples.Pair;
@@ -33,10 +32,7 @@ public class CToSEatCommandPacket {
                 if(player.level().getEntity(id) instanceof DigimonEntity cd)
                     giveFoodToDigimon(cd, player);
             } else {
-                AABB searchArea = new AABB(player.blockPosition()).inflate(15d);
-
-                player.level().getEntitiesOfClass(DigimonEntity.class, searchArea).stream().filter(d -> d.isOwnedBy(player))
-                        .forEach(d-> giveFoodToDigimon(d, player));
+                CommandRange.ownedLoaded(player).forEach(d -> giveFoodToDigimon(d, player));
             }
         });
     }

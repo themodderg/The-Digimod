@@ -1,6 +1,6 @@
 {
   "diet": "seafood",
-    "evolutions": {
+  "evolutions": {
     "shawujinmon": {
       "conditions": {
         "mood": "Joyful",
@@ -36,5 +36,6 @@
   "movement_type": "swimmer",
   "baby_digimon": [
     "datirimon"
-  ]
+  ],
+  "has_translucent_texture": true
 }

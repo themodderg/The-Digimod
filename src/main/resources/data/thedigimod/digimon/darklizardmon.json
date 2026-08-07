@@ -35,7 +35,8 @@
   ],
   "movement_type": "ground",
   "baby_digimon": [
-    "botamon"
+    "botamon",
+    "sunamon"
   ],
-  "passive" : "fire_immune"
+  "passive": "fire_immune"
 }

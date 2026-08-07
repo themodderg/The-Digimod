@@ -90,7 +90,7 @@
 						"4.0": [0, 0, "-12+12*(math.sin(query.anim_time*90*1+50))*1"]
 					}
 				},
-				"head_rot": {
+				"cube_rot": {
 					"rotation": [22.5, 0, 0]
 				}
 			}

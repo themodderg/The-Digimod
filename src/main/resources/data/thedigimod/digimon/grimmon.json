@@ -7,12 +7,11 @@
         "mood": "Joyful",
         "max_mistakes": "5",
         "min_wins": "50",
-        "xp": [
-        ],
+        "xp": [],
         "rank": "super"
       }
     }
-},
+  },
   "xps": [
     7,
     5
@@ -35,5 +34,7 @@
   "movement_type": "ground",
   "baby_digimon": [
     "kuramon"
-  ]
+  ],
+  "has_emissive_texture": true,
+  "has_translucent_texture": true
 }

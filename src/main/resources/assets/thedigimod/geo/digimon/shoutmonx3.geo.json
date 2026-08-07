@@ -6,7 +6,7 @@
 				"identifier": "geometry.unknown",
 				"texture_width": 130,
 				"texture_height": 110,
-				"visible_bounds_width": 5,
+				"visible_bounds_width": 6,
 				"visible_bounds_height": 4.5,
 				"visible_bounds_offset": [0, 1.75, 0]
 			},

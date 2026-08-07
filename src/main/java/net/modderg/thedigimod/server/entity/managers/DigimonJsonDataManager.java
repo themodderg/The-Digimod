@@ -28,6 +28,9 @@ public class DigimonJsonDataManager {
             if(json.has("has_emissive_texture"))
                 digimon.isEmissive = json.getAsJsonPrimitive("has_emissive_texture").getAsBoolean();
 
+            if(json.has("has_translucent_texture"))
+                digimon.isTranslucent = json.getAsJsonPrimitive("has_translucent_texture").getAsBoolean();
+
             if(json.has("evo_stage")){
                 int stage = json.getAsJsonPrimitive("evo_stage").getAsInt();
                 digimon.setEvoStage(stage);

@@ -1,26 +1,25 @@
 {
-    "has_emissive_texture": false,
-    "profession": "miner",
-    "xps": [
-        7
-    ],
-    "evo_stage": 3,
-    "hitbox": {
-        "width": 1,
-        "height": 2.75
-    },
-    "default_sp_move": "death_claw",
-    "anims": [
-        "idle3",
-        "sit6",
-        "walk7",
-        "fly4",
-        "attack5",
-        "shoot6"
-    ],
-    "movement_type": "ground",
-    "baby_digimon": [
-    "poyomon",
-    "kiimon"
-    ]
+  "has_emissive_texture": true,
+  "profession": "miner",
+  "xps": [
+    7
+  ],
+  "evo_stage": 3,
+  "hitbox": {
+    "width": 1,
+    "height": 2.75
+  },
+  "default_sp_move": "death_claw",
+  "anims": [
+    "idle3",
+    "sit6",
+    "walk7",
+    "fly4",
+    "attack5",
+    "shoot6"
+  ],
+  "movement_type": "ground",
+  "baby_digimon": [
+    "poyomon"
+  ]
 }

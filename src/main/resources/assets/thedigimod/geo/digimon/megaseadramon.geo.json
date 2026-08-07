@@ -29,14 +29,14 @@
 					]
 				},
 				{
-					"name": "head_rot",
+					"name": "cube_rot",
 					"parent": "neck",
 					"pivot": [0, 11.28195, -24.33212],
 					"rotation": [45, 0, 0]
 				},
 				{
 					"name": "head",
-					"parent": "head_rot",
+					"parent": "cube_rot",
 					"pivot": [0, 11.28195, -24.33212],
 					"cubes": [
 						{"origin": [-5, 8.75496, -47.29191], "size": [10, 8, 25], "uv": [0, 0]},

@@ -8,13 +8,13 @@
         "max_mistakes": "5",
         "min_wins": "40",
         "xp": [
-         "5:250",
-         "4:250"
+          "5:250",
+          "4:250"
         ],
         "rank": "super"
       }
     }
-},
+  },
   "xps": [
     4,
     5
@@ -29,5 +29,6 @@
   "movement_type": "flyer",
   "baby_digimon": [
     "bommon"
-  ]
+  ],
+  "has_emissive_texture": true
 }

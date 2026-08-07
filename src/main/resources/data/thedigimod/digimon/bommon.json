@@ -28,5 +28,6 @@
   "baby_digimon": [
     "bommon"
   ],
-  "egg_type": "machine"
+  "egg_type": "machine",
+  "has_emissive_texture": true
 }
