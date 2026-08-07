@@ -17,7 +17,7 @@
     "attack5",
     "shoot"
   ],
-  "movement_type": "ground",
+  "movement_type": "flyer",
   "baby_digimon": [
     "kiimon"
   ]
