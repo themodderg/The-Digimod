@@ -4,8 +4,8 @@
 		{
 			"description": {
 				"identifier": "geometry.cherrymon",
-				"texture_width": 256,
-				"texture_height": 256,
+				"texture_width": 170,
+				"texture_height": 130,
 				"visible_bounds_width": 5,
 				"visible_bounds_height": 4.5,
 				"visible_bounds_offset": [0, 1.75, 0]
@@ -133,7 +133,7 @@
 						{"origin": [-11, 35, 15], "size": [25, 12, 3], "uv": [78, 49]},
 						{"origin": [-13, 39, -13], "size": [26, 15, 26], "uv": [0, 49]},
 						{"origin": [-10, 26, -10], "size": [20, 7, 20], "uv": [26, 96]},
-						{"origin": [-6, 12, -9.25], "size": [12, 7, 0], "uv": [0, 24]},
+						{"origin": [-6, 12, -9.25], "size": [12, 7, 1], "uv": [136, 56]},
 						{"origin": [-9, 6, -9], "size": [18, 26, 18], "uv": [86, 72]}
 					]
 				},
@@ -142,10 +142,10 @@
 					"parent": "body",
 					"pivot": [0, 30.5, 0],
 					"cubes": [
-						{"origin": [-16, 29, -16], "size": [0, 3, 32], "pivot": [0, 30.5, 0], "rotation": [0, -90, 0], "uv": [97, 32]},
-						{"origin": [16, 29, -16], "size": [0, 3, 32], "uv": [97, 32]},
-						{"origin": [-16, 29, -16], "size": [0, 3, 32], "uv": [97, 32]},
-						{"origin": [16, 29, -16], "size": [0, 3, 32], "pivot": [0, 30.5, 0], "rotation": [0, -90, 0], "uv": [97, 32]}
+						{"origin": [-16, 29, -16], "size": [1, 3, 32], "pivot": [0, 30.5, 0], "rotation": [0, -90, 0], "uv": [102, 32]},
+						{"origin": [16, 29, -16], "size": [1, 3, 32], "uv": [102, 32]},
+						{"origin": [-16, 29, -16], "size": [1, 3, 32], "uv": [102, 32]},
+						{"origin": [16, 29, -16], "size": [1, 3, 32], "pivot": [0, 30.5, 0], "rotation": [0, -90, 0], "uv": [102, 32]}
 					]
 				},
 				{
