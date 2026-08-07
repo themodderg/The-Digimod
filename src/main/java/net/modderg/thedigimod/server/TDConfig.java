@@ -15,6 +15,8 @@ public class TDConfig {
     public static final ForgeConfigSpec.ConfigValue<Integer> CHAMPION_EVOLUTION_LEVEL;
     public static final ForgeConfigSpec.ConfigValue<Integer> ULTIMATE_EVOLUTION_LEVEL;
 
+    public static final ForgeConfigSpec.ConfigValue<Integer> BABY1_EVOLUTION_SECONDS;
+
     public static final ForgeConfigSpec.ConfigValue<Integer> CHANCE_DROP_BABY;
     public static final ForgeConfigSpec.ConfigValue<Integer> CHANCE_DROP_MOVE_CHIP;
     public static final ForgeConfigSpec.ConfigValue<Integer> CHANCE_DROP_FOOD;
@@ -64,6 +66,10 @@ public class TDConfig {
                 .define("champion evolution level:", 20);
         ULTIMATE_EVOLUTION_LEVEL = BUILDER
                 .define("ultimate evolution level:", 40);
+
+
+        BABY1_EVOLUTION_SECONDS = BUILDER.comment("\nseconds a tamed baby1 digimon takes to grow into baby2 (paused while sitting)")
+                .define("baby1 to baby2 evolution seconds:", 240);
 
 
         CHANCE_DROP_BABY = BUILDER.comment("\nchance over a hundred of each item a digimon drops (only natural numbers until 100)")
