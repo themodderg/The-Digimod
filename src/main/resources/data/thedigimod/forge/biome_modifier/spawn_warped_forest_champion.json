@@ -1,0 +1,8 @@
+{
+  "type": "thedigimod:add_tag_monster_spawns",
+  "biomes": "#thedigimod:warped_forest",
+  "weight": 10,
+  "minCount": 1,
+  "maxCount": 3,
+  "entity_tag": "thedigimod:spawns/champions/warped_forest"
+}

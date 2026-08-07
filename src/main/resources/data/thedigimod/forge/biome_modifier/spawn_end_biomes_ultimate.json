@@ -1,0 +1,8 @@
+{
+  "type": "thedigimod:add_tag_monster_spawns",
+  "biomes": "#thedigimod:end_biomes",
+  "weight": 5,
+  "minCount": 1,
+  "maxCount": 2,
+  "entity_tag": "thedigimod:spawns/ultimates/end_biomes"
+}
