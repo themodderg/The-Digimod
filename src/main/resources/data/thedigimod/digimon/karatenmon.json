@@ -18,7 +18,7 @@
     "attack8",
     "shoot6"
   ],
-  "movement_type": "ground",
+  "movement_type": "flyer",
   "baby_digimon": [
     "nyokimon"
   ]
