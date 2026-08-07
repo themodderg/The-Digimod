@@ -20,8 +20,12 @@
   ],
   "movement_type": "flyer",
   "baby_digimon": [
+    "botamon",
     "chicomon",
     "jyarimon",
-    "kiimon"
+    "kiimon",
+    "poyomon",
+    "punimon",
+    "sunamon"
   ]
 }

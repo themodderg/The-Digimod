@@ -21,8 +21,7 @@
   "movement_type": "ground",
   "baby_digimon": [
     "dokimon",
-    "zurumon",
-    "nyokimon",
-    "kuramon"
+    "kuramon",
+    "nyokimon"
   ]
 }

@@ -13,6 +13,7 @@
   "default_sp_move": "mega_blaster",
   "movement_type": "ground",
   "baby_digimon": [
-    "algomon"
+    "algomon",
+    "kuramon"
   ]
 }

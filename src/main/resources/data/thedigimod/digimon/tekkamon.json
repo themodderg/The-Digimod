@@ -19,7 +19,10 @@
   ],
   "movement_type": "ground",
   "baby_digimon": [
+    "algomon",
     "bommon",
-    "algomon"
-  ]
+    "dokimon",
+    "zurumon"
+  ],
+  "has_emissive_texture": true
 }

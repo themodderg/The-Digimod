@@ -1406,6 +1406,39 @@
 				}
 			}
 		},
+		"sit20": {
+			"loop": true,
+			"bones": {
+				"leg": {
+					"rotation": [-90, -5, 0]
+				},
+				"leg2": {
+					"rotation": [-92.5216, 7.4928, -0.329]
+				},
+				"body": {
+					"rotation": [-5, 0, 0]
+				},
+				"preleg": {
+					"rotation": [15, 0, 0]
+				},
+				"preleg2": {
+					"rotation": [10, 0, 0]
+				},
+				"entity": {
+					"rotation": [5, 0, 0],
+					"position": [0, -15, 0]
+				},
+				"arm": {
+					"rotation": [-26.2438, -9.7317, 11.4934]
+				},
+				"arm2": {
+					"rotation": [-35.0297, 10.8648, -10.657]
+				},
+				"tail": {
+					"rotation": [37.5, 0, 0]
+				}
+			}
+		},
 		"walk": {
 			"loop": true,
 			"animation_length": 1.5,

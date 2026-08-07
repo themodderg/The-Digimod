@@ -1,5 +1,5 @@
 {
-  "has_emissive_texture": true,
+  "has_emissive_texture": false,
   "profession": "transporter",
   "evolutions": {
     "jokermon": {

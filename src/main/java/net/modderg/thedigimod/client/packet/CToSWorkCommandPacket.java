@@ -2,7 +2,6 @@ package net.modderg.thedigimod.client.packet;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.phys.AABB;
 import net.minecraftforge.network.NetworkEvent;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
 
@@ -32,9 +31,8 @@ public class CToSWorkCommandPacket {
                     cd.changeMovementID();
             }
         } else {
-            AABB searchArea = new AABB(player.blockPosition()).inflate(15d);
-            player.level().getEntitiesOfClass(DigimonEntity.class, searchArea).stream().filter(d -> d.isOwnedBy(player))
-                    .forEach(cd->{while(cd.getMovementID() != -2) cd.changeMovementID();});
+            CommandRange.ownedLoaded(player)
+                    .forEach(cd -> { while (cd.getMovementID() != -2) cd.changeMovementID(); });
         }
     }
 }

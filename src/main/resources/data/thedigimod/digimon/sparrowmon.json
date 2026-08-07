@@ -58,7 +58,7 @@
         "rank": "super"
       }
     }
-},
+  },
   "xps": [
     5,
     4
@@ -80,5 +80,6 @@
   "movement_type": "flyer",
   "baby_digimon": [
     "bommon"
-  ]
+  ],
+  "has_emissive_texture": true
 }

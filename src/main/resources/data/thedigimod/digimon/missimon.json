@@ -32,5 +32,6 @@
   "movement_type": "flyer",
   "baby_digimon": [
     "bommon"
-  ]
+  ],
+  "has_emissive_texture": true
 }

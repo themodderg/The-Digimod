@@ -306,7 +306,7 @@ public class InitProjectiles {
                                             .setRange(6)
                                             .setStreams(3)
                                             .setParticle(Items.GLOW_INK_SAC)
-                                            .addOnHitEffects(new ProjectileEffectHeal(10))
+                                            .addOnHitEffects(new ProjectileEffectHeal(5))
                                             .addOnHitEffects(new ProjectilePotionEffect(MobEffects.POISON, 100))
                                     , MobCategory.MISC)
                             .sized(0.1f,0.1f)

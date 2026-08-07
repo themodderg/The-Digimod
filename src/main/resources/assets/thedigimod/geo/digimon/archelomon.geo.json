@@ -39,7 +39,7 @@
 					]
 				},
 				{
-					"name": "HeadThing",
+					"name": "cubeThing",
 					"parent": "head",
 					"pivot": [2.51904, 13.73873, -7.4778],
 					"rotation": [-12.5, 0, -12.5],
@@ -50,7 +50,7 @@
 					]
 				},
 				{
-					"name": "HeadThing2",
+					"name": "cubeThing2",
 					"parent": "head",
 					"pivot": [-3.01904, 13.73873, -7.4778],
 					"rotation": [-12.5, 0, 12.5],

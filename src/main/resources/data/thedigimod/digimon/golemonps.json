@@ -21,5 +21,7 @@
   "movement_type": "ground",
   "baby_digimon": [
     "algomon"
-  ]
+  ],
+  "has_emissive_texture": true,
+  "has_translucent_texture": true
 }

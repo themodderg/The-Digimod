@@ -238,7 +238,7 @@
 					"pivot": [0, 16.3233, -11.75669]
 				},
 				{
-					"name": "dummy_head",
+					"name": "dummy_cube",
 					"parent": "head",
 					"pivot": [-0.50882, 14.82985, -12.10709],
 					"rotation": [90, -85, -90],

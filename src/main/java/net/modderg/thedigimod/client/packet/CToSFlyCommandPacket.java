@@ -2,7 +2,6 @@ package net.modderg.thedigimod.client.packet;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.phys.AABB;
 import net.minecraftforge.network.NetworkEvent;
 import net.modderg.thedigimod.server.entity.FlyingDigimonEntity;
 
@@ -31,9 +30,8 @@ public class CToSFlyCommandPacket {
                         cd.changeMovementID();
                 }
             } else {
-                AABB searchArea = new AABB(player.blockPosition()).inflate(15d);
-                player.level().getEntitiesOfClass(FlyingDigimonEntity.class, searchArea).stream().filter(d -> d.isOwnedBy(player))
-                        .forEach(cd->{while(cd.getMovementID() != 2) cd.changeMovementID();});
+                CommandRange.ownedLoaded(player, FlyingDigimonEntity.class)
+                        .forEach(cd -> { while (cd.getMovementID() != 2) cd.changeMovementID(); });
             }
 
 

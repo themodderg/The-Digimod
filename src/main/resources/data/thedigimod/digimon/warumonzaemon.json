@@ -21,21 +21,7 @@
   ],
   "movement_type": "ground",
   "baby_digimon": [
-    "nyokimon",
-    "botamon",
-    "chicomon",
-    "jyarimon",
-    "petitmon",
-    "datirimon",
-    "puyomon",
-    "conomon",
-    "poyomon",
-    "bubbmon",
-    "punimon",
-    "dokimon",
-    "kiimon",
-    "zurumon",
-    "sunamon",
-    "fusamon"
-  ]
+    "datirimon"
+  ],
+  "has_emissive_texture": true
 }

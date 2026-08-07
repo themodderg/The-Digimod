@@ -21,8 +21,9 @@
   ],
   "movement_type": "ground",
   "baby_digimon": [
-    "jyarimon",
+    "bommon",
     "bubbmon",
+    "jyarimon",
     "punimon"
   ],
   "has_emissive_texture": true

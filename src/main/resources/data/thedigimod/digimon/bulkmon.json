@@ -1,6 +1,6 @@
 {
   "diet": "carnivore",
-    "evolutions": {
+  "evolutions": {
     "megalogrowlmondata": {
       "conditions": {
         "mood": "Joyful",
@@ -26,5 +26,6 @@
   "movement_type": "ground",
   "baby_digimon": [
     "dokimon"
-  ]
+  ],
+  "has_translucent_texture": true
 }

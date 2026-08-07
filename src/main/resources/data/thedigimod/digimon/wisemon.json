@@ -20,5 +20,6 @@
   "movement_type": "flyer",
   "baby_digimon": [
     "kiimon"
-  ]
+  ],
+  "has_emissive_texture": true
 }

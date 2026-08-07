@@ -36,6 +36,7 @@
   "movement_type": "ground",
   "baby_digimon": [
     "botamon",
-    "jyarimon"
+    "jyarimon",
+    "petitmon"
   ]
 }

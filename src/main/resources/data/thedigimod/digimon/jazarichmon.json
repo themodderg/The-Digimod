@@ -16,5 +16,6 @@
   "baby_digimon": [
     "bommon",
     "nyokimon"
-  ]
+  ],
+  "has_emissive_texture": true
 }

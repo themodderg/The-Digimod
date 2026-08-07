@@ -22,6 +22,8 @@
   "rider_offset": 0,
   "movement_type": "ground",
   "baby_digimon": [
-    "botamon"
+    "botamon",
+    "punimon",
+    "sunamon"
   ]
 }

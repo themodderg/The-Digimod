@@ -2,14 +2,14 @@
   "profession": "lumberjack",
   "evolutions": {
     "ajatarmon": {
-            "conditions": {
-                "mood": "Joyful",
-                "max_mistakes": "15",
-                "min_wins": "45",
-                "xp": [
-                    "2:360"
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "15",
+        "min_wins": "45",
+        "xp": [
+          "2:360"
         ],
-         "rank": "super"
+        "rank": "super"
       }
     }
   },
@@ -33,5 +33,6 @@
   "movement_type": "ground",
   "baby_digimon": [
     "algomon"
-  ]
+  ],
+  "has_emissive_texture": true
 }

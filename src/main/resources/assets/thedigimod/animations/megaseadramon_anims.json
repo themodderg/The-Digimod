@@ -70,7 +70,7 @@
 				"right_fin": {
 					"rotation": ["-3.5*(math.sin(query.anim_time*90*2-150))*2", 0, "40+1.5*(math.sin(query.anim_time*90*2-150))*2"]
 				},
-				"head_rot": {
+				"cube_rot": {
 					"rotation": [45, 0, 0]
 				}
 			}
