@@ -1,0 +1,8 @@
+{
+  "type": "thedigimod:add_tag_spawns",
+  "biomes": "#thedigimod:cave_biomes",
+  "weight": 15,
+  "minCount": 2,
+  "maxCount": 10,
+  "entity_tag": "thedigimod:spawns/cave_biomes"
+}

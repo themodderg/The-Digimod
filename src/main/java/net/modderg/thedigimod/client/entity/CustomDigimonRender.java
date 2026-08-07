@@ -41,7 +41,7 @@ public class CustomDigimonRender extends GeoEntityRenderer<DigimonEntity> {
                 RenderType glowType = getRenderType(animatable);
                 getRenderer().reRender(bakedModel, poseStack, bufferSource, animatable, glowType,
                         bufferSource.getBuffer(glowType), partialTick, 15728640, OverlayTexture.NO_OVERLAY,
-                        0.949f, 0.675f, 0.812f, 0.05f);
+                        0.949f, 0.675f, 0.812f, 1.0f);
                 return;
             }
             super.render(poseStack, animatable, bakedModel, renderType, bufferSource, buffer, partialTick, packedLight, packedOverlay);
@@ -69,7 +69,7 @@ public class CustomDigimonRender extends GeoEntityRenderer<DigimonEntity> {
 
     @Override
     public void renderRecursively(PoseStack poseStack, DigimonEntity animatable, GeoBone bone, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-        if (SHOULD_RENDER_DIRTY_EFFECT.get() && animatable.getDirtyCounter() > 0)
+        if (!isReRender && SHOULD_RENDER_DIRTY_EFFECT.get() && animatable.getDirtyCounter() > 0)
             super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, 0.949f, 0.675f, 0.812f, 0.05f);
         else
             super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);
