@@ -5,7 +5,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraftforge.common.ForgeMod;
@@ -27,7 +26,7 @@ public record AddTagMonsterSpawnsBiomeModifier(HolderSet<Biome> biomes, int weig
 
             MobSpawnSettings.SpawnerData spawnerData = new MobSpawnSettings.SpawnerData(entityType, this.weight, this.minCount, this.maxCount);
 
-            spawns.addSpawn(MobCategory.MONSTER, spawnerData);
+            spawns.addSpawn(entityType.getCategory(), spawnerData);
         }
     }
 
