@@ -15,7 +15,10 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
+import software.bernie.geckolib.cache.texture.AutoGlowingTexture;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
@@ -30,7 +33,20 @@ public class CustomDigimonRender extends GeoEntityRenderer<DigimonEntity> {
         super(renderManager, new CustomDigimonModel<>());
     }
 
-    private final AutoGlowingGeoLayer<DigimonEntity> glowingLayer = new AutoGlowingGeoLayer<>(this);
+    private final AutoGlowingGeoLayer<DigimonEntity> glowingLayer = new AutoGlowingGeoLayer<>(this) {
+        @Override
+        public void render(PoseStack poseStack, DigimonEntity animatable, BakedGeoModel bakedModel, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
+            if (animatable.isEvolving()) return;
+            if (SHOULD_RENDER_DIRTY_EFFECT.get() && animatable.getDirtyCounter() > 0) {
+                RenderType glowType = getRenderType(animatable);
+                getRenderer().reRender(bakedModel, poseStack, bufferSource, animatable, glowType,
+                        bufferSource.getBuffer(glowType), partialTick, 15728640, OverlayTexture.NO_OVERLAY,
+                        0.949f, 0.675f, 0.812f, 0.05f);
+                return;
+            }
+            super.render(poseStack, animatable, bakedModel, renderType, bufferSource, buffer, partialTick, packedLight, packedOverlay);
+        }
+    };
 
     @Override
     public void render(@NotNull DigimonEntity entity, float entityYaw, float partialTicks, @NotNull PoseStack stack, @NotNull MultiBufferSource bufferIn, int packedLightIn) {
