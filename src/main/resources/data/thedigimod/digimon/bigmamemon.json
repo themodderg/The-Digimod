@@ -14,11 +14,11 @@
     "idle3",
     "sit4",
     "walk7",
-    "fly6",
+    "float",
     "attack",
     "shoot2"
   ],
-  "movement_type": "ground",
+  "movement_type": "flyer",
   "baby_digimon": [
     "dokimon",
     "zurumon"
