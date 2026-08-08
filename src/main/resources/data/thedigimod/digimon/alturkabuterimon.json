@@ -21,7 +21,8 @@
   ],
   "movement_type": "ground",
   "baby_digimon": [
-    "bubbmon"
+    "bubbmon",
+    "punimon"
   ],
   "evolutions": {
     "alturkabuterimonblue": {

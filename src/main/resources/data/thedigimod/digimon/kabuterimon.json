@@ -47,6 +47,7 @@
   "rider_offset": 0.0,
   "movement_type": "flyer",
   "baby_digimon": [
-    "bubbmon"
+    "bubbmon",
+    "punimon"
   ]
 }

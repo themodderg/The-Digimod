@@ -12,6 +12,11 @@
   "default_sp_move": "ocean_storm",
   "movement_type": "swimmer",
   "baby_digimon": [
-    "datirimon"
+    "botamon",
+    "chicomon",
+    "datirimon",
+    "kiimon",
+    "poyomon",
+    "zurumon"
   ]
 }

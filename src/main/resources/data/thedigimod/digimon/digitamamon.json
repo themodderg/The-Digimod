@@ -21,6 +21,7 @@
   "profession": "tree_lover",
   "movement_type": "ground",
   "baby_digimon": [
+    "poyomon",
     "zurumon"
   ]
 }

@@ -33,6 +33,7 @@
   "movement_type": "ground",
   "rider_offset": -0.3,
   "baby_digimon": [
+    "botamon",
     "datirimon"
   ]
 }

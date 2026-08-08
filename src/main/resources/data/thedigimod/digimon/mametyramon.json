@@ -21,6 +21,7 @@
   ],
   "movement_type": "ground",
   "baby_digimon": [
-    "botamon"
+    "botamon",
+    "dokimon"
   ]
 }

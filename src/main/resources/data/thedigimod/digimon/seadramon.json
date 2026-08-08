@@ -48,6 +48,7 @@
   "default_sp_move": "ocean_storm",
   "movement_type": "swimmer",
   "baby_digimon": [
+    "botamon",
     "datirimon"
   ]
 }
