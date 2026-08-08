@@ -13,7 +13,29 @@
         ],
         "rank": "super"
       }
-    }
+    },
+    "digitamamon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "40",
+        "xp": [
+          "9:100",
+          "7:250"
+        ],
+        "rank": "super"
+      }
+    },
+        "ghilliedhumon": {
+            "conditions": {
+                "mood": "Joyful",
+                "max_mistakes": "3",
+                "min_wins": "40",
+                "xp": [
+                    "2:350"
+                ]
+            }
+        }
   },
   "xps": [
     8

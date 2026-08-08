@@ -55,6 +55,16 @@
         ],
         "rank": "super"
       }
+    },
+    "devimon": {
+      "conditions": {
+        "mood": "Sad",
+        "min_wins": "15",
+        "xp": [
+          "7:100"
+        ],
+        "rank": "super"
+      }
     }
   },
   "xps": [

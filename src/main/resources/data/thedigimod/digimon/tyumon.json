@@ -78,6 +78,12 @@
         "mood": "Happy",
         "rank": "super"
       }
+    },
+    "goldnumemon": {
+      "conditions": {
+        "mood": "Joyful",
+        "rank": "super"
+      }
     }
   },
   "evo_stage": 2,

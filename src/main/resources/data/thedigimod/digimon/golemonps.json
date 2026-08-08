@@ -1,5 +1,17 @@
 {
   "diet": "rock",
+  "evolutions": {
+    "andromon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "50",
+        "xp": [
+          "5:350"
+        ]
+      }
+    }
+},
   "xps": [
     5,
     6

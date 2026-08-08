@@ -47,6 +47,17 @@
         ],
         "rank": "super"
       }
+    },
+    "gargomon": {
+      "conditions": {
+        "mood": "Meh",
+        "max_mistakes": "5",
+        "min_wins": "10",
+        "xp": [
+          "8:100"
+        ],
+        "rank": "super"
+      }
     }
   },
   "xps": [

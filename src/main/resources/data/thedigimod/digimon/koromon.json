@@ -11,6 +11,12 @@
         "mood": "Sad",
         "xp": []
       }
+    },
+    "betamon": {
+      "conditions": {
+        "mood": "Happy",
+        "xp": []
+      }
     }
   },
   "xps": [

@@ -50,6 +50,17 @@
           "5:50"
         ]
       }
+    },
+    "airdramon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "10",
+        "xp": [
+          "0:50",
+          "4:50"
+        ]
+      }
     }
   },
   "xps": [

@@ -23,6 +23,12 @@
           "5:10"
         ]
       }
+    },
+    "namakemon": {
+      "conditions": {
+        "mood": "Sad",
+        "rank": "fail"
+      }
     }
 },
   "xps": [

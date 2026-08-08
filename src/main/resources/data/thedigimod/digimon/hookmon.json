@@ -21,7 +21,14 @@
         ],
         "rank": "super"
       }
-    }
+    },
+        "piranimon": {
+            "conditions": {
+                "xp": [
+                    "3:400"
+                ]
+            }
+        }
   },
   "xps": [
     3,
