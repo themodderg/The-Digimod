@@ -1,5 +1,6 @@
 {
   "profession": "miner",
+  "has_translucent_texture": true,
   "diet": "scrap",
   "evolutions": {
     "nanomon": {

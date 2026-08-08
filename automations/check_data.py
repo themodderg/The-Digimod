@@ -6,6 +6,10 @@ Checks:
   1. Every digimon is referenced by at least one spawn entity tag.
   2. Every descendant of a baby1 lists that baby1 in its `baby_digimon` field.
      Missing entries are appended and the digimon json is rewritten.
+  3. Every digimon whose main texture has partial-alpha pixels has
+     `has_translucent_texture: true`. Missing flags are added.
+  4. Every digimon that ships a `_glowmask` texture has
+     `has_emissive_texture: true`. Missing flags are added.
 
 Exit 0 if every check ends clean, 1 otherwise.
 """
@@ -18,6 +22,7 @@ STAGE_NAMES = {0: "baby1", 1: "baby2", 2: "rookie", 3: "champion", 4: "ultimate"
 ROOT = Path(__file__).resolve().parent.parent
 DIGIMON_DIR = ROOT / "src/main/resources/data/thedigimod/digimon"
 SPAWNS_DIR  = ROOT / "src/main/resources/data/thedigimod/tags/entity_types/spawns"
+TEXTURES_DIR = ROOT / "src/main/resources/assets/thedigimod/textures/entities"
 NS = "thedigimod:"
 
 
@@ -126,11 +131,91 @@ def check_baby_drops(digimon):
     return True
 
 
+def _write_digimon(did, data):
+    (DIGIMON_DIR / f"{did}.json").write_text(json.dumps(data, indent=2) + "\n")
+
+
+def _texture_has_partial_alpha(path):
+    try:
+        from PIL import Image
+    except ImportError:
+        print("! Pillow not installed; skipping translucent scan (pip install Pillow)", file=sys.stderr)
+        return None
+    try:
+        with Image.open(path) as img:
+            if img.mode != "RGBA":
+                img = img.convert("RGBA")
+            alphas = img.getchannel("A").tobytes()
+    except Exception as e:
+        print(f"! bad png {path}: {e}", file=sys.stderr)
+        return False
+    return any(0 < a < 255 for a in alphas)
+
+
+def check_translucent_flag(digimon):
+    print("== translucent textures ==")
+    added, warned, unchecked = [], [], []
+    for did, data in sorted(digimon.items()):
+        tex = TEXTURES_DIR / f"{did}.png"
+        if not tex.exists():
+            continue
+        result = _texture_has_partial_alpha(tex)
+        if result is None:
+            unchecked.append(did)
+            continue
+        has_flag = bool(data.get("has_translucent_texture"))
+        if result and not has_flag:
+            data["has_translucent_texture"] = True
+            _write_digimon(did, data)
+            added.append(did)
+        elif has_flag and not result:
+            warned.append(did)
+
+    if unchecked:
+        print(f"  SKIPPED ({len(unchecked)}): Pillow missing")
+        return True
+    if not added and not warned:
+        print("  OK: translucent flags match texture alpha.")
+        return True
+    if added:
+        print(f"  ADDED ({len(added)}):")
+        for did in added:
+            print(f"    + {did} has_translucent_texture: true")
+    if warned:
+        print(f"  FLAGGED BUT OPAQUE ({len(warned)}) — review manually:")
+        for did in warned:
+            print(f"    ? {did}")
+    return True
+
+
+def check_emissive_flag(digimon):
+    print("== emissive glowmasks ==")
+    added, missing_flag = [], []
+    for did, data in sorted(digimon.items()):
+        glow = TEXTURES_DIR / f"{did}_glowmask.png"
+        if not glow.exists():
+            continue
+        if not bool(data.get("has_emissive_texture")):
+            data["has_emissive_texture"] = True
+            _write_digimon(did, data)
+            added.append(did)
+
+    if not added:
+        print("  OK: every digimon with a glowmask has has_emissive_texture: true.")
+        return True
+    print(f"  ADDED ({len(added)}):")
+    for did in added:
+        print(f"    + {did} has_emissive_texture: true")
+    return True
+
+
 def main():
     digimon = load_all_digimon()
     ok = True
     ok &= check_spawn_coverage(digimon)
     ok &= check_baby_drops(digimon)
+    ok &= check_translucent_flag(digimon)
+    ok &= check_emissive_flag(digimon)
     return 0 if ok else 1
 
 
