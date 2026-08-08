@@ -50,6 +50,7 @@
   ],
   "movement_type": "flyer",
   "baby_digimon": [
-    "chicomon"
+    "chicomon",
+    "jyarimon"
   ]
 }

@@ -20,7 +20,10 @@
   ],
   "movement_type": "ground",
   "baby_digimon": [
-    "yuramon"
+    "kiimon",
+    "poyomon",
+    "yuramon",
+    "zurumon"
   ],
   "has_emissive_texture": true
 }

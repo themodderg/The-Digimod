@@ -20,7 +20,9 @@
   ],
   "movement_type": "ground",
   "baby_digimon": [
-    "datirimon"
+    "botamon",
+    "datirimon",
+    "poyomon"
   ],
   "has_emissive_texture": true
 }

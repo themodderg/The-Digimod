@@ -20,6 +20,7 @@
   ],
   "movement_type": "flyer",
   "baby_digimon": [
+    "algomon",
     "nyokimon"
   ]
 }

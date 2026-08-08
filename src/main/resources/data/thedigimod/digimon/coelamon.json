@@ -1,14 +1,14 @@
 {
   "diet": "seafood",
-      "evolutions": {
-        "piranimon": {
-            "conditions": {
-                "xp": [
-                    "3:400"
-                ]
-            }
-        }
-      },
+  "evolutions": {
+    "piranimon": {
+      "conditions": {
+        "xp": [
+          "3:400"
+        ]
+      }
+    }
+  },
   "xps": [
     3,
     5
@@ -29,6 +29,7 @@
   ],
   "movement_type": "swimmer",
   "baby_digimon": [
+    "botamon",
     "datirimon"
   ]
 }
