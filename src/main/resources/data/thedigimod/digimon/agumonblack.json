@@ -7,7 +7,7 @@
         "always_can": "true"
       }
     },
-    "numemon": {
+    "geremon": {
       "conditions": {
         "mood": "Sad",
         "rank": "fail"

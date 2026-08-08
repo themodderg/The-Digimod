@@ -14,6 +14,19 @@
         "rank": "super"
       }
     },
+    "cyberdramon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "50",
+        "xp": [
+          "0:200",
+          "5:150",
+          "7:150"
+        ],
+        "rank": "super"
+      }
+    },
     "devidramon": {
       "trigger_item": "thedigimod:black_digitron"
     }

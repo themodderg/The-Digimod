@@ -11,6 +11,29 @@
           "7:400"
         ]
       }
+    },
+    "waruseadramon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "45",
+        "xp": [
+          "3:300",
+          "7:110"
+        ],
+        "rank": "super"
+      }
+    },
+    "pumpmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "40",
+        "xp": [
+          "2:300",
+          "7:100"
+        ]
+      }
     }
   },
   "xps": [

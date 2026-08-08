@@ -12,6 +12,21 @@
           "4:100"
         ]
       }
+    },
+    "goldveedramon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "45",
+        "xp": [
+          "0:250",
+          "7:250"
+        ],
+        "rank": "super",
+        "item": {
+          "minecraft:gold_ingot": 15
+        }
+      }
     }
   },
   "xps": [

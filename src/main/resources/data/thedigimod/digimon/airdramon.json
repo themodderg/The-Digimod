@@ -25,6 +25,17 @@
         ],
         "rank": "super"
       }
+    },
+    "megaseadramon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "10",
+        "min_wins": "45",
+        "xp": [
+          "3:420"
+        ],
+        "rank": "super"
+      }
     }
   },
   "xps": [
