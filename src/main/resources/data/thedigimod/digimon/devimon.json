@@ -1,6 +1,19 @@
 {
   "has_emissive_texture": true,
   "profession": "miner",
+  "evolutions": {
+    "jokermon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "15",
+        "min_wins": "40",
+        "xp": [
+          "7:400"
+        ],
+        "rank": "super"
+      }
+    }
+  },
   "xps": [
     7
   ],
