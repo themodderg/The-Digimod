@@ -1,5 +1,6 @@
 {
   "profession": "tree_lover",
+  "has_emissive_texture": true,
   "diet": "botanic",
   "xps": [
     2
