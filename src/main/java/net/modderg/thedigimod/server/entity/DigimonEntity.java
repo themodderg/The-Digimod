@@ -284,10 +284,25 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     public void setMovementID(int i) {
         this.getEntityData().set(MOVEMENTID, i);
         this.setOrderedToSit(i == 0);
+        if (i == -1) {
+            this.setWanderAnchor(this.blockPosition());
+        } else {
+            this.setWanderAnchor(null);
+        }
     }
 
     public int getMovementID() {
         return this.getEntityData().get(MOVEMENTID);
+    }
+
+    private BlockPos wanderAnchor = null;
+
+    public BlockPos getWanderAnchor() {
+        return wanderAnchor;
+    }
+
+    public void setWanderAnchor(BlockPos pos) {
+        this.wanderAnchor = pos;
     }
 
     public void changeMovementID() {
@@ -551,7 +566,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         this.targetSelector.addGoal(3, new DigitalHurtByTargetGoal(this));
         this.goalSelector.addGoal(4, new DigitalFollowOwnerGoal(this, 1.1D, 10.0F, 2.0F, true));
         this.goalSelector.addGoal(5, new DigimonFloatGoal(this));
-        this.goalSelector.addGoal(6, new WaterAvoidingRandomFlyingGoal(this, 1.0D));
+        this.goalSelector.addGoal(6, new AnchoredWanderGoal(this, 1.0D, 5.0D));
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6.0F));
     }
 
@@ -809,6 +824,41 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     @Override
+    public void checkDespawn() {
+        if (this.level().getDifficulty() == Difficulty.PEACEFUL && this.shouldDespawnInPeaceful()) {
+            this.discard();
+            return;
+        }
+
+        if (this.isPersistenceRequired() || this.requiresCustomPersistence()) {
+            this.noActionTime = 0;
+            return;
+        }
+
+        Entity nearestPlayer = this.level().getNearestPlayer(this, -1.0);
+        if (nearestPlayer == null)
+            return;
+
+        double distanceSq = nearestPlayer.distanceToSqr(this);
+        int despawnDistance = this.getType().getCategory().getDespawnDistance();
+        int despawnDistanceSq = despawnDistance * despawnDistance;
+        if (distanceSq > despawnDistanceSq && this.removeWhenFarAway(distanceSq)) {
+            this.discard();
+            return;
+        }
+
+        int noDespawnDistance = this.getType().getCategory().getNoDespawnDistance();
+        int noDespawnDistanceSq = noDespawnDistance * noDespawnDistance;
+        // Untamed Digimon get roughly triple vanilla persistence: idle-time threshold and
+        // despawn-roll interval are both tripled (600 -> 1800 ticks, 1/800 -> 1/2400 per tick).
+        if (this.noActionTime > 1800 && this.random.nextInt(2400) == 0 && distanceSq > (double) noDespawnDistanceSq && this.removeWhenFarAway(distanceSq)) {
+            this.discard();
+        } else if (distanceSq < (double) noDespawnDistanceSq) {
+            this.noActionTime = 0;
+        }
+    }
+
+    @Override
     public @NotNull SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor p_146746_, @NotNull DifficultyInstance p_146747_, @NotNull MobSpawnType p_146748_, @Nullable SpawnGroupData p_146749_, @Nullable CompoundTag p_146750_) {
         if (this.isTame())
             return super.finalizeSpawn(p_146746_, p_146747_, p_146748_, p_146749_, p_146750_);
@@ -1023,6 +1073,12 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         if (compound.contains("SPAWN_RIDER_FLAG"))
             this.setSpawnRiderFlag(compound.getBoolean("SPAWN_RIDER_FLAG"));
 
+        if (compound.contains("WANDER_ANCHOR_X"))
+            this.setWanderAnchor(new BlockPos(
+                    compound.getInt("WANDER_ANCHOR_X"),
+                    compound.getInt("WANDER_ANCHOR_Y"),
+                    compound.getInt("WANDER_ANCHOR_Z")));
+
         inventory.deserializeNBT(compound);
     }
 
@@ -1051,6 +1107,11 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         compound.putInt("ROLL_EVO_FIRST", this.getRollFirstEvo());
         compound.putInt("DIRTY_COUNTER", this.getDirtyCounter());
         compound.putBoolean("SPAWN_RIDER_FLAG", this.getSpawnRiderFlag());
+        if (this.wanderAnchor != null) {
+            compound.putInt("WANDER_ANCHOR_X", this.wanderAnchor.getX());
+            compound.putInt("WANDER_ANCHOR_Y", this.wanderAnchor.getY());
+            compound.putInt("WANDER_ANCHOR_Z", this.wanderAnchor.getZ());
+        }
     }
 
     public void initInventory(){

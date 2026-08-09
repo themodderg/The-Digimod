@@ -64,21 +64,12 @@ public class DigiviceScreen extends Screen {
             return true;
         }
 
-        // While the Digivice is open, the same Ctrl+N shortcuts fire on the
-        // targetDigimon this screen was opened for. Skipped when there is no
-        // target (which happens for the "wild scan" flavour of the screen).
-        // We check the Ctrl modifier explicitly against the `modifiers` bitfield
-        // from GLFW — matching only by keysym would let bare `1` fire the
-        // command, since Forge's KeyMapping.matches() is not always modifier-
-        // strict for our purposes.
+        // Same Ctrl+N shortcuts, fired at this screen's targetDigimon.
         if (targetDigimon instanceof DigimonEntity td
                 && (modifiers & org.lwjgl.glfw.GLFW.GLFW_MOD_CONTROL) != 0) {
             for (net.minecraft.client.KeyMapping k : KeyBindings.COMMAND_KEYS) {
                 if (k.getKey().getValue() == keyCode) {
-                    // Attack against your own tamed digimon is a self/sibling-
-                    // aggro command, not a useful action — same exclusion as
-                    // the world shortcut (DigimonCommandKeyHandler#resolveAttackTarget)
-                    // and the attack button (DigiviceScreenCommands).
+                    // No self/sibling-aggro attack on an owned target.
                     if (k == KeyBindings.CMD_ATTACK && td.isOwnedBy(Minecraft.getInstance().player))
                         return true;
                     DigimonCommandKeyHandler.fireForSingleTarget(k, td);

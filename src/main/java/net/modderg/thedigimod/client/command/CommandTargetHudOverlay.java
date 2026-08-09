@@ -44,10 +44,7 @@ public final class CommandTargetHudOverlay {
         if (mc.player == null || mc.level == null) return;
         if (mc.options.hideGui) return;
 
-        // Only surface the indicator when a Digivice is in hand — otherwise
-        // regular gameplay would show it constantly, which is noisy. Also
-        // gates the vanilla-hotbar suppression in DigimonCommandKeyHandler, so
-        // "HUD visible" and "Ctrl+N is consumed as command" are the same rule.
+        // Only shown while holding a Digivice.
         if (!DigimonCommandKeyHandler.isHoldingDigivice(mc)) return;
 
         Font font = mc.font;
