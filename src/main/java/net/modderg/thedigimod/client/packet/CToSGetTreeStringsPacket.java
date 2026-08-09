@@ -49,11 +49,7 @@ public class CToSGetTreeStringsPacket {
         JsonObject currentJson = new JsonObject();
         parentJson.add(name, currentJson);
 
-        // Every entry under "evolutions" is walked the same way, whether it's
-        // a normal (level-based) evolution or a slide evolution (a
-        // "trigger_item" entry — see EvolutionCondition#requiresActiveTrigger).
-        // buildTreeOverlay() on the client just walks nested species names, it
-        // doesn't care how a branch is reached.
+        // Walks both level-based and slide (trigger_item) evolutions the same way.
         if (json.has("evolutions"))
             for (String key : json.getAsJsonObject("evolutions").keySet())
                 buildLineString(currentJson, key);

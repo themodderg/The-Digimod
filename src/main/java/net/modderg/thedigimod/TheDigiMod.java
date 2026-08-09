@@ -130,9 +130,7 @@ public class TheDigiMod {
             event.accept(TDItems.DIGIMON_CARD);
             event.accept(TDItems.DIGIMON_BLUE_CARD);
 
-            // TDEntities.BABIES registers in whatever order TDEntitiesJsonLoad iterates
-            // digimon/*.json in - not a designed order. Sort by each baby's own "xps"
-            // (see #babiesSortedByXp) so a newly added baby digimon slots itself in.
+            // Sorted by each baby's "xps" instead of json load order.
             babiesSortedByXp().forEach(event::accept);
 
             event.accept(TDItems.DIGI_MEAT_ROTTEN);
@@ -217,9 +215,7 @@ public class TheDigiMod {
             event.accept(TDItems.CHIP_WORLD_SLASH);
             event.accept(TDItems.CHIP_SECRET_IDENTITY);
 
-            // Sorted at runtime by the xp of the baby digimon each digitama
-            // hatches into (see #digitamasSortedByXp) instead of a hand-picked
-            // order, so adding a new digitama/baby never needs a manual reorder.
+            // Sorted by the xp of the baby each digitama hatches into.
             digitamasSortedByXp().forEach(event::accept);
         }
         if(event.getTab() == DigitalCreativeTab.ADMIN_TAB.get()){
@@ -256,12 +252,7 @@ public class TheDigiMod {
         }
     }
 
-    // Every digitama's registry name is "digitama_<egg_type>" (digitama_dragon,
-    // digitama_beast, ...) and every baby digimon json under data/thedigimod/digimon
-    // is tagged with a matching "egg_type" + its "xps". Reading that data at build
-    // time means the creative-tab order always tracks reality: add a new digitama
-    // type, or a new baby to an existing type, and it slots into the right spot
-    // on its own - nobody has to eyeball xp values and re-order this list by hand.
+    // Matches digitama_<egg_type> to baby jsons tagged with the same egg_type/xps.
     private static List<RegistryObject<Item>> digitamasSortedByXp() {
         List<RegistryObject<Item>> digitamas = List.of(
                 TDBlocks.DIGITAMA_DRAGON_ITEM, TDBlocks.DIGITAMA_BEAST_ITEM,
@@ -294,9 +285,6 @@ public class TheDigiMod {
         return sorted;
     }
 
-    // Every baby digimon item is registered under its species name (see TDEntities
-    // #registerEntitiesFromJsonData), matching its data/thedigimod/digimon/<name>.json
-    // 1:1 - so its "xps" field can be read directly, no separate mapping needed.
     private static List<RegistryObject<Item>> babiesSortedByXp() {
         List<RegistryObject<Item>> babies = new ArrayList<>(TDEntities.BABIES.getEntries());
 

@@ -21,12 +21,7 @@ public class DigiviceScreenCommands {
         if(screen.size < 100)
             screen.size++;
 
-        // Attack is not a per-digimon command like the rest: it tells EVERY
-        // owned digimon in range to target whatever `entity` resolves to.
-        // Never offer it against your own tamed digimon — that's a
-        // self/sibling-aggro command, not a useful action, and would only
-        // be a no-op today because DigimonEntity#setTarget blocks
-        // same-owner targets server-side.
+        // No attack button against your own tamed digimon (self/sibling-aggro).
         if (!(target instanceof DigimonEntity ownDigimon && ownDigimon.isOwnedBy(Minecraft.getInstance().player))) {
             renderCommandAttackButton(screen, target);
         }
