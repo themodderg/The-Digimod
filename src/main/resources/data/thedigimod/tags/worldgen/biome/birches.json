@@ -36,6 +36,13 @@
 
     { "id": "wythers:lantern_river", "required": false },
     { "id": "wythers:mushroom_island", "required": false },
-    { "id": "wythers:snowy_thermal_taiga", "required": false }
+    { "id": "wythers:snowy_thermal_taiga", "required": false },
+
+    { "id": "biomesoplenty:aspen_glade", "required": false },
+    { "id": "biomesoplenty:jacaranda_glade", "required": false },
+    { "id": "biomesoplenty:seasonal_forest", "required": false },
+    { "id": "biomesoplenty:pumpkin_patch", "required": false },
+    { "id": "biomesoplenty:mystic_grove", "required": false },
+    { "id": "biomesoplenty:tropics", "required": false }
   ]
 }

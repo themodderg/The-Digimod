@@ -47,6 +47,18 @@
     { "id": "wythers:tropical_forest_canyon", "required": false },
     { "id": "wythers:tropical_grassland", "required": false },
     { "id": "wythers:tropical_island", "required": false },
-    { "id": "wythers:tropical_rainforest", "required": false }
+    { "id": "wythers:tropical_rainforest", "required": false },
+
+    { "id": "biomesoplenty:fungal_jungle", "required": false },
+    { "id": "biomesoplenty:jacaranda_glade", "required": false },
+    { "id": "biomesoplenty:jade_cliffs", "required": false },
+    { "id": "biomesoplenty:lavender_field", "required": false },
+    { "id": "biomesoplenty:mediterranean_forest", "required": false },
+    { "id": "biomesoplenty:mystic_grove", "required": false },
+    { "id": "biomesoplenty:orchard", "required": false },
+    { "id": "biomesoplenty:overgrown_greens", "required": false },
+    { "id": "biomesoplenty:rainforest", "required": false },
+    { "id": "biomesoplenty:rocky_rainforest", "required": false },
+    { "id": "biomesoplenty:wooded_scrubland", "required": false }
   ]
 }

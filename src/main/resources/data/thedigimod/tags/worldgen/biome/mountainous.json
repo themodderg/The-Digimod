@@ -82,6 +82,16 @@
     { "id": "wythers:tsingy_forest", "required": false },
     { "id": "wythers:volcano", "required": false },
     { "id": "wythers:andesite_crags", "required": false },
-    { "id": "wythers:aspen_crags", "required": false }
+    { "id": "wythers:aspen_crags", "required": false },
+
+    { "id": "biomesoplenty:highland", "required": false },
+    { "id": "biomesoplenty:crag", "required": false },
+    { "id": "biomesoplenty:highland_moor", "required": false },
+    { "id": "biomesoplenty:hot_springs", "required": false },
+    { "id": "biomesoplenty:jade_cliffs", "required": false },
+    { "id": "biomesoplenty:rocky_rainforest", "required": false },
+    { "id": "biomesoplenty:snowblossom_grove", "required": false },
+    { "id": "biomesoplenty:volcano", "required": false },
+    { "id": "biomesoplenty:volcanic_plains", "required": false }
   ]
 }

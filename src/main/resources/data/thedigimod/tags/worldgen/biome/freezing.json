@@ -67,6 +67,15 @@
     { "id": "wythers:snowy_fen", "required": false },
     { "id": "wythers:snowy_thermal_taiga", "required": false },
     { "id": "wythers:frigid_island", "required": false },
-    { "id": "wythers:tundra", "required": false }
+    { "id": "wythers:tundra", "required": false },
+
+    { "id": "biomesoplenty:auroral_garden", "required": false },
+    { "id": "biomesoplenty:cold_desert", "required": false },
+    { "id": "biomesoplenty:snowy_coniferous_forest", "required": false },
+    { "id": "biomesoplenty:snowy_fir_clearing", "required": false },
+    { "id": "biomesoplenty:snowy_maple_woods", "required": false },
+    { "id": "biomesoplenty:muskeg", "required": false },
+    { "id": "biomesoplenty:wintry_origin_valley", "required": false },
+    { "id": "biomesoplenty:snowblossom_grove", "required": false }
   ]
 }

@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "minecraft:soul_sand_valley"
+    "minecraft:soul_sand_valley",
+
+    { "id": "biomesoplenty:withered_abyss", "required": false }
   ]
 }

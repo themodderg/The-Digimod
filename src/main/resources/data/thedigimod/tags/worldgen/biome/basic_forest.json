@@ -65,6 +65,16 @@
     { "id": "wythers:boreal_forest_yellow", "required": false },
     { "id": "wythers:subtropical_forest", "required": false },
     { "id": "wythers:tangled_forest", "required": false },
-    { "id": "wythers:tropical_forest", "required": false }
+    { "id": "wythers:tropical_forest", "required": false },
+
+    { "id": "biomesoplenty:bog", "required": false },
+    { "id": "biomesoplenty:dead_forest", "required": false },
+    { "id": "biomesoplenty:old_growth_dead_forest", "required": false },
+    { "id": "biomesoplenty:forested_field", "required": false },
+    { "id": "biomesoplenty:mediterranean_forest", "required": false },
+    { "id": "biomesoplenty:mystic_grove", "required": false },
+    { "id": "biomesoplenty:overgrown_greens", "required": false },
+    { "id": "biomesoplenty:seasonal_forest", "required": false },
+    { "id": "biomesoplenty:pumpkin_patch", "required": false }
   ]
 }
