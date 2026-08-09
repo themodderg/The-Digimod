@@ -28,6 +28,14 @@
     { "id": "wythers:red_desert", "required": false },
     { "id": "wythers:sandy_jungle", "required": false },
 
-    { "id": "yungscavebiomes:lost_caves", "required": false }
+    { "id": "yungscavebiomes:lost_caves", "required": false },
+
+    { "id": "biomesoplenty:dune_beach", "required": false },
+    { "id": "biomesoplenty:dunes", "required": false },
+    { "id": "biomesoplenty:lush_desert", "required": false },
+    { "id": "biomesoplenty:volcano", "required": false },
+    { "id": "biomesoplenty:volcanic_plains", "required": false },
+    { "id": "biomesoplenty:wasteland", "required": false },
+    { "id": "biomesoplenty:wasteland_steppe", "required": false }
   ]
 }

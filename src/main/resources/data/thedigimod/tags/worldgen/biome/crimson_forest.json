@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "minecraft:crimson_forest"
+    "minecraft:crimson_forest",
+
+    { "id": "biomesoplenty:crystalline_chasm", "required": false },
+    { "id": "biomesoplenty:undergrowth", "required": false }
   ]
 }

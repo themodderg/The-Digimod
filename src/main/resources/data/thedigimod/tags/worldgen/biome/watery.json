@@ -49,6 +49,14 @@
     { "id": "wythers:tropical_island", "required": false },
     { "id": "wythers:warm_stony_shore", "required": false },
     { "id": "wythers:desert_lakes", "required": false },
-    { "id": "wythers:tropical_forest_river", "required": false }
+    { "id": "wythers:tropical_forest_river", "required": false },
+
+    { "id": "biomesoplenty:bayou", "required": false },
+    { "id": "biomesoplenty:cold_desert", "required": false },
+    { "id": "biomesoplenty:dune_beach", "required": false },
+    { "id": "biomesoplenty:dunes", "required": false },
+    { "id": "biomesoplenty:wetland", "required": false },
+    { "id": "biomesoplenty:marsh", "required": false },
+    { "id": "biomesoplenty:muskeg", "required": false }
   ]
 }

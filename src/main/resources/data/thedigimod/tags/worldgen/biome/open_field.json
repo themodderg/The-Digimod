@@ -38,6 +38,23 @@
     { "id": "wythers:ayers_rock", "required": false },
     { "id": "wythers:granite_canyon", "required": false },
     { "id": "wythers:tropical_forest_canyon", "required": false },
-    { "id": "wythers:tropical_forest", "required": false }
+    { "id": "wythers:tropical_forest", "required": false },
+
+    { "id": "biomesoplenty:bog", "required": false },
+    { "id": "biomesoplenty:field", "required": false },
+    { "id": "biomesoplenty:forested_field", "required": false },
+    { "id": "biomesoplenty:lavender_field", "required": false },
+    { "id": "biomesoplenty:lush_desert", "required": false },
+    { "id": "biomesoplenty:lush_savanna", "required": false },
+    { "id": "biomesoplenty:orchard", "required": false },
+    { "id": "biomesoplenty:origin_valley", "required": false },
+    { "id": "biomesoplenty:overgrown_greens", "required": false },
+    { "id": "biomesoplenty:prairie", "required": false },
+    { "id": "biomesoplenty:pasture", "required": false },
+    { "id": "biomesoplenty:shrubland", "required": false },
+    { "id": "biomesoplenty:scrubland", "required": false },
+    { "id": "biomesoplenty:wooded_scrubland", "required": false },
+    { "id": "biomesoplenty:tundra", "required": false },
+    { "id": "biomesoplenty:wasteland_steppe", "required": false }
   ]
 }
