@@ -1,7 +1,8 @@
 {
   "profession": "transporter",
   "xps": [
-    5
+    5,
+    2
   ],
   "evo_stage": 4,
   "hitbox": {
