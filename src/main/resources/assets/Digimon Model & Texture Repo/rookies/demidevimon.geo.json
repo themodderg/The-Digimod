@@ -1,0 +1,141 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.demidevimon",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "entity",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "body",
+					"parent": "entity",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [-5.5, 6, -4.5], "size": [11, 10, 9], "uv": [0, 0]}
+					]
+				},
+				{
+					"name": "wings",
+					"parent": "body",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "wing3",
+					"parent": "wings",
+					"pivot": [5.5, 10.5, 0],
+					"cubes": [
+						{"origin": [5.5, 6.5, 0], "size": [8, 5, 0], "pivot": [5.5, 10.5, 0], "rotation": [0, -45, 0], "uv": [41, 7]}
+					]
+				},
+				{
+					"name": "wing4",
+					"parent": "wings",
+					"pivot": [-5.5, 10.5, 0],
+					"cubes": [
+						{"origin": [-13.5, 6.5, 0], "size": [8, 5, 0], "pivot": [-5.5, 10.5, 0], "rotation": [0, 45, 0], "uv": [41, 7], "mirror": true}
+					]
+				},
+				{
+					"name": "wing",
+					"parent": "wings",
+					"pivot": [5.91942, 12, 0.41942],
+					"cubes": [
+						{"origin": [5.5, 12.5, 0], "size": [22, 11, 0], "pivot": [5.5, 14, 0], "rotation": [0, -45, 0], "uv": [0, 20]}
+					]
+				},
+				{
+					"name": "wing2",
+					"parent": "wings",
+					"pivot": [-5.91942, 12, 0.41942],
+					"cubes": [
+						{"origin": [-27.5, 12.5, 0], "size": [22, 11, 0], "pivot": [-5.5, 14, 0], "rotation": [0, 45, 0], "uv": [0, 20], "mirror": true}
+					]
+				},
+				{
+					"name": "legs",
+					"parent": "body",
+					"pivot": [0, 6, 0]
+				},
+				{
+					"name": "leg",
+					"parent": "legs",
+					"pivot": [3, 6.05, -0.15],
+					"cubes": [
+						{"origin": [0.5, 0, -5.5], "size": [5, 3, 8], "uv": [38, 53]},
+						{"origin": [1.5, 3, -1.5], "size": [3, 3, 3], "uv": [52, 16]}
+					]
+				},
+				{
+					"name": "claws",
+					"parent": "leg",
+					"pivot": [3, 1, 2.5]
+				},
+				{
+					"name": "frontclaw",
+					"parent": "claws",
+					"pivot": [3, 1, -3.5],
+					"cubes": [
+						{"origin": [0.5, 0, -8], "size": [5, 2, 3], "inflate": -0.01, "uv": [41, 1]}
+					]
+				},
+				{
+					"name": "backclaw",
+					"parent": "claws",
+					"pivot": [3, 1, 2.5],
+					"cubes": [
+						{"origin": [2, 0, 2], "size": [2, 2, 3], "inflate": -0.01, "uv": [26, 59]}
+					]
+				},
+				{
+					"name": "leg2",
+					"parent": "legs",
+					"pivot": [-3, 6.05, -0.15],
+					"cubes": [
+						{"origin": [-5.5, 0, -5.5], "size": [5, 3, 8], "uv": [38, 53], "mirror": true},
+						{"origin": [-4.5, 3, -1.5], "size": [3, 3, 3], "uv": [52, 16], "mirror": true}
+					]
+				},
+				{
+					"name": "claw",
+					"parent": "leg2",
+					"pivot": [-3, 1, 2.5]
+				},
+				{
+					"name": "fclaw",
+					"parent": "claw",
+					"pivot": [-3, 1, -3.5],
+					"cubes": [
+						{"origin": [-5.5, 0, -8], "size": [5, 2, 3], "inflate": -0.01, "uv": [41, 1], "mirror": true}
+					]
+				},
+				{
+					"name": "bclaw",
+					"parent": "claw",
+					"pivot": [-3, 1, 2.5],
+					"cubes": [
+						{"origin": [-4, 0, 2], "size": [2, 2, 3], "inflate": -0.01, "uv": [26, 59], "mirror": true}
+					]
+				},
+				{
+					"name": "bone",
+					"parent": "body",
+					"pivot": [0, 16, -2.5],
+					"rotation": [-12.5, 0, 0],
+					"cubes": [
+						{"origin": [2.5, 16, -2.5], "size": [13, 9, 0], "uv": [28, 32]},
+						{"origin": [-15.5, 16, -2.5], "size": [13, 9, 0], "uv": [28, 32], "mirror": true}
+					]
+				}
+			]
+		}
+	]
+}
