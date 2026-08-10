@@ -1,0 +1,37 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.moonmon",
+				"texture_width": 48,
+				"texture_height": 38,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 3.5,
+				"visible_bounds_offset": [0, 1.25, 0]
+			},
+			"bones": [
+				{
+					"name": "entity",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "body",
+					"parent": "entity",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [1.5, 11, 3], "size": [3, 5, 0], "pivot": [3, 11.5, 3], "rotation": [-47.5, 52.5, 0], "uv": [0, 21], "mirror": true},
+						{"origin": [-5, 0, -5], "size": [10, 11, 10], "uv": [0, 0]},
+						{"origin": [-1.5, 10, -1.5], "size": [3, 4, 3], "uv": [36, 31]},
+						{"origin": [-3, 14, -3], "size": [6, 11, 6], "uv": [0, 21]},
+						{"origin": [-1.5, 11, -3], "size": [3, 5, 0], "pivot": [0, 11.5, -3], "rotation": [47.5, 0, 0], "uv": [0, 21]},
+						{"origin": [-1.5, 11, 3], "size": [3, 5, 0], "pivot": [0, 11.5, 3], "rotation": [-47.5, 0, 0], "uv": [0, 21], "mirror": true},
+						{"origin": [-4.5, 11, -3], "size": [3, 5, 0], "pivot": [-3, 11.5, -3], "rotation": [47.5, 52.5, 0], "uv": [0, 21]},
+						{"origin": [-4.5, 11, 3], "size": [3, 5, 0], "pivot": [-3, 11.5, 3], "rotation": [-47.5, -52.5, 0], "uv": [0, 21]},
+						{"origin": [1.5, 11, -3], "size": [3, 5, 0], "pivot": [3, 11.5, -3], "rotation": [47.5, -52.5, 0], "uv": [0, 21], "mirror": true}
+					]
+				}
+			]
+		}
+	]
+}
