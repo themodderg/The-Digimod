@@ -144,22 +144,22 @@ public class DigiviceScreenStats {
 
         graphics.renderItem(cd.getDiet().maxTierFood, foodX, foodY);
         if(mouseOnFoodX && y>= foodY && foodY+16 >=y)
-            graphics.renderTooltip(Minecraft.getInstance().font, cd.getDiet().maxTierFood, x, y);
+            renderFoodTooltip(graphics, cd.getDiet().maxTierFood, x, y);
         foodY += 20;
 
         graphics.renderItem(cd.getDiet().highTierFood, foodX, foodY);
         if(mouseOnFoodX && y>= foodY && foodY+16 >=y)
-            graphics.renderTooltip(Minecraft.getInstance().font, cd.getDiet().highTierFood, x, y);
+            renderFoodTooltip(graphics, cd.getDiet().highTierFood, x, y);
         foodY += 20;
 
         graphics.renderItem(cd.getDiet().midTierFood, foodX, foodY);
         if(mouseOnFoodX && y>= foodY && foodY+16 >=y)
-            graphics.renderTooltip(Minecraft.getInstance().font, cd.getDiet().midTierFood, x, y);
+            renderFoodTooltip(graphics, cd.getDiet().midTierFood, x, y);
         foodY += 20;
 
         graphics.renderItem(cd.getDiet().lowTierFood, foodX, foodY);
         if(mouseOnFoodX && y>= foodY && foodY+16 >=y)
-            graphics.renderTooltip(Minecraft.getInstance().font, cd.getDiet().lowTierFood, x, y);
+            renderFoodTooltip(graphics, cd.getDiet().lowTierFood, x, y);
 
         EvolutionCondition[] renderCond = {null};
         int[] renderCondPos = {0,0};
@@ -223,6 +223,26 @@ public class DigiviceScreenStats {
     }
 
     private static final Map<String, ResourceLocation> resourceCache = new HashMap<>();
+
+    // Hand-rolled instead of graphics.renderTooltip(...): that call was silently
+    // dropping the title text for the bottom-most diet icon regardless of which
+    // item occupied that slot, item data, overload used, or render order — all
+    // ruled out via thedigimod-debug logging. Drawing the name directly with
+    // Font/drawString (as done elsewhere in this file) sidesteps whatever is
+    // wrong with vanilla's own tooltip positioning in this screen.
+    private static void renderFoodTooltip(GuiGraphics graphics, ItemStack stack, int x, int y) {
+        Font font = Minecraft.getInstance().font;
+        Component name = stack.getHoverName();
+        int textWidth = font.width(name);
+
+        int boxX = x + 12;
+        int boxY = y - 12;
+        boxX = Math.min(boxX, graphics.guiWidth() - textWidth - 8);
+        boxY = Mth.clamp(boxY, 4, graphics.guiHeight() - 16);
+
+        graphics.fill(boxX - 3, boxY - 3, boxX + textWidth + 3, boxY + 11, 0xF0100010);
+        graphics.drawString(font, name, boxX, boxY, 0xFFFFFF);
+    }
 
     private static void digitalBlit(GuiGraphics graphics, String path, int xPos, int yPos, int xSize, int ySize){
         ResourceLocation resource = resourceCache.computeIfAbsent(path, p -> new ResourceLocation(TheDigiMod.MOD_ID,"textures/" + p));
