@@ -33,6 +33,17 @@
           "9:200"
         ]
       }
+    },
+    "shakkoumon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "3",
+        "min_wins": "40",
+        "xp": [
+          "8:150",
+          "6:150"
+        ]
+      }
     }
   },
   "xps": [
