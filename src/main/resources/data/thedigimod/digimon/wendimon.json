@@ -10,6 +10,17 @@
           "1:100"
         ]
       }
+    },
+  "mephismon": {
+    "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "6",
+        "min_wins": "36",
+        "xp": [
+            "7:360"
+          ],
+        "rank": "super"
+      }
     }
   },
   "xps": [
