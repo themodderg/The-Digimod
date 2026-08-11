@@ -18,5 +18,11 @@
     "shoot"
   ],
   "movement_type": "flyer",
-  "baby_digimon": []
+  "baby_digimon": [
+    "chicomon",
+    "conomon",
+    "jyarimon",
+    "kiimon",
+    "poyomon"
+  ]
 }
