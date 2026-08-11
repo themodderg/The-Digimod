@@ -21,7 +21,8 @@
   "movement_type": "ground",
   "baby_digimon": [
     "algomon",
-    "dokimon"
+    "dokimon",
+    "kuramon"
   ],
   "has_emissive_texture": true
 }
