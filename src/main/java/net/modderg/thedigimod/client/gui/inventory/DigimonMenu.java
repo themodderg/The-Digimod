@@ -48,12 +48,41 @@ public class DigimonMenu extends AbstractContainerMenu {
     private void createDigimonInventory(DigimonEntity digimon){
         digimon.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(inventory -> {
 
-            int maxColumn = !digimon.isBaby() ? inventory.getSlots()/3 : 3;
+            // Grid dimensions mirror DigimonInventory#genSlots' size table
+            // (stage 0 -> 6, 1 -> 9, 2 -> 15, 3 -> 21, 4+ -> 27) so the
+            // rendered slots always match the intended per-stage layout,
+            // regardless of whether the backing ItemStackHandler has
+            // already been resized to match.
+            boolean transporter = digimon.profession != null && digimon.profession.equals("transporter");
+            int stage = digimon.getEvoStage() + (transporter ? 1 : 0);
+
+            int rows;
+            int maxColumn;
+            if (stage <= 0) {
+                rows = 2;
+                maxColumn = 3;
+            } else if (stage == 1) {
+                rows = 3;
+                maxColumn = 3;
+            } else if (stage == 2) {
+                rows = 3;
+                maxColumn = 5;
+            } else if (stage == 3) {
+                rows = 3;
+                maxColumn = 7;
+            } else {
+                rows = 3;
+                maxColumn = 9;
+            }
+
             int columnOffset = (3 - maxColumn)/2;
 
-            for(int row = 0; row < (!digimon.isBaby() ? 3 : 2); row++)
-                for(int column = 0; column < maxColumn; column++)
-                    addSlot(new SlotItemHandler(inventory, maxColumn * row + column, 62 + column * 18 + columnOffset * 18, 17 + row * 18));
+            for(int row = 0; row < rows; row++)
+                for(int column = 0; column < maxColumn; column++) {
+                    int slot = maxColumn * row + column;
+                    if (slot < inventory.getSlots())
+                        addSlot(new SlotItemHandler(inventory, slot, 62 + column * 18 + columnOffset * 18, 17 + row * 18));
+                }
         });
     }
 
