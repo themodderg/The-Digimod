@@ -28,5 +28,6 @@
   "baby_digimon": [
     "poyomon"
   ],
-  "egg_type": "holy"
+  "egg_type": "holy",
+  "has_translucent_texture": true
 }

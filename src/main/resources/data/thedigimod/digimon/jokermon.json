@@ -19,6 +19,7 @@
   ],
   "movement_type": "ground",
   "baby_digimon": [
-    "kiimon"
+    "kiimon",
+    "poyomon"
   ]
 }
