@@ -23,6 +23,16 @@
         ],
         "rank": "super"
       }
+    },
+    "shellmon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "10",
+        "xp": [
+          "2:100"
+        ]
+      }
     }
   },
   "xps": [

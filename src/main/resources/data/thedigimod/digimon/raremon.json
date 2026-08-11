@@ -25,6 +25,16 @@
         ],
         "rank": "super"
       }
+    },
+  "ghilliedhumon": {
+      "conditions": {
+          "mood": "Joyful",
+          "max_mistakes": "3",
+          "min_wins": "40",
+          "xp": [
+              "2:350"
+            ]
+        }
     }
   },
   "xps": [

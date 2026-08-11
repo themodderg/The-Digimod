@@ -23,6 +23,20 @@
         ],
         "rank": "super"
       }
+    },
+    "alturkabuterimon": {
+      "conditions": {
+        "mood": "Joyful",
+        "max_mistakes": "5",
+        "min_wins": "50",
+        "xp": [
+          "2:400"
+        ],
+        "item": {
+          "minecraft:red_dye": 10
+        },
+        "rank": "super"
+      }
     }
   },
   "xps": [
