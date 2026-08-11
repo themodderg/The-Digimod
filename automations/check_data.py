@@ -3,20 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["pillow>=10"]
 # ///
-"""
-Run repo data audits.
 
-Checks:
-  1. Every digimon is referenced by at least one spawn entity tag.
-  2. Every descendant of a baby1 lists that baby1 in its `baby_digimon` field.
-     Missing entries are appended and the digimon json is rewritten.
-  3. Every digimon whose main texture has partial-alpha pixels has
-     `has_translucent_texture: true`. Missing flags are added.
-  4. Every digimon that ships a `_glowmask` texture has
-     `has_emissive_texture: true`. Missing flags are added.
-
-Exit 0 if every check ends clean, 1 otherwise.
-"""
 import json
 import sys
 from pathlib import Path
