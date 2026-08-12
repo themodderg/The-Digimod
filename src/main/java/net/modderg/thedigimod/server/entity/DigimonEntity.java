@@ -863,7 +863,11 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         if (this.isTame())
             return super.finalizeSpawn(p_146746_, p_146747_, p_146748_, p_146749_, p_146750_);
 
-        this.setMovementID(-1);
+        // Only move off the "following" default if nothing has claimed a wild spawn
+        // state already (e.g. FlyingDigimonEntity sets movementID 2 for flight before
+        // delegating here) - otherwise this stomps that state back to grounded wandering.
+        if (this.getMovementID() == 1)
+            this.setMovementID(-1);
 
         this.setHealthStat(Math.min(getMaxStat(),
                 random.nextInt(this.isBaby() ? 1 : (this.isRookie() ? 25 : (this.isChampion() ? 100 : (this.isUltimate() ? MAX_ADULT : MAX_ULTIMATE))), getMaxStat())));

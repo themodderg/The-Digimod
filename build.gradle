@@ -5,7 +5,7 @@ plugins {
     id 'org.spongepowered.mixin' version '0.7.+'
 }
 
-version = 'BETA-1.20.1-1.8.1'
+version = 'BETA-1.20.1-1.8.2'
 group = 'com.modderg.thedigimod' 
 archivesBaseName = 'thedigimod'
 
