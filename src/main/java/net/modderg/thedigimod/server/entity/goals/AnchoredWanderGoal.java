@@ -10,6 +10,10 @@ import java.util.EnumSet;
 
 public class AnchoredWanderGoal extends Goal {
 
+    // Untamed digimon roam freely instead of tethering to a point - this is just
+    // how far each random-walk attempt looks, same idea as vanilla's stroll goals.
+    private static final int FREE_ROAM_DISTANCE = 10;
+
     private final DigimonEntity mob;
     private final double speed;
     private final double radius;
@@ -33,6 +37,9 @@ public class AnchoredWanderGoal extends Goal {
         if (mob.isOrderedToSit()) return false;
         if (mob.getMovementID() != -1) return false;
 
+        if (!mob.isTame())
+            return tryFreeRoam();
+
         BlockPos anchor = mob.getWanderAnchor();
         if (anchor == null) {
             anchor = mob.blockPosition();
@@ -55,6 +62,18 @@ public class AnchoredWanderGoal extends Goal {
                 dest = anchorVec.add(dir);
             }
         }
+
+        this.px = dest.x;
+        this.py = dest.y;
+        this.pz = dest.z;
+        return true;
+    }
+
+    private boolean tryFreeRoam() {
+        if (mob.getRandom().nextInt(60) != 0) return false;
+
+        Vec3 dest = DefaultRandomPos.getPos(mob, FREE_ROAM_DISTANCE, 1);
+        if (dest == null) return false;
 
         this.px = dest.x;
         this.py = dest.y;

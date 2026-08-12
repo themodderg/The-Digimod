@@ -849,9 +849,9 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
         int noDespawnDistance = this.getType().getCategory().getNoDespawnDistance();
         int noDespawnDistanceSq = noDespawnDistance * noDespawnDistance;
-        // Untamed Digimon get roughly triple vanilla persistence: idle-time threshold and
-        // despawn-roll interval are both tripled (600 -> 1800 ticks, 1/800 -> 1/2400 per tick).
-        if (this.noActionTime > 1800 && this.random.nextInt(2400) == 0 && distanceSq > (double) noDespawnDistanceSq && this.removeWhenFarAway(distanceSq)) {
+        // Untamed Digimon get extended persistence vs vanilla: idle-time threshold is
+        // 3 minutes (600 -> 3600 ticks) and the despawn-roll interval is tripled (1/800 -> 1/2400 per tick).
+        if (this.noActionTime > 3600 && this.random.nextInt(2400) == 0 && distanceSq > (double) noDespawnDistanceSq && this.removeWhenFarAway(distanceSq)) {
             this.discard();
         } else if (distanceSq < (double) noDespawnDistanceSq) {
             this.noActionTime = 0;
@@ -862,6 +862,8 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     public @NotNull SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor p_146746_, @NotNull DifficultyInstance p_146747_, @NotNull MobSpawnType p_146748_, @Nullable SpawnGroupData p_146749_, @Nullable CompoundTag p_146750_) {
         if (this.isTame())
             return super.finalizeSpawn(p_146746_, p_146747_, p_146748_, p_146749_, p_146750_);
+
+        this.setMovementID(-1);
 
         this.setHealthStat(Math.min(getMaxStat(),
                 random.nextInt(this.isBaby() ? 1 : (this.isRookie() ? 25 : (this.isChampion() ? 100 : (this.isUltimate() ? MAX_ADULT : MAX_ULTIMATE))), getMaxStat())));
