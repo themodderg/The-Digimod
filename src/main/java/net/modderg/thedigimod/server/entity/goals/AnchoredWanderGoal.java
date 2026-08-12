@@ -35,10 +35,14 @@ public class AnchoredWanderGoal extends Goal {
     public boolean canUse() {
         if (mob.getTarget() != null) return false;
         if (mob.isOrderedToSit()) return false;
-        if (mob.getMovementID() != -1) return false;
+        // Wild flyers spawn straight into movementID 2 ("flying", see
+        // FlyingDigimonEntity#finalizeSpawn) and never reach -1 on their own -
+        // let them free-roam from that state too instead of only grounded wilds.
+        boolean wildFlying = !mob.isTame() && mob.isNoGravity();
+        if (mob.getMovementID() != -1 && !wildFlying) return false;
 
         if (!mob.isTame())
-            return tryFreeRoam();
+            return tryFreeRoam(wildFlying);
 
         BlockPos anchor = mob.getWanderAnchor();
         if (anchor == null) {
@@ -69,10 +73,10 @@ public class AnchoredWanderGoal extends Goal {
         return true;
     }
 
-    private boolean tryFreeRoam() {
+    private boolean tryFreeRoam(boolean flying) {
         if (mob.getRandom().nextInt(60) != 0) return false;
 
-        Vec3 dest = DefaultRandomPos.getPos(mob, FREE_ROAM_DISTANCE, 1);
+        Vec3 dest = DefaultRandomPos.getPos(mob, FREE_ROAM_DISTANCE, flying ? FREE_ROAM_DISTANCE : 1);
         if (dest == null) return false;
 
         this.px = dest.x;
@@ -83,10 +87,11 @@ public class AnchoredWanderGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
+        boolean wildFlying = !mob.isTame() && mob.isNoGravity();
         return !mob.getNavigation().isDone()
                 && mob.getTarget() == null
                 && !mob.isOrderedToSit()
-                && mob.getMovementID() == -1;
+                && (mob.getMovementID() == -1 || wildFlying);
     }
 
     @Override
