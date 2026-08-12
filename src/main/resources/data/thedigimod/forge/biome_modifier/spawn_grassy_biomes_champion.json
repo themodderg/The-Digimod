@@ -1,7 +1,7 @@
 {
   "type": "thedigimod:add_tag_spawns",
   "biomes": "#thedigimod:grassy",
-  "weight": 10,
+  "weight": 15,
   "minCount": 1,
   "maxCount": 6,
   "entity_tag": "thedigimod:spawns/champions/grassy_biomes"

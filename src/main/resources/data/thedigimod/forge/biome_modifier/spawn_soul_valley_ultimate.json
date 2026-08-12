@@ -1,7 +1,7 @@
 {
   "type": "thedigimod:add_tag_monster_spawns",
   "biomes": "#thedigimod:soul_valley",
-  "weight": 5,
+  "weight": 8,
   "minCount": 1,
   "maxCount": 2,
   "entity_tag": "thedigimod:spawns/ultimates/soul_valley"

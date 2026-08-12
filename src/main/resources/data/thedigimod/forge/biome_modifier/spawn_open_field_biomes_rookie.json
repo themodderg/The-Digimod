@@ -1,7 +1,7 @@
 {
   "type": "thedigimod:add_tag_spawns",
   "biomes": "#thedigimod:open_field",
-  "weight": 16,
+  "weight": 24,
   "minCount": 1,
   "maxCount": 8,
   "entity_tag": "thedigimod:spawns/rookies/open_field_biomes"
