@@ -33,7 +33,11 @@ public class TDEntities {
 
     public static final DeferredRegister<Item> BABIES = DeferredRegister.create(ForgeRegistries.ITEMS, TheDigiMod.MOD_ID);
 
-    static MobCategory DIGIMON_CATEGORY = MobCategory.create("digimon", "digimon", 10, false, false, 128);
+    // maxInstancesPerChunk feeds NaturalSpawner's population cap for this category
+    // (cap = maxInstancesPerChunk * loadedChunks / 289), shared across every wild
+    // digimon species world-wide - it's the actual ceiling on how many can be
+    // out at once, separate from and upstream of any biome_modifier spawn weight.
+    static MobCategory DIGIMON_CATEGORY = MobCategory.create("digimon", "digimon", 20, false, false, 128);
 
     /**
      * How far (in chunks) the server keeps syncing a Digimon's state to a
