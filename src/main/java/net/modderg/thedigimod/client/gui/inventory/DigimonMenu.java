@@ -101,7 +101,7 @@ public class DigimonMenu extends AbstractContainerMenu {
         ItemStack copyFromStack = fromStack.copy();
 
         int playerInvSize = 36;
-        int digimonInvSize = playerInvSize + digimon.getInventory().getStackHandler().getSlots();
+        int digimonInvSize = this.slots.size();
 
         if (pIndex < playerInvSize) {
             if (!moveItemStackTo(fromStack, playerInvSize, digimonInvSize, false))
