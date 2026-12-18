@@ -4,6 +4,8 @@ package net.modderg.thedigimod.client.gui;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.systems.RenderSystem;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -16,6 +18,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.client.packet.CToSGetTreeStringsPacket;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
+import net.modderg.thedigimod.server.events.EventsBus;
 import net.modderg.thedigimod.server.packet.PacketInit;
 import org.jetbrains.annotations.NotNull;
 
@@ -81,7 +84,7 @@ public class DigiviceEvoTreeScreen extends Screen {
 
     static final ResourceLocation LINE_GRAPH = new ResourceLocation(TheDigiMod.MOD_ID, "textures/gui/line_graph.png");
 
-    public ResourceLocation getSpeciesLocation(String species) {
+    public static ResourceLocation getSpeciesLocation(String species) {
         return new ResourceLocation(TheDigiMod.MOD_ID,"textures/icons/" + species + ".png");
     }
 
@@ -172,15 +175,30 @@ public class DigiviceEvoTreeScreen extends Screen {
 
         renderDigimonBlockAt(graphics, name, x, y);
 
-        if(mouseX > x - 11 && mouseX < x + 11 && (mouseY > y - 11 && mouseY < y + 11))
-            renderEvoName(graphics, mouseX, mouseY, I18n.get("entity.thedigimod." + name));
-
+        if(mouseX > x - 11 && mouseX < x + 11 && (mouseY > y - 11 && mouseY < y + 11)) {
+            String displayName = EventsBus.isSpeciesUnlocked(Minecraft.getInstance().player, name) 
+            ? I18n.get("entity.thedigimod." + name) 
+            : "???";
+            renderEvoName(graphics, mouseX, mouseY, displayName);
+        }
         return entries.isEmpty() ? 22 : treeHeight;
+    }
+
+    public static void renderSpeciesSprite(GuiGraphics graphics, String name, int x, int y) {
+    boolean unlocked = EventsBus.isSpeciesUnlocked(Minecraft.getInstance().player, name);
+        if (!unlocked) {
+            RenderSystem.setShaderColor(0.0F, 0.0F, 0.0F, 1.0F);
+        }
+        graphics.blit(getSpeciesLocation(name), x, y, 0, 0, 20, 20, 20, 20);
+        if (!unlocked) {
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        }
     }
 
     public void renderDigimonBlockAt(GuiGraphics graphics, String name, int x, int y){
         graphics.blit(LINE_GRAPH, x - 11, y - 11,0, 66, 22, 22, 22, 132, 88);
-        graphics.blit(getSpeciesLocation(name), x - 10, y - 10, 0, 0, 20, 20, 20, 20);
+        renderSpeciesSprite(graphics, name, x - 10, y -10);
+
     }
 
     public void renderGuiBlockAt(GuiGraphics graphics, int x, int y, int textX, int textY){
