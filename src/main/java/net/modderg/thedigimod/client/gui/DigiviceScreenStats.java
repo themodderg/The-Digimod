@@ -17,6 +17,7 @@ import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.client.packet.CToSSetRollFirstEvoPacket;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.entity.managers.EvolutionCondition;
+import net.modderg.thedigimod.server.events.EventsBus;
 import net.modderg.thedigimod.server.item.TDItems;
 import net.modderg.thedigimod.server.packet.PacketInit;
 
@@ -181,8 +182,7 @@ public class DigiviceScreenStats {
                 if(!buttonsRendered && !cond.requiresActiveTrigger())
                     renderEvoRouteButton(screen, cd, i, xPos, yPos);
 
-                digitalBlit(graphics,"icons/"+ cond.getEvolution() +".png",
-                        xPos,yPos,20,20);
+                DigiviceEvoTreeScreen.renderSpeciesSprite(graphics, cond.getEvolution(), xPos, yPos);
 
                 if(x>= xPos && xPos +20 >=x && y>= yPos && yPos+20 >=y){
                     renderCond[0] = cond;
@@ -198,7 +198,11 @@ public class DigiviceScreenStats {
 
             digitalBlit(graphics, "icons/rank_" + cond.getRank() + ".png", renderCondPos[0] + 14, renderCondPos[1] - 6, 8, 9);
 
-            renderEvoConditions(graphics, cond, x - 69, y, I18n.get("entity.thedigimod." + cond.getEvolution()), cond.meetsConditions());
+            String displayName = EventsBus.isSpeciesUnlocked(Minecraft.getInstance().player, cond.getEvolution())
+                ? I18n.get("entity.thedigimod." + cond.getEvolution())
+                : "???";
+
+            renderEvoConditions(graphics, cond, x - 69, y, displayName, cond.meetsConditions());
         }
     }
 
