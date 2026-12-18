@@ -201,7 +201,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     }
 
     public Boolean isEvolving() {
-        return evoCount > 0;
+        return this.getEvoCount() > 0;
     }
 
     /**
@@ -514,8 +514,8 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
     public void levelUp() {
         this.playSound(DigiSounds.LEVEL_UP_SOUND.get(), 0.05F, 1.0F);
         this.setCurrentLevel(Math.min(getCurrentLevel() + 1, MAX_LEVEL));
-        if (this.evolutionLevelAchieved() && getNextPossibleEvoCond() != null) {
-            this.evoCount = 200;
+        if (!this.level().isClientSide && this.evolutionLevelAchieved() && getNextPossibleEvoCond() != null) {
+            this.setEvoCount(200);
             this.setPos(this.blockPosition().getCenter());
             this.playSound(DigiSounds.EVOLUTION_SOUND.get(), 0.25F, 1.0F);
         }
@@ -530,7 +530,16 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         return this.getEntityData().get(CURRENTLEVEL);
     }
 
-    protected int evoCount = 0;
+    protected static final EntityDataAccessor<Integer> EVO_COUNT = SynchedEntityData.defineId(DigimonEntity.class, EntityDataSerializers.INT);
+ 
+    public void setEvoCount(int count) {
+        this.getEntityData().set(EVO_COUNT, count);
+    }
+    public int getEvoCount() {
+        return this.getEntityData().get(EVO_COUNT);
+    }
+
+    //protected int evoCount = 0;
 
     public int ticksToShootAnim = this.random.nextInt(150, 250);
 
@@ -1005,6 +1014,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         this.entityData.define(BOSS, false);
         this.entityData.define(RANK, "zero");
         this.entityData.define(ROLL_EVO_FIRST, -1);
+        this.entityData.define(EVO_COUNT, 0);
         this.entityData.define(DIRTY_COUNTER, 0);
         this.entityData.define(SPAWN_RIDER_FLAG, false);
     }
@@ -1337,13 +1347,17 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
         if(this.isBaby() && this.getVehicle() instanceof Player player && player.isShiftKeyDown())
             getOffPlayerHead();
 
-        if (evoCount == 1)
-            this.evolveDigimon();
-
-        if (evoCount-- > 0) {
-            if(evoCount < 5)
+        int currentEvoCount = this.getEvoCount();
+        if (currentEvoCount > 0) {
+            if (currentEvoCount < 5) 
                 this.particleManager.finishEvoParticles();
             this.particleManager.spawnEvoParticles();
+
+            if(!this.level().isClientSide) {
+                if (currentEvoCount == 1)
+                    this.evolveDigimon();
+                this.setEvoCount(currentEvoCount - 1);
+            }
         }
 
 
