@@ -57,6 +57,7 @@ import net.modderg.thedigimod.server.entity.managers.DigimonJsonDataManager;
 import net.modderg.thedigimod.server.entity.managers.EvolutionCondition;
 import net.modderg.thedigimod.server.entity.managers.MoodManager;
 import net.modderg.thedigimod.server.entity.managers.ParticleManager;
+import net.modderg.thedigimod.server.events.EventsBus;
 import net.modderg.thedigimod.server.goods.AbstractTrainingGood;
 import net.modderg.thedigimod.client.gui.DigiviceScreenStats;
 import net.modderg.thedigimod.server.item.TDItemsAdmin;
@@ -594,6 +595,7 @@ public class DigimonEntity extends TamableAnimal implements GeoEntity, ItemSteer
 
         if(this.getOwner() instanceof ServerPlayer sPlayer){
             TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.EVOLUTION);
+            EventsBus.unlockDigimonSpecies(sPlayer, evoD.getLowerCaseSpecies());
 
             String description = evoD.getType().getDescription().toString();
             if(description.contains("numemon") || description.contains("scumon"))

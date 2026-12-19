@@ -18,6 +18,7 @@ import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.server.advancements.TDAdvancements;
 import net.modderg.thedigimod.server.entity.DigimonEntity;
 import net.modderg.thedigimod.server.entity.managers.EvolutionCondition;
+import net.modderg.thedigimod.server.events.EventsBus;
 import net.modderg.thedigimod.server.sound.DigiSounds;
 
 /**
@@ -87,8 +88,10 @@ public class EvolutionTriggerItem extends DigimonItem {
         cd.level().addFreshEntity(evoD);
         cd.remove(Entity.RemovalReason.UNLOADED_TO_CHUNK);
         cd.playSound(DigiSounds.DIGITRON_SOUND.get(), 0.25F, 1.0F);
-        if (player instanceof ServerPlayer sPlayer)
+        if (player instanceof ServerPlayer sPlayer) {
             TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.DIGITRON_EVO);
+            EventsBus.unlockDigimonSpecies(sPlayer, evoD.getLowerCaseSpecies());
+        }
     }
 
     private static EvolutionCondition findTriggerCondition(DigimonEntity cd, String itemId) {

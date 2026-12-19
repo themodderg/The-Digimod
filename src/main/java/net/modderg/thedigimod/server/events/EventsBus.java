@@ -1,5 +1,11 @@
 package net.modderg.thedigimod.server.events;
 
+import java.util.HashSet;
+import java.util.Set;
+import java.util.function.Supplier;
+
+import org.jetbrains.annotations.NotNull;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -31,9 +37,6 @@ import net.minecraftforge.network.PacketDistributor;
 import net.modderg.thedigimod.TheDigiMod;
 import net.modderg.thedigimod.server.advancements.TDAdvancements;
 import net.modderg.thedigimod.server.block.TDBlocks;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.function.Supplier;
 
 @Mod.EventBusSubscriber
 public class EventsBus {
@@ -71,6 +74,7 @@ public class EventsBus {
         PlayerVariables original = (event.getOriginal().getCapability(PLAYER_VARIABLES_CAPABILITY, null).orElse(new PlayerVariables()));
         PlayerVariables clone = (event.getEntity().getCapability(PLAYER_VARIABLES_CAPABILITY, null).orElse(new PlayerVariables()));
         clone.firstJoin = original.firstJoin;
+        clone.unlockedDigimon = new HashSet<>(original.unlockedDigimon);
     }
 
     public static final Capability<PlayerVariables> PLAYER_VARIABLES_CAPABILITY = CapabilityManager.get(new CapabilityToken<PlayerVariables>() {
@@ -105,6 +109,7 @@ public class EventsBus {
 
     public static class PlayerVariables {
         public boolean firstJoin = false;
+        public Set<String> unlockedDigimon = new HashSet<>();
 
         public void syncPlayerVariables(Entity entity) {
             if (entity instanceof ServerPlayer serverPlayer)
@@ -114,12 +119,24 @@ public class EventsBus {
         public Tag writeNBT() {
             CompoundTag nbt = new CompoundTag();
             nbt.putBoolean("firstJoin", firstJoin);
+
+            ListTag list = new ListTag();
+            for (String species : unlockedDigimon) {
+                list.add(StringTag.valueOf(species));
+            }
+            nbt.put("unlockedDigimon", list);
             return nbt;
         }
 
         public void readNBT(Tag Tag) {
             CompoundTag nbt = (CompoundTag) Tag;
             firstJoin = nbt.getBoolean("firstJoin");
+
+            unlockedDigimon.clear();
+            ListTag list = nbt.getList("unlockedDigimon", Tag.TAG_STRING);
+            for (int i = 0; i < list.size(); i++ ) {
+                unlockedDigimon.add(list.getString(i));
+            }
         }
     }
 
@@ -146,6 +163,7 @@ public class EventsBus {
                     assert Minecraft.getInstance().player != null;
                     PlayerVariables variables = Minecraft.getInstance().player.getCapability(PLAYER_VARIABLES_CAPABILITY, null).orElse(new PlayerVariables());
                     variables.firstJoin = message.data.firstJoin;
+                    variables.unlockedDigimon = new HashSet<>(message.data.unlockedDigimon);
                 }
             });
             context.setPacketHandled(true);
@@ -177,6 +195,13 @@ public class EventsBus {
         playerData.put("TamedEntities", tamedEntities);
 
         checkCollectingAdvancementCompletion(player, playerData.getList("TamedEntities", 8));
+
+        if (player instanceof ServerPlayer sPlayer) {
+            ResourceLocation key = EntityType.getKey(entityType);
+            if (TheDigiMod.MOD_ID.equals(key.getNamespace())) {
+                unlockDigimonSpecies(sPlayer, key.getPath());
+            }
+        }
     }
 
     public static void checkCollectingAdvancementCompletion(Player player, ListTag tList){
@@ -194,5 +219,20 @@ public class EventsBus {
         if(tList.contains(StringTag.valueOf("thedigimod:weregarurumon"))
                 && tList.contains(StringTag.valueOf("thedigimod:aeroveedramon")))
             TDAdvancements.grantAdvancement(sPlayer, TDAdvancements.COLLECTOR_VTAMER3);
+    }
+
+    public static void unlockDigimonSpecies(ServerPlayer player, String species) {
+        player.getCapability(PLAYER_VARIABLES_CAPABILITY, null).ifPresent(vars -> {
+            if (vars.unlockedDigimon.add(species)) {
+                vars.syncPlayerVariables(player);
+            }
+        });
+    }
+        
+    public static boolean isSpeciesUnlocked(Player player, String species) {
+        if (player == null) return false;
+        return player.getCapability(PLAYER_VARIABLES_CAPABILITY, null)
+            .map(vars -> vars.unlockedDigimon.contains(species))
+            .orElse(false);
     }
 }
